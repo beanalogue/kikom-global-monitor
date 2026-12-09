@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>해외 평가인증기관 변경 모니터 · 한평원 2.2 글로벌 네트워크</title>
+<meta name="description" content="국가별 전통·보완대체의학 교육 평가인증기관의 공식 페이지를 매주 자동 점검하고 변경을 기록하는 아카이빙 대시보드." />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --bg:#F8FAFC; --card:#FFFFFF; --ink:#0F172A; --muted:#64748B; --line:#E2E8F0;
+    --teal:#0F766E; --teal-dark:#115E59; --teal-50:#F0FDFA; --teal-100:#CCFBF1;
+    --amber:#B45309; --amber-bg:#FFFBEB; --amber-line:#FDE68A;
+    --red:#B91C1C; --red-bg:#FEF2F2; --red-line:#FECACA;
+    --green:#15803D; --green-bg:#F0FDF4; --green-line:#BBF7D0;
+    --radius:16px; --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.12);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal); text-underline-offset:3px}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.86em}
+
+  /* header */
+  .top{background:#fff; border-bottom:1px solid var(--line)}
+  .top-in{display:flex; align-items:center; gap:14px; padding:16px 0; flex-wrap:wrap}
+  .mark{
+    width:38px; height:38px; border-radius:11px; flex:none;
+    background:linear-gradient(135deg,var(--teal) 0%,#1B4332 100%);
+    color:#fff; font-weight:800; font-size:16px; display:grid; place-items:center; letter-spacing:-.02em;
+  }
+  .brand{display:flex; flex-direction:column; gap:1px}
+  .brand b{font-size:14.5px; letter-spacing:-.01em}
+  .brand span{font-size:11.5px; color:var(--muted); letter-spacing:.04em}
+  .top-right{margin-left:auto; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .pill{
+    display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px;
+    font-size:11.5px; font-weight:600; border:1px solid var(--line); background:#fff; color:var(--muted);
+  }
+  .pill.live{background:var(--teal-50); border-color:var(--teal-100); color:var(--teal-dark)}
+  .dot{width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.85}
+
+  /* hero */
+  .hero{padding:38px 0 8px}
+  .eyebrow{font-size:12px; font-weight:700; letter-spacing:.12em; color:var(--teal); text-transform:uppercase}
+  h1{
+    margin:10px 0 10px; font-size:clamp(25px,4.4vw,38px); line-height:1.24; letter-spacing:-.03em; font-weight:800;
+  }
+  .lede{margin:0; max-width:70ch; color:#475569; font-size:14.5px}
+  .lede b{color:var(--ink); font-weight:650}
+
+  .digest{
+    margin-top:20px; background:#fff; border:1px solid var(--line); border-left:3px solid var(--teal);
+    border-radius:12px; padding:15px 18px; box-shadow:var(--shadow);
+  }
+  .digest h2{margin:0 0 7px; font-size:12px; letter-spacing:.06em; color:var(--muted); font-weight:700; text-transform:uppercase}
+  .digest ul{margin:0; padding-left:2px; list-style:none; font-size:13.5px; color:#334155}
+  .digest li{margin:3px 0}
+
+  /* stats */
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:24px 0 6px}
+  .stat{
+    background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; box-shadow:var(--shadow);
+  }
+  .stat .k{font-size:11.5px; color:var(--muted); font-weight:650; letter-spacing:.02em}
+  .stat .v{font-size:30px; font-weight:800; letter-spacing:-.04em; line-height:1.15; margin-top:4px}
+  .stat .s{font-size:11px; color:var(--muted); margin-top:2px}
+  .stat.is-changed .v{color:var(--amber)} .stat.is-error .v{color:var(--red)} .stat.is-ok .v{color:var(--teal)}
+
+  /* controls */
+  .controls{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:26px 0 14px}
+  .search{position:relative; flex:1 1 240px; max-width:320px}
+  .search input{
+    width:100%; padding:10px 12px 10px 34px; border-radius:10px; border:1px solid var(--line);
+    background:#fff; font:inherit; font-size:13.5px; color:var(--ink);
+  }
+  .search input:focus{outline:2px solid var(--teal-100); border-color:var(--teal); outline-offset:0}
+  .search svg{position:absolute; left:11px; top:50%; transform:translateY(-50%); width:15px; height:15px; stroke:var(--muted)}
+  .chips{display:flex; gap:6px; flex-wrap:wrap}
+  .chip{
+    border:1px solid var(--line); background:#fff; color:#475569; border-radius:999px;
+    padding:7px 13px; font:inherit; font-size:12.5px; font-weight:600; cursor:pointer; transition:.15s;
+  }
+  .chip:hover{border-color:#CBD5E1; color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--teal); border-color:var(--teal); color:#fff}
+  .chip .n{opacity:.65; font-weight:600; margin-left:3px; font-size:11px}
+
+  /* grid */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px; margin-bottom:8px}
+  .card{
+    display:flex; flex-direction:column; background:#fff; border:1px solid var(--line);
+    border-radius:var(--radius); padding:18px 18px 15px; box-shadow:var(--shadow); transition:.18s;
+  }
+  .card:hover{transform:translateY(-2px); border-color:#CBD5E1}
+  .card.changed{border-color:var(--amber-line); box-shadow:0 0 0 3px rgba(253,230,138,.28), var(--shadow)}
+  .card.failed{background:#FCFCFD}
+  .card-top{display:flex; align-items:center; gap:8px; margin-bottom:9px}
+  .country{font-size:11.5px; font-weight:700; color:var(--teal-dark); background:var(--teal-50); border:1px solid var(--teal-100); padding:3px 8px; border-radius:6px; white-space:nowrap}
+  .region{font-size:11.5px; color:var(--muted)}
+  .state{margin-left:auto; font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; white-space:nowrap; border:1px solid transparent}
+  .state.ok{color:var(--green); background:var(--green-bg); border-color:var(--green-line)}
+  .state.changed{color:var(--amber); background:var(--amber-bg); border-color:var(--amber-line)}
+  .state.error{color:var(--red); background:var(--red-bg); border-color:var(--red-line)}
+  .card h3{margin:0; font-size:16.5px; font-weight:750; letter-spacing:-.02em; line-height:1.35}
+  .en{margin:3px 0 0; font-size:11.5px; color:var(--muted); line-height:1.45}
+  .badges{display:flex; gap:6px; flex-wrap:wrap; margin:11px 0 9px}
+  .badge{font-size:11px; font-weight:650; padding:3px 8px; border-radius:6px; background:#F1F5F9; color:#475569; border:1px solid #E2E8F0}
+  .badge.role{background:var(--teal-50); color:var(--teal-dark); border-color:var(--teal-100)}
+  .note{margin:0; font-size:13px; color:#475569; line-height:1.68}
+  .summary{margin:10px 0 0; padding:10px 12px; background:#F8FAFC; border:1px dashed var(--line); border-radius:9px; font-size:12.5px; color:#334155; white-space:pre-line}
+  .summary .lbl{display:block; font-size:10.5px; font-weight:700; letter-spacing:.06em; color:var(--teal); margin-bottom:4px}
+  details.diff{margin-top:10px; font-size:12px}
+  details.diff summary{cursor:pointer; color:var(--amber); font-weight:650; list-style:none}
+  details.diff summary::-webkit-details-marker{display:none}
+  details.diff summary::before{content:"▸ "; font-size:10px}
+  details.diff[open] summary::before{content:"▾ "}
+  details.diff .body{
+    margin-top:8px; padding:10px 12px; background:var(--amber-bg); border:1px solid var(--amber-line);
+    border-radius:8px; color:#78350F; font-size:11.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; max-height:220px; overflow:auto;
+  }
+  .errbox{margin-top:10px; padding:9px 11px; background:var(--red-bg); border:1px solid var(--red-line); border-radius:8px; font-size:11.5px; color:#7F1D1D; line-height:1.55}
+  .card-foot{margin-top:auto; padding-top:13px; display:flex; align-items:center; gap:8px; border-top:1px solid #F1F5F9; margin-top:14px}
+  .checked{font-size:11px; color:var(--muted)}
+  .visit{margin-left:auto; font-size:12px; font-weight:650; text-decoration:none; display:inline-flex; align-items:center; gap:4px}
+  .visit:hover{text-decoration:underline}
+  .watch{margin:9px 0 0; font-size:11px; color:#94A3B8}
+
+  /* changes */
+  section.block{margin:44px 0}
+  .block h2{font-size:19px; letter-spacing:-.02em; margin:0 0 4px; font-weight:750}
+  .block .sub{margin:0 0 16px; font-size:13px; color:var(--muted)}
+  .changelog{background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow)}
+  .row{display:flex; gap:14px; padding:14px 18px; border-bottom:1px solid #F1F5F9}
+  .row:last-child{border-bottom:none}
+  .row .when{flex:none; width:96px; font-size:11.5px; color:var(--muted); font-variant-numeric:tabular-nums; padding-top:1px}
+  .row .who{flex:none; width:190px; font-size:13px; font-weight:650; line-height:1.45}
+  .row .who small{display:block; font-weight:500; color:var(--muted); font-size:11px}
+  .row .what{font-size:12.5px; color:#475569; white-space:pre-line; word-break:break-word}
+  .empty{padding:26px 18px; text-align:center; color:var(--muted); font-size:13px}
+
+  /* method */
+  .method{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  .m-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
+  .m-card .num{font-size:11px; font-weight:800; color:var(--teal); letter-spacing:.08em}
+  .m-card h3{margin:6px 0 6px; font-size:14px; font-weight:700}
+  .m-card p{margin:0; font-size:12.5px; color:#475569; line-height:1.7}
+  .limits{margin-top:14px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; font-size:12.5px; color:#475569}
+  .limits b{color:var(--ink)}
+  .limits ul{margin:8px 0 0; padding-left:18px}
+  .limits li{margin:3px 0}
+
+  footer{border-top:1px solid var(--line); background:#fff; margin-top:20px; padding:24px 0 34px}
+  .foot{display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start; font-size:12px; color:var(--muted)}
+  .foot .sp{margin-left:auto}
+
+  @media (max-width:860px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .method{grid-template-columns:1fr}
+    .row{flex-wrap:wrap; gap:4px 12px}
+    .row .who{width:auto}
+    .row .what{flex-basis:100%}
+  }
+  @media (max-width:560px){
+    .hero{padding-top:26px}
+    .grid{grid-template-columns:1fr}
+    .top-right{width:100%; margin-left:0}
+    .stat .v{font-size:26px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="mark">K</div>
+    <div class="brand">
+      <b>한평원 2027 사업계획 2.2 글로벌 네트워크</b>
+      <span>GLOBAL ACCREDITATION MONITOR · PILOT</span>
+    </div>
+    <div class="top-right">
+      <span class="pill live"><span class="dot"></span><span id="cadence">매주 월요일 09:00 자동 점검</span></span>
+      <span class="pill" id="repoPill">GitHub Actions</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">해외 평가인증기관 아카이빙 · 변경 모니터링</p>
+    <h1>국가별 전통·보완대체의학 교육<br />평가인증기관 현황, 자동으로 지켜봅니다</h1>
+    <p class="lede">
+      「국가별 전통·보완대체의학 교육 평가인증기관 현황조사」에 수록된 <b>기관의 공식 페이지를 매주 자동 점검</b>해
+      본문이 바뀌면 기록합니다. 서버도, 유료 API도 없이 GitHub Actions와 GitHub Pages만으로 도는 파일럿입니다.
+      마지막 점검 <b id="lastRun">불러오는 중…</b>
+    </p>
+    <div class="digest" id="digestBox" hidden>
+      <h2>이번 점검 요약</h2>
+      <ul id="digestList"></ul>
+    </div>
+  </section>
+
+  <section class="stats" id="stats" aria-label="요약 지표"></section>
+
+  <div class="controls">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input id="q" type="search" placeholder="기관명·국가·약어로 찾기" aria-label="기관 검색" />
+    </div>
+    <div class="chips" id="stateChips" role="group" aria-label="상태 필터"></div>
+    <div class="chips" id="regionChips" role="group" aria-label="지역 필터"></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="block">
+    <h2>최근 변경 이력</h2>
+    <p class="sub">본문(제목·설명·주요 소제목) 해시가 달라진 경우만 기록합니다. 최근 60건까지 보관합니다.</p>
+    <div class="changelog" id="changelog"><div class="empty">불러오는 중…</div></div>
+  </section>
+
+  <section class="block">
+    <h2>어떻게 점검하나</h2>
+    <p class="sub">사람이 판정할 지점을 줄이는 것이 목적입니다. 최종 확인은 담당자가 합니다.</p>
+    <div class="method">
+      <div class="m-card">
+        <div class="num">STEP 1</div>
+        <h3>공식 페이지 수집</h3>
+        <p>기관별 공식 URL을 HTTP로 내려받고, 스크립트·스타일·메뉴·바닥글을 걷어낸 본문 텍스트만 남깁니다. 차단이 의심되면 curl로 한 번 더 시도합니다.</p>
+      </div>
+      <div class="m-card">
+        <div class="num">STEP 2</div>
+        <h3>정규화 후 해시 비교</h3>
+        <p>제목·메타 설명·h1~h3를 합친 ‘핵심 해시’와 본문 전체 해시를 직전 스냅샷과 비교합니다. 핵심 해시가 바뀌면 변경, 본문만 바뀌면 경미한 변동으로 표시합니다.</p>
+      </div>
+      <div class="m-card">
+        <div class="num">STEP 3</div>
+        <h3>이력 기록과 배포</h3>
+        <p>변경 발췌와 함께 <code>data/changes.jsonl</code>에 이력을 남기고, Actions가 커밋하면 Pages 대시보드가 자동으로 갱신됩니다. Gemini 키를 넣으면 한국어 3줄 요약도 붙습니다.</p>
+      </div>
+    </div>
+    <div class="limits" id="limits"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div><b style="color:var(--ink)">출처</b> · 「국가별 전통·보완대체의학 교육 평가인증기관 현황조사」(2025년 개정판) 수록 21개 기관 + 국제 품질보증 네트워크·참고 기관</div>
+      <div style="margin-top:4px">각 기관의 공식 홈페이지에서 공개된 내용만 수집하며, 본문 원문은 저장소에 보관합니다.</div>
+    </div>
+    <div class="sp" style="text-align:right">
+      <div><a id="repoLink" href="https://github.com/beanalogue/kikom-global-monitor" target="_blank" rel="noopener">소스 저장소</a> · <a id="runLink" href="#" target="_blank" rel="noopener">최근 실행 로그</a></div>
+      <div style="margin-top:4px">GitHub Actions + GitHub Pages · 서버비 0원</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var state = { status: "all", region: "all", q: "" };
+  var DATA = null;
+
+  var REGION_ORDER = ["아시아", "아메리카", "유럽", "아프리카", "오세아니아", "국제"];
+
+  function el(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmtTime(iso) {
+    if (!iso) return "—";
+    var d = new Date(iso);
+    if (isNaN(d)) return iso;
+    var p = function (n) { return String(n).padStart(2, "0"); };
+    return d.getFullYear() + "." + p(d.getMonth() + 1) + "." + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  function stateOf(a) {
+    if (a.changed) return "changed";
+    return a.state === "ok" ? "ok" : "error";
+  }
+  function stateLabel(a) {
+    var s = stateOf(a);
+    if (s === "changed") return "변경 감지";
+    if (s === "ok") return a.minor_changed ? "정상 (경미 변동)" : "정상";
+    if (a.blocked) return "차단";
+    if (a.empty_page) return "본문 없음";
+    return "응답 오류";
+  }
+
+  function renderStats(d) {
+    var s = d.summary || {};
+    el("stats").innerHTML = [
+      card("점검 기관", s.total || 0, "모니터링 대상", ""),
+      card("정상 응답", s.ok || 0, "페이지 수집 성공", "is-ok"),
+      card("변경 감지", s.changed || 0, "이번 점검에서 본문 변경", "is-changed"),
+      card("응답 오류", s.error || 0, "차단 포함 · 수동 확인 필요", "is-error")
+    ].join("");
+    function card(k, v, sub, cls) {
+      return '<div class="stat ' + cls + '"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="s">' + sub + "</div></div>";
+    }
+  }
+
+  function renderChips() {
+    var rows = DATA.agencies;
+    var counts = { all: rows.length, changed: 0, ok: 0, error: 0 };
+    rows.forEach(function (a) { counts[stateOf(a)]++; });
+    var defs = [["all", "전체"], ["changed", "변경"], ["ok", "정상"], ["error", "오류"]];
+    el("stateChips").innerHTML = defs.map(function (d) {
+      return '<button class="chip" data-state="' + d[0] + '" aria-pressed="' + (state.status === d[0]) + '">' +
+        d[1] + '<span class="n">' + counts[d[0]] + "</span></button>";
+    }).join("");
+
+    var regions = [];
+    REGION_ORDER.forEach(function (r) {
+      var n = rows.filter(function (a) { return a.region === r; }).length;
+      if (n) regions.push([r, n]);
+    });
+    el("regionChips").innerHTML = '<button class="chip" data-region="all" aria-pressed="' + (state.region === "all") + '">전체 지역</button>' +
+      regions.map(function (r) {
+        return '<button class="chip" data-region="' + esc(r[0]) + '" aria-pressed="' + (state.region === r[0]) + '">' + esc(r[0]) + '<span class="n">' + r[1] + "</span></button>";
+      }).join("");
+  }
+
+  function visible() {
+    var q = state.q.trim().toLowerCase();
+    var order = { changed: 0, ok: 1, error: 2 };
+    return DATA.agencies.filter(function (a) {
+      if (state.status !== "all" && stateOf(a) !== state.status) return false;
+      if (state.region !== "all" && a.region !== state.region) return false;
+      if (!q) return true;
+      return [a.name_ko, a.name_en, a.acronym, a.country, a.role, a.field].join(" ").toLowerCase().indexOf(q) >= 0;
+    }).sort(function (x, y) { return order[stateOf(x)] - order[stateOf(y)]; });
+  }
+
+  function cardHTML(a) {
+    var st = stateOf(a);
+    var cls = "card" + (st === "changed" ? " changed" : "") + (st === "error" ? " failed" : "");
+    var summary = a.summary_ko
+      ? '<div class="summary"><span class="lbl">한국어 요약</span>' + esc(a.summary_ko) + "</div>"
+      : "";
+    var diff = a.changed && a.excerpt
+      ? '<details class="diff"><summary>변경 발췌 보기</summary><div class="body">' + esc(a.excerpt) + "</div></details>"
+      : "";
+    var err = st === "error"
+      ? '<div class="errbox">' + esc(a.error || "응답을 받지 못했습니다") +
+        (a.http_status ? " · HTTP " + esc(a.http_status) : "") +
+        (a.tls_verified === false ? " · TLS 체인 미검증" : "") + "</div>"
+      : "";
+    var watch = (a.watch && a.watch.length) ? '<p class="watch">감시 항목 · ' + a.watch.map(esc).join(" · ") + "</p>" : "";
+    return '<article class="' + cls + '">' +
+      '<div class="card-top">' +
+        '<span class="country">' + esc(a.country) + "</span>" +
+        '<span class="region">' + esc(a.region) + "</span>" +
+        '<span class="state ' + st + '">' + stateLabel(a) + "</span>" +
+      "</div>" +
+      "<h3>" + esc(a.name_ko) + "</h3>" +
+      '<p class="en">' + esc(a.acronym) + " · " + esc(a.name_en) + "</p>" +
+      '<div class="badges"><span class="badge role">' + esc(a.role) + '</span><span class="badge">' + esc(a.field) + "</span></div>" +
+      '<p class="note">' + esc(a.note_ko) + "</p>" +
+      summary + diff + err + watch +
+      '<div class="card-foot">' +
+        '<span class="checked">점검 ' + fmtTime(a.checked_at) + (a.last_changed_at && st !== "changed" ? " · 최근 변경 " + fmtTime(a.last_changed_at) : "") + "</span>" +
+        '<a class="visit" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">공식 사이트 <span aria-hidden="true">↗</span></a>' +
+      "</div>" +
+    "</article>";
+  }
+
+  function renderGrid() {
+    var rows = visible();
+    if (!rows.length) {
+      el("grid").innerHTML = '<div class="empty" style="grid-column:1/-1">조건에 맞는 기관이 없습니다.</div>';
+      return;
+    }
+    el("grid").innerHTML = rows.map(cardHTML).join("");
+  }
+
+  function renderChanges(changes) {
+    var box = el("changelog");
+    if (!changes || !changes.length) {
+      box.innerHTML = '<div class="empty">아직 기록된 변경이 없습니다. 첫 점검은 기준선(baseline)으로 저장되어 다음 주부터 비교합니다.</div>';
+      return;
+    }
+    box.innerHTML = changes.map(function (c) {
+      var what = c.summary_ko || c.excerpt || "본문 변경이 감지되었습니다.";
+      return '<div class="row">' +
+        '<div class="when">' + fmtTime(c.checked_at) + "</div>" +
+        '<div class="who">' + esc(c.name_ko) + "<small>" + esc(c.acronym) + " · " + esc(c.country) + "</small></div>" +
+        '<div class="what">' + esc(what) + "</div>" +
+      "</div>";
+    }).join("");
+  }
+
+  function renderLimits(d) {
+    var blocked = d.agencies.filter(function (a) { return a.blocked; });
+    var failed = d.agencies.filter(function (a) { return a.state !== "ok" && !a.blocked; });
+    var bits = [];
+    bits.push("<b>점검 방식의 한계</b>");
+    bits.push("<ul>");
+    bits.push("<li>자바스크립트로 화면을 그리는 사이트는 본문이 비어 보일 수 있습니다.</li>");
+    bits.push("<li>봇 차단(Cloudflare 등)을 쓰는 기관은 자동 점검이 되지 않아 수동 확인 대상으로 남습니다.</li>");
+    bits.push("<li>변경 ‘감지’는 담당자 확인을 돕는 신호이며, 인증 기준 변경 여부의 최종 판정은 사람이 합니다.</li>");
+    bits.push("</ul>");
+    if (blocked.length) {
+      bits.push('<div style="margin-top:12px"><b>현재 자동 접속이 막힌 기관(' + blocked.length + ")</b> · " +
+        blocked.map(function (a) { return esc(a.acronym) + "(" + (a.http_status || "no response") + ")"; }).join(", ") + "</div>");
+    }
+    if (failed.length) {
+      bits.push('<div style="margin-top:6px"><b>이번 점검 응답 없음(' + failed.length + ")</b> · " +
+        failed.map(function (a) { return esc(a.acronym); }).join(", ") + "</div>");
+    }
+    el("limits").innerHTML = bits.join("");
+  }
+
+  function bind() {
+    el("q").addEventListener("input", function (e) { state.q = e.target.value; renderGrid(); });
+    document.addEventListener("click", function (e) {
+      var s = e.target.closest("[data-state]");
+      if (s) { state.status = s.getAttribute("data-state"); renderChips(); renderGrid(); return; }
+      var r = e.target.closest("[data-region]");
+      if (r) { state.region = r.getAttribute("data-region"); renderChips(); renderGrid(); }
+    });
+  }
+
+  function boot(d, changes) {
+    DATA = d;
+    el("lastRun").textContent = fmtTime(d.generated_at) + " (KST)";
+    if (d.cadence) el("cadence").textContent = d.cadence + " 자동 점검";
+    if (d.run_url) el("runLink").href = d.run_url;
+    if (d.repo) el("repoLink").href = "https://github.com/" + d.repo;
+
+    if (d.digest_ko) {
+      el("digestBox").hidden = false;
+      el("digestList").innerHTML = d.digest_ko.split("\n").filter(Boolean).map(function (line) {
+        return "<li>" + esc(line.replace(/^[-•]\s*/, "")) + "</li>";
+      }).join("");
+    }
+    renderStats(d);
+    renderChips();
+    renderGrid();
+    renderChanges(changes);
+    renderLimits(d);
+    bind();
+  }
+
+  function fail(msg) {
+    el("lastRun").textContent = "데이터 없음";
+    el("grid").innerHTML = '<div class="empty" style="grid-column:1/-1">' + esc(msg) + "</div>";
+    el("stats").innerHTML = "";
+  }
+
+  Promise.all([
+    fetch("data/status.json?v=" + Date.now()).then(function (r) { if (!r.ok) throw new Error("status.json HTTP " + r.status); return r.json(); }),
+    fetch("data/changes.json?v=" + Date.now()).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
+  ]).then(function (res) { boot(res[0], res[1]); })
+    .catch(function (e) { fail("점검 데이터를 불러오지 못했습니다. (" + e.message + ")"); });
+})();
+</script>
+</body>
+</html>
