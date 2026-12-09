@@ -269,6 +269,39 @@ def browser_available() -> bool:
         return False
 
 
+def _ensure_browser_binary() -> bool:
+    """playwright 패키지는 있는데 chromium 실행 파일이 없는 경우 한 번 설치한다.
+
+    CI 처럼 매번 새 환경에서 돌 때, 워크플로우에 설치 단계를 따로 두지 않아도
+    브라우저 렌더링 기관을 점검할 수 있게 한다. 설치에 실패하면 False.
+    """
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception:  # noqa: BLE001
+        return False
+
+    def can_launch() -> bool:
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
+                browser.close()
+            return True
+        except Exception:  # noqa: BLE001
+            return False
+
+    if can_launch():
+        return True
+    print("  chromium 실행 파일이 없어 설치를 시도합니다(playwright install)")
+    try:
+        subprocess.run(
+            [sys.executable, "-m", "playwright", "install", "chromium"],
+            timeout=600, check=False, capture_output=True,
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"  브라우저 설치 실패: {type(exc).__name__}")
+    return can_launch()
+
+
 def browser_fetch_many(targets: list[tuple[str, str]]) -> dict[str, dict]:
     """여러 URL을 한 번의 브라우저 실행으로 렌더링해 HTML을 가져온다.
 
@@ -279,15 +312,15 @@ def browser_fetch_many(targets: list[tuple[str, str]]) -> dict[str, dict]:
     results: dict[str, dict] = {}
     if not targets:
         return results
-    try:
-        from playwright.sync_api import sync_playwright
-    except Exception as exc:  # noqa: BLE001
+    if not _ensure_browser_binary():
         for key, url in targets:
             results[key] = {
                 "status": None, "final_url": url, "body": b"", "method": "browser",
-                "error": f"playwright unavailable: {type(exc).__name__}", "tls_verified": True,
+                "error": "브라우저 실행 환경을 준비하지 못했습니다", "tls_verified": True,
             }
         return results
+    from playwright.sync_api import sync_playwright
+
     with sync_playwright() as p:
         launch = lambda: p.chromium.launch(  # noqa: E731
             headless=True,
@@ -296,18 +329,28 @@ def browser_fetch_many(targets: list[tuple[str, str]]) -> dict[str, dict]:
         browser = launch()
         for key, url in targets:
             best: dict | None = None
-            for attempt, (wait_ms, settle) in enumerate(
-                ((3500, "domcontentloaded"), (7000, "load")), start=1
-            ):
+            best_text = 0
+            for attempt in (1, 2):
                 page = None
                 try:
                     context = browser.new_context(
                         user_agent=UA, locale="en-US", viewport={"width": 1366, "height": 900},
                     )
                     page = context.new_page()
-                    response = page.goto(url, wait_until=settle, timeout=30000)
-                    page.wait_for_timeout(wait_ms)
-                    body = page.content().encode("utf-8", "ignore")
+                    response = page.goto(url, wait_until="domcontentloaded", timeout=30000)
+                    # 화면을 스크립트로 채우거나 보안 확인(F5·Cloudflare)을 거치는 사이트는
+                    # 본문이 늦게 나타난다. 실제 본문 글자가 400자 이상 잡힐 때까지 기다린다.
+                    text_len = 0
+                    body = b""
+                    for _ in range(20):
+                        page.wait_for_timeout(1000)
+                        try:
+                            body = page.content().encode("utf-8", "ignore")
+                        except Exception:  # noqa: BLE001
+                            body = b""
+                        text_len = len(extract(body)["text"]) if body else 0
+                        if text_len >= 400 and not _challenged({"body": body}):
+                            break
                     candidate = {
                         "status": response.status if response else 200,
                         "final_url": page.url,
@@ -316,9 +359,9 @@ def browser_fetch_many(targets: list[tuple[str, str]]) -> dict[str, dict]:
                         "error": None,
                         "tls_verified": True,
                     }
-                    if best is None or len(body) > len(best["body"]):
-                        best = candidate
-                    if _usable(candidate):
+                    if text_len > best_text:
+                        best, best_text = candidate, text_len
+                    if text_len > 300 and not _challenged(candidate):
                         break
                 except Exception as exc:  # noqa: BLE001
                     if best is None:
