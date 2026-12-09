@@ -28,6 +28,21 @@ from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
 
+try:  # 뉴스(RSS) 피드를 점검할 때 나오는 파서 경고가 로그를 가리지 않게 한다.
+    from bs4 import XMLParsedAsHTMLWarning
+    import warnings
+
+    warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
+except Exception:  # noqa: BLE001
+    pass
+
+try:  # TLS 지문까지 브라우저와 맞춰 주는 선택 의존성(있으면 사용)
+    from curl_cffi import requests as cffi_requests
+    HAVE_CFFI = True
+except Exception:  # noqa: BLE001
+    cffi_requests = None
+    HAVE_CFFI = False
+
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / "catalog" / "agencies.json"
 SNAP_DIR = ROOT / "data" / "snapshots"
@@ -46,7 +61,8 @@ HEADERS = {
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "en-US,en;q=0.9,ko;q=0.8,ja;q=0.7",
 }
-TIMEOUT = 30
+TIMEOUT = 25
+CONNECT_TIMEOUT = 8
 MAX_TEXT = 40000
 MAX_HEADINGS = 120
 MAX_DIFF_LINES = 14
@@ -58,8 +74,10 @@ NOISE = re.compile(
 )
 CHANGE_HISTORY_LIMIT = 60
 CHALLENGE = re.compile(
-    r"(?i)(just a moment|browser verification|checking your browser|attention required"
-    r"|enable javascript and cookies|cf-chl|ddos protection|are you a robot)"
+    r"(?i)(just a moment|browser verification|__browser-challenge|security verification"
+    r"|checking your browser|attention required|access denied"
+    r"|enable javascript and cookies|cf-chl|ddos protection|are you a robot"
+    r"|request unsuccessful|incapsula incident)"
 )
 
 
@@ -69,13 +87,14 @@ CHALLENGE = re.compile(
 def _requests_get(url: str) -> dict:
     tls_verified = True
     try:
-        r = requests.get(url, headers=HEADERS, timeout=TIMEOUT, allow_redirects=True)
+        r = requests.get(url, headers=HEADERS, timeout=(CONNECT_TIMEOUT, TIMEOUT), allow_redirects=True)
     except requests.exceptions.SSLError:
         # 일부 정부·기관 사이트는 중간 인증서가 빠져 브라우저 외 클라이언트에서
         # 체인이 끊긴다. 점검 목적의 본문 수집에 한해 검증을 건너뛰고 표시를 남긴다.
         tls_verified = False
         try:
-            r = requests.get(url, headers=HEADERS, timeout=TIMEOUT, allow_redirects=True, verify=False)
+            r = requests.get(url, headers=HEADERS, timeout=(CONNECT_TIMEOUT, TIMEOUT),
+                             allow_redirects=True, verify=False)
         except Exception as exc:  # noqa: BLE001
             return {
                 "status": None, "final_url": url, "body": b"", "method": "requests",
@@ -96,18 +115,51 @@ def _requests_get(url: str) -> dict:
     }
 
 
+def _cffi_get(url: str) -> dict:
+    """브라우저 TLS 지문(curl_cffi impersonate)으로 재시도.
+
+    일부 기관은 파이썬 requests 의 TLS 지문을 보고 연결을 끊거나 403 을 준다.
+    Chrome 지문으로 바꾸면 정상 응답하는 경우가 있어 두 번째 경로로 쓴다.
+    """
+    if not HAVE_CFFI:
+        return {"status": None, "final_url": url, "body": b"", "method": "cffi",
+                "error": "curl_cffi not installed", "tls_verified": True}
+    last: dict = {"status": None, "final_url": url, "body": b"", "method": "cffi",
+                  "error": "curl_cffi failed", "tls_verified": True}
+    for profile in ("chrome", "chrome124"):
+        try:
+            r = cffi_requests.get(
+                url, impersonate=profile, timeout=TIMEOUT, allow_redirects=True, verify=False,
+                headers={"Accept-Language": "en-US,en;q=0.9,ko;q=0.8"},
+            )
+            last = {
+                "status": r.status_code,
+                "final_url": str(r.url),
+                "body": r.content,
+                "method": "cffi",
+                "error": None if r.status_code < 400 else f"HTTP {r.status_code}",
+                "tls_verified": True,
+            }
+            if r.status_code < 400 and len(r.content) > 200:
+                return last
+        except Exception as exc:  # noqa: BLE001
+            last = {"status": None, "final_url": url, "body": b"", "method": "cffi",
+                    "error": f"{type(exc).__name__}: {exc}", "tls_verified": True}
+    return last
+
+
 def _curl_get(url: str) -> dict:
     """curl 폴백.
 
     일부 기관(WAF)은 TLS 지문으로 파이썬 클라이언트를 끊는다. curl 은 통과하는
-    경우가 있어 두 번째 경로로 사용한다(TLS 1.2 제한까지 한 번 더 시도).
+    경우가 있어 다음 경로로 사용한다(TLS 1.2·HTTP/1.1 강제까지 시도).
     """
     if not shutil.which("curl"):
         return {"status": None, "final_url": url, "body": b"", "method": "curl",
                 "error": "curl not installed", "tls_verified": True}
     last: dict = {"status": None, "final_url": url, "body": b"", "method": "curl",
                   "error": "curl failed", "tls_verified": True}
-    for extra in ([], ["--tls-max", "1.2"]):
+    for extra in ([], ["--tls-max", "1.2"], ["--http1.1"]):
         fd, path = tempfile.mkstemp(prefix="kikom-")
         os.close(fd)
         try:
@@ -143,17 +195,160 @@ def _curl_get(url: str) -> dict:
     return last
 
 
+def _challenged(result: dict) -> bool:
+    """봇 확인·차단 안내 페이지를 정상 응답에서 걸러 낸다."""
+    body = result.get("body") or b""
+    if not body:
+        return False
+    head = body[:6000].decode("utf-8", "ignore")
+    return bool(CHALLENGE.search(head))
+
+
+def _usable(result: dict) -> bool:
+    status = result.get("status")
+    return bool(status and status < 400 and len(result.get("body") or b"") > 200
+                and not _challenged(result))
+
+
+def _dns_failure(result: dict) -> bool:
+    text = (result.get("error") or "").lower()
+    return any(key in text for key in (
+        "could not resolve", "name or service not known", "name resolution",
+        "dns", "nodename nor servname",
+    ))
+
+
+def _timeout_failure(result: dict) -> bool:
+    text = (result.get("error") or "").lower()
+    return "time" in text and ("out" in text or "exceed" in text)
+
+
 def fetch(url: str) -> dict:
-    first = _requests_get(url)
-    if first["status"] and first["status"] < 400 and first["body"]:
-        return first
-    second = _curl_get(url)
-    if second["status"] and second["status"] < 400 and second["body"]:
-        second["error"] = None
-        return second
-    if second["status"] and not first["status"]:
-        return second
-    return first if first["status"] else second
+    """requests → 브라우저 TLS 지문(curl_cffi) → curl 순으로 시도한다.
+
+    정상 본문을 얻은 첫 경로를 쓰고, 모두 실패하면 가장 정보가 많은 결과를 남긴다.
+    도메인이 사라진 경우(DNS 실패)와 연속 시간 초과는 다른 경로로도 결과가
+    달라지지 않으므로 곧바로 마친다.
+    """
+    attempts: list[dict] = []
+    for getter in (_requests_get, _cffi_get, _curl_get):
+        result = getter(url)
+        attempts.append(result)
+        if _usable(result):
+            result["error"] = None
+            return result
+        if _dns_failure(result):
+            break
+        if _timeout_failure(result) and len(attempts) >= 2:
+            break
+    # 모두 실패: 상태 코드가 있는 결과를 우선, 없으면 오류 메시지가 있는 결과
+    with_status = [a for a in attempts if a.get("status")]
+    if with_status:
+        return with_status[0]
+    for attempt in attempts:
+        if attempt.get("error"):
+            return attempt
+    return attempts[-1] if attempts else {
+        "status": None, "final_url": url, "body": b"", "method": "none",
+        "error": "no attempt", "tls_verified": True,
+    }
+
+
+# --------------------------------------------------------------------------- #
+# 브라우저 렌더링(자바스크립트로 화면을 그리는 기관용)
+# --------------------------------------------------------------------------- #
+def _new_page_ua() -> str:
+    return UA
+
+
+def browser_available() -> bool:
+    try:
+        from playwright.sync_api import sync_playwright  # noqa: F401
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def browser_fetch_many(targets: list[tuple[str, str]]) -> dict[str, dict]:
+    """여러 URL을 한 번의 브라우저 실행으로 렌더링해 HTML을 가져온다.
+
+    자바스크립트 보안 확인(F5·Cloudflare 등)을 통과해야 본문을 얻는 기관은
+    일반 HTTP 클라이언트로는 내용을 볼 수 없다. GitHub Actions 에는
+    playwright + chromium 을 설치해 두고 이 경로를 쓴다.
+    """
+    results: dict[str, dict] = {}
+    if not targets:
+        return results
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception as exc:  # noqa: BLE001
+        for key, url in targets:
+            results[key] = {
+                "status": None, "final_url": url, "body": b"", "method": "browser",
+                "error": f"playwright unavailable: {type(exc).__name__}", "tls_verified": True,
+            }
+        return results
+    with sync_playwright() as p:
+        launch = lambda: p.chromium.launch(  # noqa: E731
+            headless=True,
+            args=["--no-sandbox", "--disable-blink-features=AutomationControlled"],
+        )
+        browser = launch()
+        for key, url in targets:
+            best: dict | None = None
+            for attempt, (wait_ms, settle) in enumerate(
+                ((3500, "domcontentloaded"), (7000, "load")), start=1
+            ):
+                page = None
+                try:
+                    context = browser.new_context(
+                        user_agent=UA, locale="en-US", viewport={"width": 1366, "height": 900},
+                    )
+                    page = context.new_page()
+                    response = page.goto(url, wait_until=settle, timeout=30000)
+                    page.wait_for_timeout(wait_ms)
+                    body = page.content().encode("utf-8", "ignore")
+                    candidate = {
+                        "status": response.status if response else 200,
+                        "final_url": page.url,
+                        "body": body,
+                        "method": "browser",
+                        "error": None,
+                        "tls_verified": True,
+                    }
+                    if best is None or len(body) > len(best["body"]):
+                        best = candidate
+                    if _usable(candidate):
+                        break
+                except Exception as exc:  # noqa: BLE001
+                    if best is None:
+                        best = {
+                            "status": None, "final_url": url, "body": b"", "method": "browser",
+                            "error": f"{type(exc).__name__}: {exc}", "tls_verified": True,
+                        }
+                finally:
+                    try:
+                        if page is not None:
+                            page.close()
+                    except Exception:  # noqa: BLE001
+                        pass
+                    try:
+                        if not browser.is_connected():
+                            browser = launch()
+                    except Exception:  # noqa: BLE001
+                        try:
+                            browser = launch()
+                        except Exception:  # noqa: BLE001
+                            break
+            results[key] = best or {
+                "status": None, "final_url": url, "body": b"", "method": "browser",
+                "error": "렌더링 결과를 얻지 못했습니다", "tls_verified": True,
+            }
+        try:
+            browser.close()
+        except Exception:  # noqa: BLE001
+            pass
+    return results
 
 
 # --------------------------------------------------------------------------- #
@@ -355,21 +550,37 @@ def humanize_error(status: int | None, err: str | None) -> str:
     return "응답을 받지 못했습니다"
 
 
-def check_one(agency: dict, now_iso: str, prev_row: dict | None) -> dict:
-    result = fetch(agency["url"])
+def check_one(agency: dict, now_iso: str, prev_row: dict | None,
+              prefetched: dict | None = None) -> dict:
+    target_url = agency.get("fetch_url") or agency["url"]
+    if prefetched is not None:
+        result = prefetched
+    elif agency.get("fetch_mode") == "browser":
+        result = {
+            "status": None, "final_url": target_url, "body": b"", "method": "browser",
+            "error": "브라우저 렌더링을 사용할 수 없습니다", "tls_verified": True,
+        }
+    else:
+        result = fetch(target_url)
     status = result["status"]
-    ok = bool(status and status < 400 and len(result["body"]) > 200)
+    ok = _usable(result)
     row = {
         "id": agency["id"],
         "name_ko": agency["name_ko"],
         "name_en": agency["name_en"],
         "acronym": agency["acronym"],
+        "former_acronym": agency.get("former_acronym"),
         "country": agency["country"],
         "region": agency["region"],
         "field": agency["field"],
         "role": agency["role"],
         "group": agency["group"],
         "url": agency["url"],
+        "fetch_url": target_url,
+        "alt_url": agency.get("alt_url"),
+        "alt_label": agency.get("alt_label"),
+        "access_note_ko": agency.get("access_note_ko"),
+        "fetch_note_ko": agency.get("fetch_note_ko"),
         "note_ko": agency["note_ko"],
         "watch": agency.get("watch", []),
         "checked_at": now_iso,
@@ -378,10 +589,16 @@ def check_one(agency: dict, now_iso: str, prev_row: dict | None) -> dict:
         "method": result["method"],
         "tls_verified": result.get("tls_verified", True),
         "state": "ok" if ok else "error",
-        "blocked": bool(status in (401, 403, 429, 503)),
+        "blocked": bool(status in (401, 403, 429, 503)) or (not ok and _challenged(result)),
         "empty_page": False,
-        "error": None if ok else (result["error"] or f"HTTP {status}"),
-        "error_ko": None if ok else humanize_error(status, result["error"]),
+        "error": None if ok else (
+            "봇 확인(차단) 페이지가 반환되어 본문을 얻지 못했습니다" if _challenged(result)
+            else (result["error"] or f"HTTP {status}")
+        ),
+        "error_ko": None if ok else (
+            "기관이 자동 접속을 제한하여 본문을 받지 못했습니다" if _challenged(result)
+            else humanize_error(status, result["error"])
+        ),
         "title": "",
         "core_hash": None,
         "text_hash": None,
@@ -474,6 +691,8 @@ def main() -> int:
     parser.add_argument("--limit", type=int, help="앞에서부터 N개만 점검")
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--no-summary", action="store_true", help="Gemini 요약 생략")
+    parser.add_argument("--no-browser", action="store_true",
+                        help="브라우저 렌더링을 쓰지 않는다(자바스크립트 사이트는 수동 확인으로 남김)")
     args = parser.parse_args()
 
     catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
@@ -489,8 +708,24 @@ def main() -> int:
     previous = load_previous()
 
     print(f"[{now_iso}] 점검 대상 {len(agencies)}개 기관")
+
+    # 자바스크립트로 화면을 그리는 기관은 브라우저로 먼저 본문을 받아 둔다.
+    browser_targets = [(a["id"], a.get("fetch_url") or a["url"])
+                       for a in agencies if a.get("fetch_mode") == "browser"]
+    rendered: dict[str, dict] = {}
+    if browser_targets and not args.no_browser:
+        if browser_available():
+            print(f"  브라우저 렌더링 {len(browser_targets)}개: "
+                  + ", ".join(key for key, _ in browser_targets))
+            rendered = browser_fetch_many(browser_targets)
+        else:
+            print("  Playwright 미설치 — 브라우저 렌더링 대상은 수동 확인으로 기록")
+
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-        rows = list(pool.map(lambda a: check_one(a, now_iso, previous.get(a["id"])), agencies))
+        rows = list(pool.map(
+            lambda a: check_one(a, now_iso, previous.get(a["id"]), rendered.get(a["id"])),
+            agencies,
+        ))
 
     ok = sum(1 for r in rows if r["state"] == "ok")
     errors = len(rows) - ok

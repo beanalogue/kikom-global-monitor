@@ -1,5 +1,5 @@
 {
-  "catalog_version": "1.0.0",
+  "catalog_version": "1.1.0",
   "updated": "2026-12-09",
   "basis": "「국가별 전통·보완대체의학 교육 평가인증기관 현황조사」(2025년 개정판) 수록 21개 기관 + 국제 품질보증 네트워크 및 참고 기관",
   "agencies": [
@@ -15,7 +15,11 @@
       "group": "survey2025",
       "url": "https://www.ikmee.or.kr/",
       "note_ko": "한국 한의학교육 평가·인증을 수행하는 기관(2004년 설립). 「국가별 전통·보완대체의학 교육 평가인증기관 현황조사」 발간 주체.",
-      "watch": ["인증기준", "공지", "사업계획"]
+      "watch": [
+        "인증기준",
+        "공지",
+        "사업계획"
+      ]
     },
     {
       "id": "jlom",
@@ -29,7 +33,11 @@
       "group": "survey2025",
       "url": "https://jlom.umin.jp/index_JLOM_e.html",
       "note_ko": "일본 전통의학 관련 4개 학회와 2개 WHO 협력센터로 구성된 연락체(2005년 설립). WHO ICD-11·ISO/TC249 전통의학 표준화 대응.",
-      "watch": ["표준", "총회", "공지"]
+      "watch": [
+        "표준",
+        "총회",
+        "공지"
+      ]
     },
     {
       "id": "ayush",
@@ -41,9 +49,14 @@
       "field": "인도 전통의학·동종요법",
       "role": "정부 기관",
       "group": "survey2025",
-      "url": "https://www.ayush.gov.in/",
-      "note_ko": "인도 전통의학(아유르베다·요가·우나니·시다)과 동종요법을 총괄하는 정부 부처. 교육·연구·규제 정책을 관장.",
-      "watch": ["정책", "공고", "교육"]
+      "url": "https://ayush.gov.in/",
+      "note_ko": "인도 전통의학(아유르베다·요가·우나니·시다)과 동종요법을 총괄하는 정부 부처. 교육·연구·규제 정책을 관장합니다.",
+      "watch": [
+        "정책",
+        "공고",
+        "교육"
+      ],
+      "fetch_mode": "browser"
     },
     {
       "id": "dghs",
@@ -57,7 +70,10 @@
       "group": "survey2025",
       "url": "https://dghs.gov.bd/",
       "note_ko": "방글라데시 보건부 산하 보건서비스 총국. 현황조사에서 전통의학 교육 인증 관련 기관으로 수록.",
-      "watch": ["공지", "법령"]
+      "watch": [
+        "공지",
+        "법령"
+      ]
     },
     {
       "id": "thaimed",
@@ -71,7 +87,11 @@
       "group": "survey2025",
       "url": "https://thaimed.or.th/",
       "note_ko": "태국 전통의학 의료인의 면허 등록과 교육과정 인증을 담당하는 법정 위원회. 보건부 전통의학·대체의학국(DTAM) 산하에 사무국을 둠.",
-      "watch": ["공지", "인증기준"]
+      "watch": [
+        "공지",
+        "인증기준"
+      ],
+      "access_note_ko": "기관 홈페이지가 해외 네트워크에서 응답하지 않아(태국 외 접속 제한으로 추정) 자동 점검이 어렵습니다. 담당자 수동 확인이 필요합니다."
     },
     {
       "id": "tcmpb",
@@ -85,21 +105,32 @@
       "group": "survey2025",
       "url": "https://www.tcmpb.gov.sg/",
       "note_ko": "싱가포르 전통중의학(TCM) 의료인의 등록·면허를 담당하는 법정 위원회. 보건부(Health Professionals Portal) 소속.",
-      "watch": ["등록", "공지", "교육기관"]
+      "watch": [
+        "등록",
+        "공지",
+        "교육기관"
+      ]
     },
     {
       "id": "nccaom",
-      "name_ko": "미국 침술·동양의학 국가자격위원회",
-      "name_en": "National Certification Commission for Acupuncture and Oriental Medicine",
-      "acronym": "NCCAOM",
+      "name_ko": "미국 침구·약초의학 국가인증위원회",
+      "name_en": "National Certification Board for Acupuncture and Herbal Medicine",
+      "acronym": "NCBAHM",
       "country": "미국",
       "region": "아메리카",
       "field": "CAM",
       "role": "민간 자격인증기관",
       "group": "survey2025",
-      "url": "https://www.nccaom.org/",
-      "note_ko": "미국 침술·동양의학 실무자의 국가자격 인증을 수행하는 민간 위원회. 2026년 12월 확인 시 공식 도메인이 ncbahm.org로 전환되어 있음.",
-      "watch": ["자격", "시험", "공지"]
+      "url": "https://www.ncbahm.org/",
+      "note_ko": "미국 침구·약초의학 실무자의 국가 자격 인증을 수행하는 민간 위원회. 2026년 1월 NCCAOM(National Certification Commission for Acupuncture and Oriental Medicine)에서 현 명칭으로 개편되고 공식 사이트도 ncbahm.org로 이전했습니다.",
+      "watch": [
+        "자격",
+        "시험",
+        "공지"
+      ],
+      "former_acronym": "NCCAOM",
+      "fetch_url": "https://www.ncbahm.org/feed/",
+      "fetch_note_ko": "공지·뉴스(RSS) 페이지를 점검합니다."
     },
     {
       "id": "acatm",
@@ -113,7 +144,10 @@
       "group": "survey2025",
       "url": "https://acatm.org/",
       "note_ko": "미국 대체·전통의학 교육 프로그램을 인증하는 민간 위원회.",
-      "watch": ["인증기준", "공지"]
+      "watch": [
+        "인증기준",
+        "공지"
+      ]
     },
     {
       "id": "acahm",
@@ -127,7 +161,10 @@
       "group": "survey2025",
       "url": "https://www.acahm.org/",
       "note_ko": "미국 침술·한약(동아시아의학) 교육 프로그램 인증위원회. 옛 약어 ACAOM.",
-      "watch": ["인증기준", "공지"]
+      "watch": [
+        "인증기준",
+        "공지"
+      ]
     },
     {
       "id": "cnme",
@@ -141,7 +178,10 @@
       "group": "survey2025",
       "url": "https://cnme.org/",
       "note_ko": "미국 자연의학 박사(ND) 교육 프로그램을 인증하는 민간 위원회.",
-      "watch": ["인증기준", "공지"]
+      "watch": [
+        "인증기준",
+        "공지"
+      ]
     },
     {
       "id": "nama",
@@ -155,7 +195,11 @@
       "group": "survey2025",
       "url": "https://www.ayurvedanama.org/",
       "note_ko": "미국 아유르베다 의학 전문직 협회. 교육·자격 기준을 제시.",
-      "watch": ["교육", "자격", "공지"]
+      "watch": [
+        "교육",
+        "자격",
+        "공지"
+      ]
     },
     {
       "id": "baab",
@@ -169,7 +213,10 @@
       "group": "survey2025",
       "url": "https://www.baab.org.uk/",
       "note_ko": "영국 침술 학위과정을 인증하는 독립 위원회.",
-      "watch": ["인증기준", "공지"]
+      "watch": [
+        "인증기준",
+        "공지"
+      ]
     },
     {
       "id": "bacc",
@@ -183,7 +230,11 @@
       "group": "survey2025",
       "url": "https://www.acupuncture.org.uk/",
       "note_ko": "영국 침술사 전문직 협회. 회원 등록·윤리·교육 기준을 운영.",
-      "watch": ["회원", "교육", "공지"]
+      "watch": [
+        "회원",
+        "교육",
+        "공지"
+      ]
     },
     {
       "id": "tcmab",
@@ -197,7 +248,10 @@
       "group": "survey2025",
       "url": "https://www.atcm.co.uk/education/accreditation",
       "note_ko": "영국 중의학(TCM) 교육과정을 인증하는 위원회. 중의학·침술 협회(ATCM) 산하.",
-      "watch": ["인증기준", "인증과정"]
+      "watch": [
+        "인증기준",
+        "인증과정"
+      ]
     },
     {
       "id": "ehtpa",
@@ -211,7 +265,12 @@
       "group": "survey2025",
       "url": "https://ehtpa.org/",
       "note_ko": "유럽 약초·전통의학 실무자 단체들의 연합. 교육·규제 기준 조정.",
-      "watch": ["교육기준", "규제", "공지"]
+      "watch": [
+        "교육기준",
+        "규제",
+        "공지"
+      ],
+      "access_note_ko": "기관 홈페이지가 자동 접속에 대해 보안 검증을 요구합니다. 브라우저로 직접 확인해야 합니다."
     },
     {
       "id": "etcma",
@@ -225,7 +284,12 @@
       "group": "survey2025",
       "url": "https://www.etcma.org/",
       "note_ko": "유럽 각국 중의학 협회의 연합체. 교육·안전 기준 공유.",
-      "watch": ["교육", "공지"]
+      "watch": [
+        "교육",
+        "공지"
+      ],
+      "fetch_mode": "browser",
+      "access_note_ko": "기관 홈페이지가 자동 접속 확인(보안 검증)을 요구해, 확인되지 않으면 수동 확인 대상으로 표시됩니다."
     },
     {
       "id": "fht",
@@ -239,7 +303,10 @@
       "group": "survey2025",
       "url": "https://www.fht.org.uk/",
       "note_ko": "영국 전인치료·보완요법 실무자 연합. 인정 요법 목록을 운영.",
-      "watch": ["인정요법", "회원"]
+      "watch": [
+        "인정요법",
+        "회원"
+      ]
     },
     {
       "id": "epasa",
@@ -251,9 +318,12 @@
       "field": "전통의학",
       "role": "전문직 협회",
       "group": "survey2025",
-      "url": "https://epasa.co.za/",
-      "note_ko": "남아프리카공화국 민간요법(에스노메디신) 실무자 협회. 현황조사 수록 기관.",
-      "watch": ["공지", "교육"]
+      "url": "https://eppasa.co.za/",
+      "note_ko": "남아프리카공화국 민족의학(에스노메디신) 실무자 협회(1987년 설립). 교육기관 인증과 실무자 등록 기준을 운영하며, 공식 홈페이지는 eppasa.co.za입니다(기존 epasa.co.za는 접속되지 않음).",
+      "watch": [
+        "공지",
+        "교육"
+      ]
     },
     {
       "id": "tmpc",
@@ -265,9 +335,15 @@
       "field": "전통·대체의학",
       "role": "법정 규제기관",
       "group": "survey2025",
-      "url": "https://tmpcghana.org/",
+      "url": "https://www.tmpc.gov.gh/",
       "note_ko": "가나 전통·대체의학 실무자를 등록·규제하는 법정 위원회.",
-      "watch": ["등록", "공지"]
+      "watch": [
+        "등록",
+        "공지"
+      ],
+      "alt_url": "https://moh.gov.gh/traditional-medicine-practice-council/",
+      "alt_label": "가나 보건부 소개 페이지",
+      "access_note_ko": "기관 홈페이지가 해외 접속을 차단(\"Access denied\")하고 있어, 자동 점검 시 수동 확인 대상으로 표시됩니다."
     },
     {
       "id": "atms",
@@ -281,7 +357,11 @@
       "group": "survey2025",
       "url": "https://www.atms.com.au/",
       "note_ko": "호주 자연의학·전인의학 실무자 협회. 요법별 교육·회원 기준을 운영.",
-      "watch": ["교육", "회원", "공지"]
+      "watch": [
+        "교육",
+        "회원",
+        "공지"
+      ]
     },
     {
       "id": "nzamh",
@@ -295,7 +375,10 @@
       "group": "survey2025",
       "url": "https://nzamh.org.nz/",
       "note_ko": "뉴질랜드 의료약초학자 협회. 교육·임상 기준을 운영.",
-      "watch": ["교육", "공지"]
+      "watch": [
+        "교육",
+        "공지"
+      ]
     },
     {
       "id": "inqaahe",
@@ -309,7 +392,12 @@
       "group": "network",
       "url": "https://www.inqaahe.org/",
       "note_ko": "고등교육 질보증 기관의 국제 네트워크. 2.2 사업의 회원 자격 유지 대상.",
-      "watch": ["회원", "총회", "공지", "인증기준"]
+      "watch": [
+        "회원",
+        "총회",
+        "공지",
+        "인증기준"
+      ]
     },
     {
       "id": "chea",
@@ -323,7 +411,10 @@
       "group": "network",
       "url": "https://www.chea.org/",
       "note_ko": "미국 고등교육 인증기관의 전국 조정기구. 국제 품질보증 기준·CIQG 활동.",
-      "watch": ["인증기준", "공지"]
+      "watch": [
+        "인증기준",
+        "공지"
+      ]
     },
     {
       "id": "apqn",
@@ -337,7 +428,11 @@
       "group": "network",
       "url": "https://www.apqn.org/",
       "note_ko": "아시아·태평양 지역 고등교육 질보증 기관 네트워크. 역내 인증기관 협력 창구.",
-      "watch": ["회원", "공지", "총회"]
+      "watch": [
+        "회원",
+        "공지",
+        "총회"
+      ]
     },
     {
       "id": "qaa",
@@ -351,7 +446,11 @@
       "group": "network",
       "url": "https://www.qaa.ac.uk/",
       "note_ko": "영국 고등·제3기 교육의 질보증 기관. 국가 자격체계·기준 문서를 발간.",
-      "watch": ["기준", "공지", "보고서"]
+      "watch": [
+        "기준",
+        "공지",
+        "보고서"
+      ]
     },
     {
       "id": "enqa",
@@ -365,7 +464,11 @@
       "group": "network",
       "url": "https://www.enqa.eu/",
       "note_ko": "유럽 고등교육 질보증 기관 협회. ESG(유럽 질보증 기준) 운영의 중심.",
-      "watch": ["ESG", "회원", "공지"]
+      "watch": [
+        "ESG",
+        "회원",
+        "공지"
+      ]
     },
     {
       "id": "wfme",
@@ -379,7 +482,11 @@
       "group": "network",
       "url": "https://wfme.org/",
       "note_ko": "세계 의학교육 인증 기준(Global Standards)을 제·개정하고 인증기관을 승인하는 국제 기구.",
-      "watch": ["인증기준", "공지", "승인기관"]
+      "watch": [
+        "인증기준",
+        "공지",
+        "승인기관"
+      ]
     },
     {
       "id": "who-tcm",
@@ -393,7 +500,11 @@
       "group": "network",
       "url": "https://www.who.int/health-topics/traditional-complementary-and-integrative-medicine",
       "note_ko": "WHO의 전통·보완·통합의학 주제 페이지. 국제 전략·보고서·통계의 기준 출처.",
-      "watch": ["전략", "보고서", "통계"]
+      "watch": [
+        "전략",
+        "보고서",
+        "통계"
+      ]
     },
     {
       "id": "ncism",
@@ -407,7 +518,10 @@
       "group": "extra",
       "url": "https://ncismindia.org/",
       "note_ko": "인도 아유르베다·시다·우나니 교육기관의 실제 인증을 담당하는 국가위원회. 현황조사에는 부처(AYUSH)만 수록.",
-      "watch": ["인증기준", "공지"]
+      "watch": [
+        "인증기준",
+        "공지"
+      ]
     },
     {
       "id": "cmba",
@@ -421,7 +535,11 @@
       "group": "extra",
       "url": "https://www.chinesemedicineboard.gov.au/",
       "note_ko": "호주 중의학·침술 의료인의 등록과 인증 교육과정을 관장하는 국가위원회(Ahpra 산하).",
-      "watch": ["등록기준", "공지"]
+      "watch": [
+        "등록기준",
+        "공지"
+      ],
+      "fetch_mode": "browser"
     }
   ]
 }

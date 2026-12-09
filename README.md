@@ -1,15 +1,17 @@
-# 해외 평가인증기관 변경 모니터 (파일럿)
+# 국제 전통·보완대체의학 교육 평가인증기관 모니터
 
-한평원 2027년 사업계획 **2.2 글로벌 네트워크**의 「해외 평가기관 현황 아카이빙 + AI 기반 업데이트 체계」를
-서버 없이 검증하기 위한 파일럿입니다. 목표는 **크레딧 0, 서버비 0원**으로 매주 자동 점검되는 아카이브입니다.
+「국가별 전통·보완대체의학 교육 평가인증기관 현황조사」(2025년 개정판)에 수록된 기관의
+공식 홈페이지를 주 1회 점검하고, 공지·인증기준·교육과정 관련 변경을 기록하는 모니터링 도구입니다.
 
-- 대시보드(Pages): https://beanalogue.github.io/kikom-global-monitor/
+- 대시보드: https://beanalogue.github.io/kikom-global-monitor/
 - 점검 주기: 매주 월요일 09:00 (KST) · `.github/workflows/monitor.yml` (`0 0 * * 1` UTC)
 - 수동 실행: Actions 탭 → **주간 변경 모니터링** → *Run workflow*
 
 ## 무엇을 하나
 
 1. `catalog/agencies.json`에 등록된 기관의 **공식 페이지**를 내려받습니다.
+   - 일반 HTTP(requests) → 브라우저 TLS 지문(curl_cffi) → curl 순으로 시도하고,
+     자바스크립트로 화면을 그리는 기관(`fetch_mode: "browser"`)은 Playwright 로 렌더링해 읽습니다.
 2. 스크립트·스타일·메뉴·바닥글을 걷어낸 본문 텍스트를 정규화하고 SHA-256 해시를 계산합니다.
    - `core_hash`: 제목 + 메타 설명 + h1~h3 → **변경 판정 기준**
    - `text_hash`: 본문 전체 → 경미한 변동 표시
@@ -24,7 +26,8 @@
 
 ```
 catalog/agencies.json        기관 목록(이름·국가·역할·URL·한국어 설명·감시 항목)
-scripts/monitor.py           수집·정규화·해시 비교·이력 기록 (requests + BeautifulSoup)
+scripts/monitor.py           수집·정규화·해시 비교·이력 기록
+                             (requests + curl_cffi + curl + Playwright, BeautifulSoup)
 docs/index.html              대시보드 (정적, status.json을 읽어 렌더링)
 docs/data/status.json        최신 점검 결과 (Actions가 커밋)
 docs/data/changes.json       최근 변경 이력 60건 (대시보드용)
@@ -54,6 +57,15 @@ data/changes.jsonl           변경 이력 원장(append-only)
 }
 ```
 
+선택 필드(특수한 접속 환경의 기관에만 사용):
+
+- `fetch_url`: 대표 URL 대신 실제로 점검할 페이지(예: 뉴스 RSS). 대시보드에는 `url` 이 표시됩니다.
+- `fetch_mode`: `"browser"` 이면 Playwright 로 렌더링해 본문을 읽습니다(자바스크립트 화면, 보안 검증 통과 필요).
+- `fetch_note_ko`: 카드에 표시할 점검 대상 설명(예: “공지·뉴스(RSS) 페이지를 점검합니다.”).
+- `access_note_ko`: 자동 점검이 막힌 이유를 카드에 표시합니다.
+- `alt_url` / `alt_label`: 우회 확인 경로(예: 상급 부처 소개 페이지).
+- `former_acronym`: 개편 전 약어(검색과 카드 표기에 사용).
+
 - `group`: `survey2025`(현황조사 21개 기관) · `network`(INQAAHE 등 국제 네트워크) · `extra`(참고 기관)
 - 공개 저장소이므로 **내부 문서·예산·초안·개인정보는 넣지 않습니다.** 공개된 기관 URL과 공개 정보만 사용합니다.
 
@@ -70,9 +82,11 @@ data/changes.jsonl           변경 이력 원장(append-only)
 
 ```bash
 pip install -r requirements.txt
+python -m playwright install chromium      # 브라우저 렌더링 대상이 있을 때만
 python scripts/monitor.py                 # 전체 점검
 python scripts/monitor.py --only inqaahe  # 한 기관만
 python scripts/monitor.py --limit 5 --no-summary
+python scripts/monitor.py --no-browser    # 브라우저 렌더링 없이(자바스크립트 사이트는 수동 확인으로 남김)
 ```
 
 첫 실행은 모든 기관이 **기준선(baseline)** 으로 저장되고, 변경 판정은 두 번째 실행부터 시작됩니다.
@@ -86,7 +100,8 @@ python scripts/monitor.py --limit 5 --no-summary
 
 ## 알려진 한계
 
-- JavaScript로 내용을 그리는 사이트는 본문이 비어 보일 수 있습니다.
-- Cloudflare 등 봇 차단을 쓰는 기관(NCCAOM 등)은 401/403으로 남아 **수동 확인 대상**입니다.
-  차단이 의심되면 `curl`로 한 번 더 시도합니다.
+- 자바스크립트 보안 검증(Cloudflare·F5 등)을 쓰는 기관은 헤드리스 브라우저로도 확인이 막힐 수 있어,
+  대시보드에 ‘접속 제한 / 확인 불가’로 표시되고 사유가 함께 나옵니다.
+- 해외 IP 접속을 차단하는 기관(예: 태국 전통의학위원회)은 자동 점검이 불가능합니다.
+- 도메인이 사라지거나 이전한 기관은 `catalog/agencies.json`의 URL을 새 주소로 갱신해야 합니다.
 - 변경 감지는 담당자 확인을 돕는 신호입니다. 인증 기준 개정 여부의 최종 판정은 사람이 합니다.
