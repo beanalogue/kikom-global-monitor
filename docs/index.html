@@ -359,7 +359,7 @@
     return '<article class="' + cls + '">' +
       '<div class="card-top">' +
         '<span class="country">' + esc(a.country) + "</span>" +
-        '<span class="region">' + esc(a.region) + "</span>" +
+        '<span class="region">' + (a.region !== a.country ? esc(a.region) : "") + "</span>" +
         '<span class="state ' + st + '">' + stateLabel(a) + "</span>" +
       "</div>" +
       "<h3>" + esc(a.name_ko) + "</h3>" +
