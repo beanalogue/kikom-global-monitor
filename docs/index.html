@@ -318,7 +318,7 @@
     var rows = DATA.agencies;
     var counts = { all: rows.length, changed: 0, ok: 0, error: 0 };
     rows.forEach(function (a) { counts[stateOf(a)]++; });
-    var defs = [["all", "전체"], ["changed", "변경"], ["ok", "정상"], ["error", "오류"]];
+    var defs = [["all", "전체"], ["changed", "변경"], ["ok", "정상"], ["error", "확인 불가"]];
     el("stateChips").innerHTML = defs.map(function (d) {
       return '<button class="chip" data-state="' + d[0] + '" aria-pressed="' + (state.status === d[0]) + '">' +
         d[1] + '<span class="n">' + counts[d[0]] + "</span></button>";
@@ -358,7 +358,7 @@
       : "";
     var errText = a.access_note_ko || a.error_ko || a.error || "응답을 받지 못했습니다";
     var err = st === "error"
-      ? '<div class="errbox">자동 점검 불가 · ' + esc(errText) +
+      ? '<div class="errbox">자동 확인 불가 · ' + esc(errText) +
         (a.last_ok_at ? '<span class="lastok">마지막 정상 확인 ' + fmtTime(a.last_ok_at) + "</span>" : "") + "</div>"
       : "";
     var watch = (a.watch && a.watch.length) ? '<p class="watch">감시 항목 · ' + a.watch.map(esc).join(" · ") + "</p>" : "";
