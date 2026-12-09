@@ -332,6 +332,29 @@ def save_snapshot(agency_id: str, payload: dict) -> None:
     )
 
 
+def humanize_error(status: int | None, err: str | None) -> str:
+    """기술적 오류 문자열을 화면에 보여 줄 한국어 한 줄로 바꾼다."""
+    text = (err or "").lower()
+    if status and 400 <= status < 500:
+        return {
+            401: "접근이 제한되어 있습니다(401)",
+            403: "봇 차단으로 접속이 거부되었습니다(403)",
+            404: "페이지를 찾을 수 없습니다(404)",
+            429: "요청이 제한되었습니다(429)",
+        }.get(status, f"서버가 요청을 거부했습니다({status})")
+    if status and status >= 500:
+        return f"서버 오류가 발생했습니다({status})"
+    if "could not resolve" in text or "name or service not known" in text:
+        return "도메인 주소를 찾지 못했습니다(사이트 이전·폐쇄 가능)"
+    if "timed out" in text or "timeout" in text:
+        return "접속 시간이 초과되었습니다(해외 접속 차단 가능)"
+    if "http/2" in text or "stream" in text or "reset" in text:
+        return "서버가 연결을 끊었습니다(브라우저 외 접속 차단)"
+    if "ssl" in text or "certificate" in text:
+        return "보안 인증서 문제로 접속하지 못했습니다"
+    return "응답을 받지 못했습니다"
+
+
 def check_one(agency: dict, now_iso: str, prev_row: dict | None) -> dict:
     result = fetch(agency["url"])
     status = result["status"]
@@ -358,6 +381,7 @@ def check_one(agency: dict, now_iso: str, prev_row: dict | None) -> dict:
         "blocked": bool(status in (401, 403, 429, 503)),
         "empty_page": False,
         "error": None if ok else (result["error"] or f"HTTP {status}"),
+        "error_ko": None if ok else humanize_error(status, result["error"]),
         "title": "",
         "core_hash": None,
         "text_hash": None,
@@ -397,6 +421,7 @@ def check_one(agency: dict, now_iso: str, prev_row: dict | None) -> dict:
             "봇 확인(차단) 페이지가 반환되어 본문을 얻지 못했습니다" if challenge
             else "본문 텍스트를 얻지 못했습니다(자바스크립트 렌더링 의심)"
         )
+        row["error_ko"] = row["error"]
         snap = load_snapshot(agency["id"])
         if snap:
             row["core_hash"] = snap.get("core_hash")

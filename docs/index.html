@@ -351,8 +351,7 @@
       ? '<details class="diff"><summary>변경 발췌 보기</summary><div class="body">' + esc(a.excerpt) + "</div></details>"
       : "";
     var err = st === "error"
-      ? '<div class="errbox">' + esc(a.error || "응답을 받지 못했습니다") +
-        (a.http_status ? " · HTTP " + esc(a.http_status) : "") +
+      ? '<div class="errbox">자동 점검 불가 · ' + esc(a.error_ko || a.error || "응답을 받지 못했습니다") +
         (a.tls_verified === false ? " · TLS 체인 미검증" : "") + "</div>"
       : "";
     var watch = (a.watch && a.watch.length) ? '<p class="watch">감시 항목 · ' + a.watch.map(esc).join(" · ") + "</p>" : "";
@@ -411,11 +410,11 @@
     bits.push("</ul>");
     if (blocked.length) {
       bits.push('<div style="margin-top:12px"><b>현재 자동 접속이 막힌 기관(' + blocked.length + ")</b> · " +
-        blocked.map(function (a) { return esc(a.acronym) + "(" + (a.http_status || "no response") + ")"; }).join(", ") + "</div>");
+        blocked.map(function (a) { return esc(a.acronym); }).join(", ") + " — 봇 차단으로 본문을 받지 못해 링크로 직접 확인해야 합니다.</div>");
     }
     if (failed.length) {
       bits.push('<div style="margin-top:6px"><b>이번 점검 응답 없음(' + failed.length + ")</b> · " +
-        failed.map(function (a) { return esc(a.acronym); }).join(", ") + "</div>");
+        failed.map(function (a) { return esc(a.acronym); }).join(", ") + " — 화면을 자바스크립트로 그리거나 주소가 응답하지 않는 경우입니다.</div>");
     }
     el("limits").innerHTML = bits.join("");
   }
