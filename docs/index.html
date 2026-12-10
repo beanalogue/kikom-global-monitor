@@ -87,7 +87,7 @@
   .btn:hover{border-color:#CBD5E1; color:var(--ink)}
   .btn.primary{background:var(--teal); border-color:var(--teal); color:#fff}
   .btn.primary:hover{background:var(--teal-dark); border-color:var(--teal-dark); color:#fff}
-  #map{height:400px; background:#EAF1F6; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  #map{height:420px; background:#F7FAFC; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
   .legend{display:flex; gap:14px; flex-wrap:wrap; padding:11px 18px 14px; font-size:11.5px; color:var(--muted); align-items:center}
   .legend span{display:inline-flex; align-items:center; gap:6px}
   .key{width:9px; height:9px; border-radius:50%; display:inline-block; border:2px solid #fff; box-shadow:0 0 0 1px rgba(15,23,42,.14)}
@@ -243,7 +243,7 @@
     .row{flex-wrap:wrap; gap:4px 12px}
     .row .who{width:auto}
     .row .what{flex-basis:100%}
-    #map{height:340px}
+    #map{height:360px}
     .modal-panel{margin:0; border-radius:0; max-height:100vh; min-height:100vh}
   }
   @media (max-width:560px){
@@ -251,7 +251,7 @@
     .grid{grid-template-columns:1fr}
     .top-right{width:100%; margin-left:0}
     .stat .v{font-size:25px}
-    #map{height:300px}
+    #map{height:320px}
     .updates li{grid-template-columns:50px 1fr}
     .kv{grid-template-columns:84px 1fr}
   }
@@ -508,8 +508,10 @@
       el("map").innerHTML = '<div class="empty" style="padding:40px 18px">지도를 표시할 수 없습니다. 아래 기관 목록에서 위치와 동향을 확인해 주세요.</div>';
       return;
     }
-    map = L.map("map", { scrollWheelZoom: false, worldCopyJump: true, attributionControl: false, minZoom: 1, maxZoom: 6, zoomControl: true })
-      .setView([22, 12], 2);
+    map = L.map("map", {
+      scrollWheelZoom: false, attributionControl: false, minZoom: 1, maxZoom: 6, zoomControl: true,
+      maxBounds: [[-70, -190], [85, 190]], maxBoundsViscosity: 1.0
+    }).setView([24, 10], 2);
     map.attributionControl && map.attributionControl.setPrefix(false);
     layer = L.layerGroup().addTo(map);
     drawBasemap();
@@ -565,7 +567,7 @@
         var geo = topojson.feature(topo, topo.objects.countries);
         L.geoJSON(geo, {
           interactive: false,
-          style: { fillColor: "#EDF2F6", fillOpacity: 1, color: "#D6E0E8", weight: 0.7 }
+          style: { fillColor: "#E7EEF4", fillOpacity: 1, color: "#CFDDE8", weight: 0.8 }
         }).addTo(map);
         if (layer) layer.bringToFront();
       })
