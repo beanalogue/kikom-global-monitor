@@ -502,8 +502,8 @@ def diff_excerpt(old: str, new: str) -> str:
 # AI 요약 (Gemma 우선, Gemini 소형 모델 폴백)
 # --------------------------------------------------------------------------- #
 DEFAULT_MODELS = (
-    "gemma-3-27b-it",
-    "gemma-3-12b-it",
+    "gemma-4-31b-it",
+    "gemma-4-26b-a4b-it",
     "gemini-3.5-flash-lite",
     "gemini-2.5-flash-lite",
     "gemini-2.0-flash-lite",
@@ -542,21 +542,31 @@ def topic_from_text(*parts: str) -> str:
     return best
 
 
-def gemini(prompt: str, api_key: str, models: list[str], max_tokens: int = 400) -> tuple[str | None, str | None]:
+# Gemma 4 는 추론(thinking) 토큰을 항상 함께 생성하고 thinkingBudget=0 을 받지 않는다.
+# 출력 한도가 작으면 사고 과정만 잘려 JSON 본문이 사라지므로 넉넉히 준다.
+AI_TIMEOUT = 150
+AI_RETRY_STATUS = (429, 500, 502, 503, 504)
+
+
+def gemini(prompt: str, api_key: str, models: list[str], max_tokens: int = 1600) -> tuple[str | None, str | None]:
+    """모델을 위에서부터 차례로 시도해 첫 응답을 쓴다(과부하·쿼터 응답은 한 번 재시도)."""
     url_tpl = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.2, "maxOutputTokens": max_tokens},
     }
-    resp = None
     for model in models:
-        try:
-            resp = requests.post(
-                url_tpl.format(model),
-                headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
-                json=payload,
-                timeout=90,
-            )
+        for attempt in (1, 2):
+            try:
+                resp = requests.post(
+                    url_tpl.format(model),
+                    headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+                    json=payload,
+                    timeout=AI_TIMEOUT,
+                )
+            except Exception as exc:  # noqa: BLE001
+                print(f"  {model}: {type(exc).__name__}: {exc}", file=sys.stderr)
+                break
             if resp.status_code == 200:
                 data = resp.json()
                 candidates = data.get("candidates") or []
@@ -565,10 +575,14 @@ def gemini(prompt: str, api_key: str, models: list[str], max_tokens: int = 400) 
                     text = "".join(p.get("text", "") for p in parts).strip()
                     if text:
                         return text, model
-            else:
-                print(f"  {model}: HTTP {resp.status_code}", file=sys.stderr)
-        except Exception as exc:  # noqa: BLE001
-            print(f"  {model}: {type(exc).__name__}: {exc}", file=sys.stderr)
+                print(f"  {model}: 빈 응답", file=sys.stderr)
+                break
+            print(f"  {model}: HTTP {resp.status_code}", file=sys.stderr)
+            # "high demand"(503) 같은 일시적 응답은 잠깐 쉬었다 같은 모델로 한 번 더.
+            if resp.status_code in AI_RETRY_STATUS and attempt == 1:
+                time.sleep(5)
+                continue
+            break
     return None, None
 
 
@@ -584,7 +598,8 @@ def summarize_change(agency: dict, excerpt: str, api_key: str, models: list[str]
         "- 무엇이 바뀌었는지, 교육·인증 기준과 관련해 어떤 의미인지 중심으로\n"
         "- 40자 이내로 짧게"
     )
-    return gemini(prompt, api_key, models)
+    text, model = gemini(prompt, api_key, models)
+    return _pick_bullets(text, 3), model
 
 
 def summarize_run(ok: int, total: int, changed: int, errors: int, api_key: str,
@@ -596,7 +611,8 @@ def summarize_run(ok: int, total: int, changed: int, errors: int, api_key: str,
         f"- 본문 변경 감지 {changed}건: {listing}\n"
         "각 줄은 '- '로 시작하고 45자 이내. 사실만 쓰고 추측하지 말 것."
     )
-    return gemini(prompt, api_key, models, max_tokens=300)
+    text, model = gemini(prompt, api_key, models)
+    return _pick_bullets(text, 3), model
 
 
 # --------------------------------------------------------------------------- #
@@ -825,13 +841,32 @@ def summarize_update(agency: dict, item: dict, api_key: str, models: list[str]) 
         "- 교육·인증 기준, 면허·등록 규제와 관련된 내용이면 그 점을 짚을 것\n"
         "- topic_tag 는 반드시 지정된 네 가지 중 하나"
     )
-    text, model = gemini(prompt, api_key, models, max_tokens=260)
+    text, model = gemini(prompt, api_key, models)
     if not text:
         return None, None, None
     summary, tag = _parse_summary_json(text)
     if not summary:
-        summary = _clean_one_line(text)
+        # 추론 모델이 JSON 대신 사고 과정만 남긴 경우, 영문 사고 과정을 요약으로 쓰지 않는다.
+        fallback = _clean_one_line(text)
+        summary = fallback if _has_hangul(fallback) else None
     return summary or None, tag, model
+
+
+def _has_hangul(text: str) -> bool:
+    return bool(re.search(r"[가-힣]", text or ""))
+
+
+def _pick_bullets(text: str, limit: int = 3) -> str | None:
+    """추론 모델이 사고 과정을 함께 출력해도 '- '로 시작하는 최종 요약 줄만 고른다."""
+    bullets = []
+    for line in (text or "").splitlines():
+        line = re.sub(r"^\s*[-*•]\s*", "- ", line).strip()
+        if line.startswith("- ") and _has_hangul(line):
+            bullets.append(line)
+    if bullets:
+        return "\n".join(bullets[:limit])
+    plain = _clean_one_line(text)
+    return plain if _has_hangul(plain) else None
 
 
 def _clean_one_line(text: str) -> str:
@@ -842,15 +877,17 @@ def _clean_one_line(text: str) -> str:
 
 
 def _parse_summary_json(text: str) -> tuple[str | None, str | None]:
-    """모델 응답에서 JSON 을 골라낸다(코드 불록·군더더기 허용)."""
+    """모델 응답에서 JSON 을 골라낸다(코드 불록·군더더기·사고 과정 허용).
+
+    Gemma 4 는 사고 과정을 본문에 함께 출력하므로, 앞쪽 사고 과정의 괄호와
+    섞이지 않게 단순 객체({...})를 뒤에서부터 훑어 마지막 정답 JSON 을 쓴다.
+    """
     raw = (text or "").strip()
     raw = re.sub(r"```(?:json)?", "", raw).replace("```", "")
-    candidates = []
-    start, end = raw.find("{"), raw.rfind("}")
-    if 0 <= start < end:
-        candidates.append(raw[start:end + 1])
-    candidates.append(raw)
-    for candidate in candidates:
+    candidates = list(re.finditer(r"\{[^{}]*\}", raw))
+    ordered = [m.group(0) for m in reversed(candidates)]
+    ordered.append(raw)
+    for candidate in ordered:
         try:
             data = json.loads(candidate)
         except Exception:  # noqa: BLE001
@@ -928,6 +965,8 @@ def check_news(agency: dict, now_iso: str, prev_row: dict | None, prefetched: di
             if text:
                 item["summary_ko"] = text
                 item["summary_src"] = "gemma"
+                item["summary_model"] = _model
+                print(f"  요약: {agency['id']} ({_model})")
                 if tag:
                     item["topic_tag"] = tag
                 budget -= 1
