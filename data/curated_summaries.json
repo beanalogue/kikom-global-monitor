@@ -9,7 +9,24 @@
     "사업계획"
    ],
    "page_summary": "한의학교육 평가인증 기준(KAS2022)과 편람, 평가인증 설명회, 사업계획 관련 공지가 게시되는 기관입니다.",
-   "items": []
+   "items": [
+    {
+     "match": "KAS2022 자체평가(상시입력)",
+     "summary": "KAS2022 자체평가는 상시 입력 방식으로 운영된다는 이용 안내를 게시했습니다."
+    },
+    {
+     "match": "온라인 평가인증 시스템 매뉴얼",
+     "summary": "대학 담당자용 온라인 평가인증 시스템(eKMEA) 사용 매뉴얼을 게시했습니다."
+    },
+    {
+     "match": "KAS2022 인증기준 질의응답",
+     "summary": "KAS2022 인증기준에 대한 질의응답(Q&A) 사례를 공개했습니다."
+    },
+    {
+     "match": "KAS2022 평가인증 편람",
+     "summary": "KAS2022 평가인증 편람을 게시했습니다. 인증기준과 평가 절차를 정리한 문서입니다."
+    }
+   ]
   },
   "jlom": {
    "keywords": [
@@ -42,7 +59,28 @@
     "공고"
    ],
    "page_summary": "인도 전통의학(아유르베다·요가·우나니·시다)의 교육·연구·규제 정책과 산하 위원회 공고를 게시하는 부처입니다. 새 공고는 홈페이지 'What's New' 목록에 올라옵니다.",
-   "items": []
+   "items": [
+    {
+     "match": "महानिदेशक का पद भरना",
+     "summary": "중앙 우나니 의학연구위원회(CCRUM, 뉴델리) 사무총장 직위 충원 공고를 게시했습니다."
+    },
+    {
+     "match": "फार्माकोपिया",
+     "summary": "인도약전위원회(PCIM&H) 관련 공고를 고용신문(Employment News)에 게재한다는 안내입니다."
+    },
+    {
+     "match": "CRIYN",
+     "summary": "중앙 우나니 의학연구소(CRIYN, 뉴델리) 임시·계약직 채용 선발 공고입니다."
+    },
+    {
+     "match": "AOGUSY",
+     "summary": "아유쉬 의약품 품질·생산 촉진 계획(AOGUSY) 중앙부문 계획 안내입니다."
+    },
+    {
+     "match": "एनसीआईएसएम",
+     "summary": "인도 전통의학위원회(NCISM) 사무국장 직위 채용 공고입니다."
+    }
+   ]
   },
   "dghs": {
    "keywords": [
@@ -535,7 +573,32 @@
     "시험"
    ],
    "page_summary": "인도 아유르베다·시다·우나니·소와릭파 교육기관의 인증을 담당하는 국가위원회로, 회람(circular)과 공지를 게시합니다.",
-   "items": []
+   "items": [
+    {
+     "match": "UG PG and commencement of new PG courses",
+     "summary": "2027-28학년도 UG·PG 과정과 신설 PG 과정 개설에 관한 회람입니다."
+    },
+    {
+     "match": "ADVISORY ON COLLEGES DENIED PERMISSION",
+     "summary": "NCISM이 불허가한 대학이 법원의 임시처분으로 운영되는 경우에 대한 안내(Advisory)입니다."
+    },
+    {
+     "match": "Restriction on debarred teaching faculty",
+     "summary": "교원 자격이 제한된 교원의 AEBAS(생체 출결) 입력을 제한하는 조치를 안내했습니다."
+    },
+    {
+     "match": "Communication of additional list of faculty members",
+     "summary": "교원 코드가 보류된 교원의 추가 명단을 통보했습니다."
+    },
+    {
+     "match": "Withholdment of teacher code",
+     "summary": "교원 코드 보류와 해당 교원 채용 제한 조치를 안내했습니다."
+    },
+    {
+     "match": "Extension of submission of Application",
+     "summary": "2027-28학년도 신설·증원 신청 기간을 연장한다고 안내했습니다."
+    }
+   ]
   },
   "cmba": {
    "keywords": [

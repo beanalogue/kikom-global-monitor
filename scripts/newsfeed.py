@@ -420,32 +420,39 @@ def extract(body: bytes, base: str, cfg: dict, page_title: str = "") -> tuple[li
     if mode in ("feed", "auto") and looks_feed:
         items = feed_items(body, base, exclude)
         if items:
-            return items[:MAX_ITEMS], "feed"
+            return _finalize(items, cfg), "feed"
         if mode == "feed":
             return [], "feed"
 
     if mode in ("items", "auto") and selector:
         items = selector_items(body, base, selector, exclude)
         if items:
-            return items[:MAX_ITEMS], "selector"
+            return _finalize(items, cfg), "selector"
         if mode == "items":
             return [], "selector"
 
     if mode in ("items", "auto"):
         items = grouped_items(body, base, exclude)
         if items:
-            return items[:MAX_ITEMS], "list"
+            return _finalize(items, cfg), "list"
 
     if mode in ("items", "auto", "page"):
         items = heading_items(body, base, exclude)
         if items:
-            return items[:MAX_ITEMS], "headings"
+            return _finalize(items, cfg), "headings"
 
     if mode in ("latest", "auto", "page"):
         items = latest_item(body, base, page_title, exclude)
         if items:
-            return items[:MAX_ITEMS], "latest"
+            return _finalize(items, cfg), "latest"
     return [], "none"
+
+
+def _finalize(items: list[dict], cfg: dict) -> list[dict]:
+    """게시판 정렬을 맞춘다. 오래된 글이 위에 오는 목록(order=asc)은 뒤에서 고른다."""
+    if (cfg.get("order") or "").lower() == "asc":
+        return list(reversed(items[-MAX_ITEMS:]))
+    return items[:MAX_ITEMS]
 
 
 # --------------------------------------------------------------------------- #

@@ -80,7 +80,7 @@
    "last_changed_at": "2026-12-10T14:48:44+09:00",
    "change_count": 1,
    "content_chars": 1254,
-   "summary_ko": "한의학교육 평가인증 기준(KAS2022)과 편람, 평가인증 설명회, 사업계획 관련 공지가 게시되는 기관입니다.",
+   "summary_ko": "KAS2022 자체평가는 상시 입력 방식으로 운영된다는 이용 안내를 게시했습니다.",
    "summary_model": null,
    "excerpt": "[추가] Introduction of IKMEE / Introduction of IKMEE / Current state, History of IKMEE / Recognition and Accreditation / Main Business of Evaluation and Accreditation / Evaluation and Accreditation on K.M.E. / Evaluation and Accreditation on K.M.E. / Goal of Evaluation and Accreditation / Features for Evaluation on K.M.E. / Evaluation and Accreditation system / Procedure and Results of Evaluation and Accreditation / Current state, History of IKMEE / Recognition and Accreditation / Main Business of Evaluation and Accreditation\n[삭제] 2026 한의학교육 심포지엄 및 교수연수 개최 안내 / 2026 한의학교육 평가인증 설명회 개최 안내 / 한평원 사무국 휴무 안내(2026.05.04.) / 2025년 한국한의학교육평가원 뉴스레터(제13호) 발간 안내 / 승용차 5부제(요일제) 참여 협조 요청 / 2025 Team Conference 개최 안내 / 2025 설립 20주년 한의학교육 심포지엄 및 교수 연수 개최 안내 / 한평원 2025 추석 연휴 휴무 안내 / [2026-06-02]한의대의 평가인증 최다 질의 항목은 ‘교원 채용-연구년-건강검진’ / [2026-06-01]한평원, 2026학년도 한의학교육 평가인증 설명회 개최 / [2026-02-24]“한의학 교육 평가 영역 확장을 위한 실질적 교육 개선 도모” / [2026-01-26]“한의학 교육, 필수의료 인재 양성의 요람으로” / [2026-01-19]한평원, ‘교육기관의 지속가능 성장 지원’ 평가인증 비전 발표 / [2026-01-19]한평원 ‘新 VISION 2033’…평가인증 고도화·세계화·책임운영 전략 제시",
    "baseline": false,
@@ -99,8 +99,8 @@
       "url": "https://ekmea.or.kr/bbs/board.php?bo_table=notices&wr_id=32",
       "date": "2026-07-05",
       "snippet": "KAS2022 자체평가(상시입력) 이용 안내 \n 관리자 \n 07-05",
-      "summary_ko": "",
-      "summary_src": "",
+      "summary_ko": "KAS2022 자체평가는 상시 입력 방식으로 운영된다는 이용 안내를 게시했습니다.",
+      "summary_src": "curated",
       "topic_tag": "인증기준·편람"
      },
      {
@@ -108,8 +108,8 @@
       "url": "https://ekmea.or.kr/bbs/board.php?bo_table=notices&wr_id=31",
       "date": "2026-07-03",
       "snippet": "온라인 평가인증 시스템 매뉴얼(대학용) \n 관리자 \n 07-03",
-      "summary_ko": "",
-      "summary_src": "",
+      "summary_ko": "대학 담당자용 온라인 평가인증 시스템(eKMEA) 사용 매뉴얼을 게시했습니다.",
+      "summary_src": "curated",
       "topic_tag": "인증기준·편람"
      },
      {
@@ -117,8 +117,8 @@
       "url": "https://ekmea.or.kr/bbs/board.php?bo_table=notices&wr_id=30",
       "date": "2026-07-03",
       "snippet": "KAS2022 인증기준 질의응답(Q&A) 사례 \n 관리자 \n 07-03",
-      "summary_ko": "",
-      "summary_src": "",
+      "summary_ko": "KAS2022 인증기준에 대한 질의응답(Q&A) 사례를 공개했습니다.",
+      "summary_src": "curated",
       "topic_tag": "인증기준·편람"
      },
      {
@@ -126,8 +126,8 @@
       "url": "https://ekmea.or.kr/bbs/board.php?bo_table=notices&wr_id=29",
       "date": "2026-06-30",
       "snippet": "KAS2022 평가인증 편람 \n 관리자 \n 06-30",
-      "summary_ko": "",
-      "summary_src": "",
+      "summary_ko": "KAS2022 평가인증 편람을 게시했습니다. 인증기준과 평가 절차를 정리한 문서입니다.",
+      "summary_src": "curated",
       "topic_tag": "인증기준·편람"
      }
     ],
@@ -141,7 +141,7 @@
     "설명회",
     "사업계획"
    ],
-   "summary_kind": "page"
+   "summary_kind": "item"
   },
   {
    "id": "jlom",
@@ -336,7 +336,7 @@
    "last_changed_at": null,
    "change_count": 0,
    "content_chars": 10361,
-   "summary_ko": "인도 전통의학(아유르베다·요가·우나니·시다)의 교육·연구·규제 정책과 산하 위원회 공고를 게시하는 부처입니다. 새 공고는 홈페이지 'What's New' 목록에 올라옵니다.",
+   "summary_ko": "중앙 우나니 의학연구위원회(CCRUM, 뉴델리) 사무총장 직위 충원 공고를 게시했습니다.",
    "summary_model": null,
    "excerpt": "",
    "baseline": false,
@@ -355,8 +355,8 @@
       "url": "https://ayush.gov.in/assets/pdf/careers/Vacancy_Circular_for_Filling_up_the_post_of_DG_CCRUM.pdf",
       "date": "2026-12-12",
       "snippet": "केंद्रीय यूनानी चिकित्सा अनुसंधान परिषद, नई दिल्ली में महानिदेशक का पद भरना। (1.01 MB) 12th Dec 2026 तक उपलब्ध",
-      "summary_ko": "",
-      "summary_src": "",
+      "summary_ko": "중앙 우나니 의학연구위원회(CCRUM, 뉴델리) 사무총장 직위 충원 공고를 게시했습니다.",
+      "summary_src": "curated",
       "topic_tag": "일반·기타"
      },
      {
@@ -364,8 +364,8 @@
       "url": "https://ayush.gov.in/assets/pdf/careers/publication_of_corrigendum_for_the_post_of_Director.pdf",
       "date": "2026-11-14",
       "snippet": "14.11.2026 के 'एम्प्लॉयमेंट न्यूज़' में 'फार्माकोपिया कमीशन फॉर इंडियन मेडिसिन एंड होम्योपैथी' (PCIM&H) के अंतर्गत 'निदेशक' (Director) के पद के लिए शुद्धि-पत्र (Corrigendum) का प्रकाशन। (96 KB)",
-      "summary_ko": "",
-      "summary_src": "",
+      "summary_ko": "인도약전위원회(PCIM&H) 관련 공고를 고용신문(Employment News)에 게재한다는 안내입니다.",
+      "summary_src": "curated",
       "topic_tag": "일반·기타"
      },
      {
@@ -373,8 +373,8 @@
       "url": "https://ayush.gov.in/assets/pdf/careers/VacancyCircularforFillingupthepostofDGCCRUM.pdf",
       "date": "2026-11-07",
       "snippet": "केंद्रीय यूनानी चिकित्सा अनुसंधान परिषद, नई दिल्ली में महानिदेशक का पद भरना (रोज़गार समाचार पत्र, दिनांक 07.11.2026) (1.89 MB)",
-      "summary_ko": "",
-      "summary_src": "",
+      "summary_ko": "중앙 우나니 의학연구위원회(CCRUM, 뉴델리) 사무총장 직위 충원 공고를 게시했습니다.",
+      "summary_src": "curated",
       "topic_tag": "일반·기타"
      },
      {
@@ -382,8 +382,8 @@
       "url": "https://ayush.gov.in/assets/pdf/careers/Advertisement_201026.pdf",
       "date": "2026-10-30",
       "snippet": "विभिन्न पदों के लिए (अस्थायी और संविदा) उम्मीदवारों के चयन के लिए CRIYN, नागमंगला में 30.10.2026 और 31.10.2026 को वॉक-इन इंटरव्यू (504 KB)",
-      "summary_ko": "",
-      "summary_src": "",
+      "summary_ko": "중앙 우나니 의학연구소(CRIYN, 뉴델리) 임시·계약직 채용 선발 공고입니다.",
+      "summary_src": "curated",
       "topic_tag": "일반·기타"
      },
      {
@@ -391,8 +391,8 @@
       "url": "https://ayush.gov.in/assets/pdf/careers/AOGUSY_VACANCY_CIRCULAR ENGLISH-Hindi.pdf",
       "date": "2026-03-08",
       "snippet": "आयुष औषधि गुणवत्ता एवं उत्पादन संवर्धन योजना (AOGUSY) – केंद्रीय क्षेत्र योजना की कार्यक्रम प्रबंधन इकाई (PMU) के अंतर्गत प्रोग्राम मैनेजर (लेखा) एवं डाटा एंट्री ऑपरेटर (DEO) के पदों हेतु रिक्तियां। (3.8 MB) प्रदर्शन: 03 दिसंबर 2026 तक उपलब्ध",
-      "summary_ko": "",
-      "summary_src": "",
+      "summary_ko": "아유쉬 의약품 품질·생산 촉진 계획(AOGUSY) 중앙부문 계획 안내입니다.",
+      "summary_src": "curated",
       "topic_tag": "일반·기타"
      },
      {
@@ -400,8 +400,8 @@
       "url": "https://ayush.gov.in/assets/pdf/whatsnew/Detailed_Advertisement_for_the_post_of_Secretary,_NCISM_for_Website-2026.pdf",
       "date": "2026-01-20",
       "snippet": "भारतीय चिकित्सा प्रणाली राष्ट्रीय आयोग (एनसीआईएसएम) में सचिव के पद हेतु विस्तृत विज्ञापन - 2026 (1.20 MB) प्रदर्शन: 23 नवंबर 2026 तक उपलब्ध",
-      "summary_ko": "भारतीय चिकित्सा प्रणाली राष्ट्रीय आयोग (एनसीआईएसएम) में सचिव के पद हेतु विस्तृत विज्ञापन - 2026 (1.20 MB) प्रदर्शन: 23 नवंबर 2026 तक उपलब्ध",
-      "summary_src": "auto",
+      "summary_ko": "인도 전통의학위원회(NCISM) 사무국장 직위 채용 공고입니다.",
+      "summary_src": "curated",
       "topic_tag": "일반·기타"
      }
     ],
@@ -415,7 +415,7 @@
     "규제",
     "공고"
    ],
-   "summary_kind": "page"
+   "summary_kind": "item"
   },
   {
    "id": "dghs",

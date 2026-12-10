@@ -343,6 +343,12 @@ def browser_fetch_many(targets: list[tuple[str, str]]) -> dict[str, dict]:
                     )
                     page = context.new_page()
                     response = page.goto(url, wait_until="domcontentloaded", timeout=30000)
+                    # 목록을 뒤늦게 불러오는 사이트(메뉴 글자만으로는 본문이 차지 않는 경우)가 있어
+                    # 네트워크가 잠잠해질 때까지 한 번 더 기다린다.
+                    try:
+                        page.wait_for_load_state("networkidle", timeout=12000)
+                    except Exception:  # noqa: BLE001
+                        pass
                     # 화면을 스크립트로 채우거나 보안 확인(F5·Cloudflare)을 거치는 사이트는
                     # 본문이 늦게 나타난다. 실제 본문 글자가 400자 이상 잡힐 때까지 기다린다.
                     text_len = 0
