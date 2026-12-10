@@ -480,7 +480,8 @@ def new_items(old_items: list[dict], new_items: list[dict]) -> list[dict]:
 def keywords_for(items: list[dict], curated: dict | None, watch: list[str], limit: int = 5) -> list[str]:
     tags: list[str] = []
     if curated and curated.get("keywords"):
-        tags.extend(curated["keywords"])
+        # 검토된 태그가 있으면 그대로 쓴다(자동 추출은 잡음이 많다).
+        return list(curated["keywords"])[:limit]
     for item in items:
         for m in re.findall(r"\b[A-Z][A-Za-z&.-]{2,}\b", item.get("title", "")):
             if m.lower() in ("the", "and", "for", "with", "new", "news", "read", "more"):
