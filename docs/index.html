@@ -676,6 +676,7 @@
     }
 
     if (!u) {
+      out += '<div class="trend-h"><span class="lab page">기관 동향 메모</span></div>';
       out += '<p class="trend-main">' + esc(a.summary_ko || "공지·뉴스 페이지가 지정되지 않았습니다.") + "</p>";
       out += tagsHTML(a);
       return out;
