@@ -56,6 +56,10 @@ STATUS_PATH = OUT_DIR / "status.json"
 CHANGES_JSON_PATH = OUT_DIR / "changes.json"
 CURATED_PATH = ROOT / "data" / "curated_summaries.json"
 MANUAL_DIR = ROOT / "data" / "manual"
+# 한 번이라도 목록에 올라온 항목의 열쇠(URL·제목). 목록 창이 밀리거나 순서가 바뀌며
+# 몇 달 지난 공지가 다시 위로 올라와도 '새 소식'으로 기록하지 않기 위한 기록이다.
+SEEN_PATH = ROOT / "data" / "seen_items.json"
+SEEN_LIMIT_PER_AGENCY = 300
 
 KST = timezone(timedelta(hours=9))
 UA = (
@@ -79,6 +83,9 @@ NOISE = re.compile(
     r"|accept all|we use cookies|this site uses cookies|skip to (main )?content$)"
 )
 CHANGE_HISTORY_LIMIT = 60
+# 새 소식으로 기록할 게시일 범위. 목록 창(상위 6건)이 밀리거나 다시 정렬될 때
+# 몇 달 전 공지가 '새 소식'으로 올라오던 문제를 막는다.
+FRESH_MAX_AGE_DAYS = 60
 CHALLENGE = re.compile(
     r"(?i)(just a moment|browser verification|__browser-challenge|security verification"
     r"|checking your browser|attention required|access denied"
@@ -1025,6 +1032,56 @@ def _parse_summary_json(text: str) -> tuple[str | None, str | None]:
     return None, None
 
 
+def load_seen() -> dict:
+    """기관별로 지금까지 목록에서 본 항목의 열쇠(URL·제목) 모음."""
+    if not SEEN_PATH.exists():
+        return {}
+    try:
+        data = json.loads(SEEN_PATH.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def save_seen(seen: dict) -> None:
+    SEEN_PATH.parent.mkdir(parents=True, exist_ok=True)
+    SEEN_PATH.write_text(json.dumps(seen, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+
+
+def filter_seen(seen: dict, agency_id: str, fresh: list[dict]) -> list[dict]:
+    """예전에 이미 목록에서 본 항목은 '새 소식'에서 뺈다(목록 창이 밀리며 다시 올라온 경우)."""
+    known = set(seen.get(agency_id) or [])
+    return [i for i in fresh if not (set(newsfeed._item_keys(i)) & known)]
+
+
+def remember_items(seen: dict, agency_id: str, items: list[dict]) -> None:
+    keys = list(seen.get(agency_id) or [])
+    have = set(keys)
+    for item in items:
+        for key in newsfeed._item_keys(item):
+            if key not in have:
+                have.add(key)
+                keys.append(key)
+    seen[agency_id] = keys[-SEEN_LIMIT_PER_AGENCY:]
+
+
+def _recent_enough(value: str | None, now: datetime | None = None) -> bool:
+    """게시일이 '새 소식'으로 기록할 만큼 최근인지 판단한다.
+
+    - 날짜가 없으면(None) 비교할 수 없으므로 새로 나타난 것으로 본다(기준선 이후 진짜 새 글).
+    - 오래된 날짜(기본 60일 밖)는 목록 구성이 바뀌며 다시 보인 것일 뿐이므로 새 소식에서 뺀다.
+    - 앞선 날짜(전시 기한·행사일 등)는 오늘 기준으로 유효한 알림이므로 최근으로 본다.
+    """
+    if not value:
+        return True
+    try:
+        day = datetime.strptime(str(value)[:10], "%Y-%m-%d").date()
+    except Exception:  # noqa: BLE001
+        return True
+    today = (now or datetime.now(KST)).date()
+    return (today - timedelta(days=FRESH_MAX_AGE_DAYS)) <= day <= (today + timedelta(days=FRESH_MAX_AGE_DAYS))
+
+
 def check_news(agency: dict, now_iso: str, prev_row: dict | None, prefetched: dict | None,
                api_key: str, models: list[str], curated: dict | None) -> dict | None:
     """기관의 공지·뉴스 페이지에서 최근 항목과 요약을 만든다."""
@@ -1076,6 +1133,13 @@ def check_news(agency: dict, now_iso: str, prev_row: dict | None, prefetched: di
     newsfeed.apply_curated(items, curated)
     out["baseline"] = not previous_items
     fresh = [] if out["baseline"] else newsfeed.new_items(previous_items, items)
+    # 목록에 새로 나타났더라도 게시일이 오래된 항목은 '새 소식'이 아니다.
+    # (예: 인도 AYUSH 목록의 상위 6건 창이 바뀌며 11개월 전 공지가 다시 들어온 경우)
+    dropped = [i for i in fresh if not _recent_enough(i.get("date"))]
+    if dropped:
+        fresh = [i for i in fresh if _recent_enough(i.get("date"))]
+        print(f"  오래된 게시일 제외: {agency['id']} {len(dropped)}건 "
+              + ", ".join(str(i.get("date")) for i in dropped[:4]))
 
     if api_key:
         budget = 10
@@ -1112,6 +1176,9 @@ def check_news(agency: dict, now_iso: str, prev_row: dict | None, prefetched: di
         if not item.get("topic_tag"):
             item["topic_tag"] = topic_from_text(item.get("title"), item.get("summary_ko"))
         item.pop("snippet_full", None)
+
+    for item in items:
+        newsfeed.ensure_title_ko(item)
 
     out["items"] = items
     out["fresh"] = fresh
@@ -1303,7 +1370,13 @@ def main() -> int:
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
         news_rows = list(pool.map(_news, agencies))
 
+    seen = load_seen()
+
     for row, news in zip(rows, news_rows):
+        if news:
+            # 목록 창이 밀리며 예전에 본 항목이 다시 올라온 경우는 새 소식이 아니다.
+            news["fresh"] = filter_seen(seen, row["id"], news.get("fresh") or [])
+            remember_items(seen, row["id"], news.get("items") or [])
         row["updates"] = news
         # 이번 점검에서 새 소식이나 본문 변경이 있었는지(대시보드 ‘이번 주 신규 변동’ 표시용).
         row["is_new_this_run"] = bool(row.get("changed") or (news or {}).get("fresh"))
@@ -1315,6 +1388,8 @@ def main() -> int:
         row["topic_tag"] = resolve_topic(agency, items)
 
     news_ok = sum(1 for r in rows if (r.get("updates") or {}).get("state") == "ok")
+    # 다음 점검에서 '이미 본 항목'을 가려낼 수 있게 이번에 본 항목을 기록한다.
+    save_seen(seen)
     fresh_pairs = [(r, i) for r in rows for i in ((r.get("updates") or {}).get("fresh") or [])]
     print(f"  공지·뉴스 확인 {news_ok}/{len(rows)}개, 새 항목 {len(fresh_pairs)}건")
 
@@ -1354,6 +1429,7 @@ def main() -> int:
                 "kind": "news",
                 "date": item.get("date"),
                 "excerpt": item.get("title", "")[:200],
+                "title_ko": item.get("title_ko"),
                 "summary_ko": item.get("summary_ko") or item.get("title"),
                 "url": item.get("url") or row["url"],
             }, ensure_ascii=False) + "\n")
@@ -1377,6 +1453,7 @@ def main() -> int:
             "country": row["country"],
             "date": item.get("date"),
             "title": item.get("title"),
+            "title_ko": item.get("title_ko"),
             "url": item.get("url") or row["url"],
             "summary_ko": item.get("summary_ko") or item.get("title"),
         }

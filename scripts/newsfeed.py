@@ -61,6 +61,17 @@ JUNK_TITLE = re.compile(
 )
 # 목록이 제목 뒤에 붙여 주는 첨부 파일 크기·신청 기한 조각("(1.01 MB) 12th Dec 2026 तक …")
 FILE_TAIL = re.compile(r"\s*\(\s*\d+(?:\.\d+)?\s*(?:MB|KB|kB|GB)\s*\).*$")
+# 첨부 파일 크기("(1.13 MB)", "4.85 MB")는 "1.13"·"4.85"처럼 보여 게시일로 잘못 읽힌다.
+# 인도 AYUSH 'What's New' 목록이 실제로 이렇게 날짜 없는 표에 크기만 붙여 두어
+# 2026-01-13(1.13 MB)·2026-01-20(1.20 MB)·2026-03-08(3.8 MB) 같은 가짜 게시일이 생겼다.
+FILE_SIZE = re.compile(r"\(?\s*\d+(?:[.,]\d+)?\s*(?:MB|KB|kB|GB)\s*\)?", re.I)
+# 목록이 함께 보여 주는 '표시 기한'(Display upto: 23rd Nov 2026, "12th Dec 2026 तक उपलब्ध")은
+# 게시일이 아니라 전시 종료일이므로 날짜로 읽지 않는다.
+DISPLAY_UPTO = (
+    re.compile(r"(?i)display\s*up\s*to\s*:?\s*\d{1,2}(?:st|nd|rd|th)?\s*[A-Za-z]{3,9}\.?,?\s*\d{4}"),
+    re.compile(r"\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]{3,9}\.?,?\s*\d{4}\s*तक\s*उपलब्ध"),
+    re.compile(r"(?i)available\s+(?:up\s*)?(?:to|till|until)\s*:?\s*\d{1,2}(?:st|nd|rd|th)?\s*[A-Za-z]{3,9}\.?,?\s*\d{4}"),
+)
 # 목록이 제목 뒤에 붙여 주는 요일·게시일("Friday, 20 November 2026")
 WEEKDAY_TAIL = re.compile(
     r"[,]?\s*(?:Mon|Tues?|Wed(?:nes)?|Thu(?:rs)?|Fri|Sat(?:ur)?|Sun)(?:day)?\s*,?\s*"
@@ -221,7 +232,7 @@ def _normalize_items(items, base, exclude, min_title=12):
         out.append({
             "title": title,
             "url": url,
-            "date": it.get("date") or parse_date(title),
+            "date": it.get("date") or parse_date(FILE_SIZE.sub(" ", title)),
             "snippet": _clean(it.get("snippet", ""))[:400],
         })
     # 신청 기한·행사 예정일을 게시일로 잘못 읽은 경우가 있어, 훨씬 앞선 날짜는 버린다.
@@ -263,11 +274,17 @@ def feed_items(body: bytes, base: str, exclude: str | None = None) -> list[dict]
 
 
 def _context_date(ctx: str, today: date | None = None) -> str | None:
-    """목록 한 줄의 글자에서 게시 날짜를 찾는다(월·일만 적은 게시판 포함)."""
+    """목록 한 줄의 글자에서 게시 날짜를 찾는다(월·일만 적은 게시판 포함).
+
+    파일 크기("(1.13 MB)")와 '표시 기한'(Display upto: …)은 날짜가 아니므로 먼저 걷어낸다.
+    """
+    ctx = FILE_SIZE.sub(" ", ctx or "")
+    for pattern in DISPLAY_UPTO:
+        ctx = pattern.sub(" ", ctx)
     found = parse_date(ctx, today)
     if found:
         return found
-    for token in reversed(re.findall(r"(?<!\d)\d{1,2}[-./]\d{1,2}(?!\d)", ctx or "")):
+    for token in reversed(re.findall(r"(?<!\d)\d{1,2}[-./]\d{1,2}(?!\d)", ctx)):
         found = parse_short_date(token, today)
         if found:
             return found
@@ -518,6 +535,8 @@ def apply_curated(items: list[dict], curated: dict | None) -> None:
             if key and key in haystack or (key_flat and key_flat in flat):
                 item["summary_ko"] = rule.get("summary")
                 item["summary_src"] = "curated"
+                if rule.get("title_ko"):
+                    item["title_ko"] = rule["title_ko"]
                 break
 
 
@@ -610,3 +629,42 @@ def load_manual(path: Path) -> list[dict]:
         })
     out.sort(key=lambda e: (e.get("date") or "", e.get("added_at") or ""), reverse=True)
     return out
+
+
+# --------------------------------------------------------------------------- #
+# 한국어 제목 병기 (비영어권 공지)
+# --------------------------------------------------------------------------- #
+# 데바나가리(힌디어)·벵골어·태국어·아랍어·가나·한자. 한글은 '한국어 제목'이므로 넣지 않는다.
+FOREIGN_SCRIPT = re.compile(
+    "[\u0900-\u097f\u0980-\u09ff\u0e00-\u0e7f\u0600-\u06ff\u3040-\u30ff\u4e00-\u9fff]"
+)
+SUMMARY_TAIL = re.compile(r"(?:입니다|습니다|합니다|됩니다|드립니다|했습니다|였습니다)\s*[.。]?\s*$")
+
+
+def needs_title_ko(title: str | None) -> bool:
+    """제목이 라틴 문자·한글이 아닌 문자(힌디어·벵골어·일본어·중국어 등)를 쓰는지."""
+    return bool(FOREIGN_SCRIPT.search(title or ""))
+
+
+def title_from_summary(summary: str | None) -> str:
+    """검토된 한국어 요약에서 짧은 제목을 만든다(사람이 쓴 title_ko 가 없을 때의 대체)."""
+    text = re.sub(r"\s+", " ", (summary or "")).strip()
+    if not text:
+        return ""
+    text = re.split(r"(?<=[.!?。])\s", text)[0]
+    text = SUMMARY_TAIL.sub("", text).strip(" .·-")
+    return text[:90]
+
+
+def ensure_title_ko(item: dict) -> None:
+    """비영어권 제목에 한국어 짧은 제목(title_ko)을 붙인다.
+
+    우선순위: 검토된 규칙(curated 의 title_ko) > 한국어 요약에서 만든 제목.
+    사람이 쓴 요약이 없으면 제목을 지어내지 않고 비워 둔다(원문 제목만 표시).
+    """
+    if item.get("title_ko") or not needs_title_ko(item.get("title")):
+        return
+    made = title_from_summary(item.get("summary_ko"))
+    if made:
+        item["title_ko"] = made
+        item["title_ko_src"] = item.get("summary_src") or "auto"

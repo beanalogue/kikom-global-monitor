@@ -227,7 +227,9 @@
       "snippet": "2026.8.28　 \n2026年6月1日(月)～4日(木) TKPガーデンシティPREMIUM品川高輪口にて、『ISO/TC 249/SC 1（伝統的中国医療）国際会議 第一回総会』を開催いたしました。開会式のダイジェスト動画を含む報告( IC2026 report )を作成しましたのでご覧ください。",
       "summary_ko": "2026년 6월 1~4일 도쿄에서 ISO/TC 249/SC 1(전통 중국의학) 제1차 총회를 열고, 개회식 영상이 포함된 보고서(IC2026 report)를 공개했습니다.",
       "summary_src": "curated",
-      "topic_tag": "학술·국제회의"
+      "topic_tag": "학술·국제회의",
+      "title_ko": "ISO/TC 249/SC 1 제1차 총회 보고서",
+      "title_ko_src": "curated"
      },
      {
       "title": "寄付者のご芳名（申込み順、敬称略）",
@@ -236,7 +238,9 @@
       "snippet": "2026.2.17　 \nJLOMへのご寄付誠にありがとうございました。いただいたご寄付はJLOMの伝統医学標準化活動(WHO、ISO)に活用いたします。 つきましては、 寄付者のご芳名（申込み順、敬称略） を掲載させていただきました。（2024.9.1～2025.12.31分）",
       "summary_ko": "2024년 9월~2025년 12월 기부자 명단을 공개했습니다. 기부금은 WHO·ISO 전통의학 표준화 활동에 사용됩니다.",
       "summary_src": "curated",
-      "topic_tag": "학술·국제회의"
+      "topic_tag": "학술·국제회의",
+      "title_ko": "기부자 명단 공개(2024.9~2025.12)",
+      "title_ko_src": "curated"
      },
      {
       "title": "2026年6月1日(月)～4日(木) TKPガーデンシティPREMIUM品川高輪口にて、『ISO/TC 249/SC 1（伝統的中国医療）国際会議 第一回総会』を開催いたします。 チラシ(表) チラシ(裏) ポスター ＊チラシの配布およびポスターの掲示による紹介を目的とする場合に限りダウンロード可能です。",
@@ -245,34 +249,42 @@
       "snippet": "2025.12.15　 \n2026年6月1日(月)～4日(木) TKPガーデンシティPREMIUM品川高輪口にて、『ISO/TC 249/SC 1（伝統的中国医療）国際会議　第一回総会』を開催いたします。 チラシ(表) チラシ(裏) ポスター ＊チラシの配布およびポスターの掲示による紹介を目的とする場合に限りダウンロード可能です。",
       "summary_ko": "2026년 6월 도쿄에서 열리는 ISO/TC 249/SC 1 제1차 총회 안내와 홍보물(전단·포스터)을 게시했습니다.",
       "summary_src": "curated",
-      "topic_tag": "학술·국제회의"
+      "topic_tag": "학술·국제회의",
+      "title_ko": "ISO/TC 249/SC 1 제1차 총회 안내(2026년 6월·도쿄)",
+      "title_ko_src": "curated"
      },
      {
       "title": "並木新議長からの就任の挨拶",
       "url": "https://jlom.umin.jp/inaugural_address.html",
       "date": "2025-10-10",
       "snippet": "2025.10.10　 \n2025年9月8日（月）に開催されたJLOM総会にて、伊藤隆 議長の退任と並木隆雄 新議長の就任が決議されました。\n 並木新議長からの就任の挨拶 を掲載いたします。",
-      "summary_ko": "2025年9月8日（月）に開催されたJLOM総会にて、伊藤隆 議長の退任と並木隆雄 新議長の就任が決議されました。",
-      "summary_src": "auto",
-      "topic_tag": "일반·기타"
+      "summary_ko": "2025년 9월 8일 JLOM 총회에서 이토 다카시 의장이 퇴임하고 나미키 다카오 신임 의장이 취임했습니다.",
+      "summary_src": "curated",
+      "topic_tag": "일반·기타",
+      "title_ko": "신임 의장(나미키) 취임 인사",
+      "title_ko_src": "curated"
      },
      {
       "title": "東郷俊宏JLOM顧問から「弔辞」",
       "url": "https://jlom.umin.jp/Eulogy_From_Togo.pdf",
       "date": "2025-10-07",
       "snippet": "2025.10.7　 \n佐々木博美・前JLOM事務総長補佐の訃報に対して、 東郷俊宏JLOM顧問から「弔辞」 をいただきましたので、掲載いたします。",
-      "summary_ko": "佐々木博美・前JLOM事務総長補佐の訃報に対して、 東郷俊宏JLOM顧問から「弔辞」 をいただきましたので、掲載いたします。",
-      "summary_src": "auto",
-      "topic_tag": "일반·기타"
+      "summary_ko": "사사키 히로미 전 JLOM 사무총장보좌의 별세에 대해 도고 슈코 고문이 애도사를 전했습니다.",
+      "summary_src": "curated",
+      "topic_tag": "일반·기타",
+      "title_ko": "고 사사키 전 사무총장보좌 애도사",
+      "title_ko_src": "curated"
      },
      {
       "title": "伊藤隆・前JLOM議長からの追悼文",
       "url": "https://jlom.umin.jp/Memory_Hiromi_Sasaki.pdf",
       "date": "2025-10-06",
       "snippet": "2025.10.6　【訃報】 \nJLOM前事務総長補佐の佐々木博美様が2025年9月4日ご逝去されました。享年77歳でした。\nここに深甚なる哀悼の意を表するとともに、 伊藤隆・前JLOM議長からの追悼文 を掲載いたします。",
-      "summary_ko": "【訃報】 \nJLOM前事務総長補佐の佐々木博美様が2025年9月4日ご逝去されました。享年77歳でした。",
-      "summary_src": "auto",
-      "topic_tag": "일반·기타"
+      "summary_ko": "이토 다카시 전 JLOM 의장이 2025년 9월 4일 별세한 사사키 히로미 전 사무총장보좌를 추도했습니다.",
+      "summary_src": "curated",
+      "topic_tag": "일반·기타",
+      "title_ko": "이토 전 의장의 추도문",
+      "title_ko_src": "curated"
      }
     ],
     "fresh": [],
@@ -365,7 +377,9 @@
       "snippet": "14.11.2026 के 'एम्प्लॉयमेंट न्यूज़' में 'फार्माकोपिया कमीशन फॉर इंडियन मेडिसिन एंड होम्योपैथी' (PCIM&H) के अंतर्गत 'निदेशक' (Director) के पद के लिए शुद्धि-पत्र (Corrigendum) का प्रकाशन। (96 KB)",
       "summary_ko": "인도약전위원회(PCIM&H) 관련 공고를 고용신문(Employment News)에 게재한다는 안내입니다.",
       "summary_src": "curated",
-      "topic_tag": "일반·기타"
+      "topic_tag": "일반·기타",
+      "title_ko": "PCIM&H 원장 직위 정정 공고(고용신문 11.14자)",
+      "title_ko_src": "curated"
      },
      {
       "title": "केंद्रीय यूनानी चिकित्सा अनुसंधान परिषद, नई दिल्ली में महानिदेशक का पद भरना (रोज़गार समाचार पत्र, दिनांक 07.11.2026)",
@@ -374,7 +388,9 @@
       "snippet": "केंद्रीय यूनानी चिकित्सा अनुसंधान परिषद, नई दिल्ली में महानिदेशक का पद भरना (रोज़गार समाचार पत्र, दिनांक 07.11.2026) (1.89 MB)",
       "summary_ko": "중앙 우나니 의학연구위원회(CCRUM, 뉴델리) 사무총장 직위 충원 공고를 게시했습니다.",
       "summary_src": "curated",
-      "topic_tag": "학술·국제회의"
+      "topic_tag": "학술·국제회의",
+      "title_ko": "CCRUM 사무총장 직위 채용 공고",
+      "title_ko_src": "curated"
      },
      {
       "title": "विभिन्न पदों के लिए (अस्थायी और संविदा) उम्मीदवारों के चयन के लिए CRIYN, नागमंगला में 30.10.2026 और 31.10.2026 को वॉक-इन इंटरव्यू",
@@ -383,34 +399,45 @@
       "snippet": "विभिन्न पदों के लिए (अस्थायी और संविदा) उम्मीदवारों के चयन के लिए CRIYN, नागमंगला में 30.10.2026 और 31.10.2026 को वॉक-इन इंटरव्यू (504 KB)",
       "summary_ko": "중앙 우나니 의학연구소(CRIYN, 뉴델리) 임시·계약직 채용 선발 공고입니다.",
       "summary_src": "curated",
-      "topic_tag": "학술·국제회의"
+      "topic_tag": "학술·국제회의",
+      "title_ko": "CRIYN 계약직 채용 현장면접 안내(10.30~31)",
+      "title_ko_src": "curated"
      },
      {
       "title": "आयुष औषधि गुणवत्ता एवं उत्पादन संवर्धन योजना (AOGUSY) – केंद्रीय क्षेत्र योजना की कार्यक्रम प्रबंधन इकाई (PMU) के अंतर्गत प्रोग्राम मैनेजर (लेखा) एवं डाटा एंट्री ऑपरेटर (DEO) के पदों हेतु रिक्तियां।",
       "url": "https://ayush.gov.in/assets/pdf/careers/AOGUSY_VACANCY_CIRCULAR ENGLISH-Hindi.pdf",
-      "date": "2026-03-08",
+      "date": null,
       "snippet": "आयुष औषधि गुणवत्ता एवं उत्पादन संवर्धन योजना (AOGUSY) – केंद्रीय क्षेत्र योजना की कार्यक्रम प्रबंधन इकाई (PMU) के अंतर्गत प्रोग्राम मैनेजर (लेखा) एवं डाटा एंट्री ऑपरेटर (DEO) के पदों हेतु रिक्तियां। (3.8 MB) प्रदर्शन: 03 दिसंबर 2026 तक उपलब्ध",
       "summary_ko": "아유쉬 의약품 품질·생산 촉진 계획(AOGUSY) 중앙부문 계획 안내입니다.",
       "summary_src": "curated",
-      "topic_tag": "일반·기타"
+      "topic_tag": "일반·기타",
+      "title_ko": "AOGUSY 사업관리단(PMU) 채용 공고",
+      "title_ko_src": "curated",
+      "date_note": "원문 목록에 게시일 없음(파일 크기를 날짜로 오인한 값 제거)"
      },
      {
       "title": "भारतीय चिकित्सा प्रणाली राष्ट्रीय आयोग (एनसीआईएसएम) में सचिव के पद हेतु विस्तृत विज्ञापन - 2026",
       "url": "https://ayush.gov.in/assets/pdf/whatsnew/Detailed_Advertisement_for_the_post_of_Secretary,_NCISM_for_Website-2026.pdf",
-      "date": "2026-01-20",
+      "date": null,
       "snippet": "भारतीय चिकित्सा प्रणाली राष्ट्रीय आयोग (एनसीआईएसएम) में सचिव के पद हेतु विस्तृत विज्ञापन - 2026 (1.20 MB) प्रदर्शन: 23 नवंबर 2026 तक उपलब्ध",
-      "summary_ko": "인도 전통의학위원회(NCISM) 사무국장 직위 채용 공고입니다.",
+      "summary_ko": "인도 전통의학위원회(NCISM) 사무총장(Secretary) 직위 채용 공고입니다.",
       "summary_src": "curated",
-      "topic_tag": "일반·기타"
+      "topic_tag": "일반·기타",
+      "title_ko": "NCISM 사무총장(Secretary) 직위 채용 공고",
+      "title_ko_src": "curated",
+      "date_note": "원문 목록에 게시일 없음(파일 크기를 날짜로 오인한 값 제거)"
      },
      {
       "title": "एनसीआईएसएम के अंतर्गत 'बोर्ड ऑफ आयुर्वेद' के सदस्य पद के लिए विस्तृत विज्ञापन - 2026",
       "url": "https://ayush.gov.in/assets/pdf/whatsnew/Detailed_Advertisement_for_the_post_of_Member,_Board_of_Ayurveda_under,_NCISM_for_Website-2026.pdf",
-      "date": "2026-01-13",
+      "date": null,
       "snippet": "एनसीआईएसएम के अंतर्गत 'बोर्ड ऑफ आयुर्वेद' के सदस्य पद के लिए विस्तृत विज्ञापन - 2026 (1.13 MB) प्रदर्शन: 23 नवंबर 2026 तक उपलब्ध",
-      "summary_ko": "인도 전통의학위원회(NCISM) 사무국장 직위 채용 공고입니다.",
+      "summary_ko": "인도 전통의학위원회(NCISM) 산하 아유르베다위원회(Board of Ayurveda) 위원 직위 채용 공고입니다.",
       "summary_src": "curated",
-      "topic_tag": "일반·기타"
+      "topic_tag": "일반·기타",
+      "title_ko": "NCISM 아유르베다위원회(Board of Ayurveda) 위원 채용 공고",
+      "title_ko_src": "curated",
+      "date_note": "원문 목록에 게시일 없음(파일 크기를 날짜로 오인한 값 제거)"
      }
     ],
     "fresh": [],
@@ -502,7 +529,9 @@
       "snippet": "হাম প্রেস রিলিজ (০৩/১২/২০২৬)",
       "summary_ko": "홍역 관련 보도자료를 2026년 12월 3일자로 게시했습니다. 방글라데시 보건서비스총국의 감염병 대응 소식입니다.",
       "summary_src": "curated",
-      "topic_tag": "일반·기타"
+      "topic_tag": "일반·기타",
+      "title_ko": "홍역(measles) 관련 보도자료",
+      "title_ko_src": "curated"
      }
     ],
     "fresh": [],
@@ -1656,7 +1685,9 @@
       "snippet": "Interview with Professor Kanwen Ma 人物专访：马堪温教授 Download",
       "summary_ko": "마칸원(Kanwen Ma) 교수와의 인터뷰 내용을 담고 있는 자료이다.",
       "summary_src": "gemma",
-      "topic_tag": "일반·기타"
+      "topic_tag": "일반·기타",
+      "title_ko": "마칸원 교수 인터뷰(한의학사)",
+      "title_ko_src": "curated"
      },
      {
       "title": "Obituary – Professor Kanwen Ma",
