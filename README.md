@@ -22,8 +22,18 @@
    - `core_hash`: 제목 + 메타 설명 + h1~h3 → **변경 판정 기준**
    - `text_hash`: 본문 전체 → 경미한 변동 표시
 4. 새 게시물·본문 변경을 `data/changes.jsonl`에 남기고 `docs/data/status.json`을 갱신합니다.
+   - **새 소식 판정**: 직전 점검 목록에 없던 항목 + 게시일이 60일 이내(날짜가 없으면 새로 나타난 것으로 인정)
+     + `data/seen_items.json`에 한 번도 없던 항목. 목록 상위 몇 건만 보는 게시판에서 창이 밀리거나 순서가
+     바뀌며 오래된 공지가 다시 올라와도 변경 이력에 ‘새 소식’으로 되살아나지 않습니다.
+   - **게시일 파싱**: 목록 행에 붙은 첨부 파일 크기(`(1.13 MB)`)나 전시 기한(`Display upto: 23rd Nov 2026`)은
+     날짜로 읽지 않습니다(인도 AYUSH ‘What's New’ 표는 게시일 열이 없고 전시 기한만 있습니다).
 5. 대시보드는 상태 요약, **세계 지도(Leaflet + CARTO/OSM 타일)**, 기관별 카드(최근 동향·키워드),
    상세 보기, 변경 이력, **직접 확인 기록(수동 입력)** 구조를 제공합니다.
+   - 보기 전환: **기관 카드** ↔ **평가인증 기준 비교표**(한평원 IKMEE를 기준선으로 맨 위 고정)
+   - 빠른 필터 프리셋: 이번 주 신규만 / 직접 확인 필요만 / 아시아 / 유럽 / 북미 / 평가주기 5년 이하
+   - 비영어권(힌디·일본·벵골 등) 공지 제목은 한국어 제목을 먼저, 원문은 작게 아래에 표시합니다
+     (`updates.items[].title_ko`, 검토 요약에서 자동 생성)
+   - 인쇄·PDF: 브라우저 인쇄에서 지도·필터·버튼을 빼고 요약 지표·IKMEE 기준선 비교표·최근 동향을 A4 1장으로 정리합니다.
 6. Actions가 `data/`·`docs/data/`를 커밋하면 GitHub Pages가 자동으로 다시 배포합니다.
 
 `GEMINI_API_KEY`가 없어도 **수집·요약(검토본/발췌)·변경 감지·이력 기록은 그대로 동작**합니다.
@@ -57,7 +67,8 @@ curl -s https://beanalogue.github.io/kikom-global-monitor/data/status.json | jq 
 catalog/agencies.json        기관 목록(이름·국가·역할·URL·좌표·공지뉴스 설정·한국어 설명)
 scripts/monitor.py           수집·정규화·해시 비교·이력 기록
 scripts/newsfeed.py          공지·뉴스 항목 추출, 요약 적용, 날짜 파싱
-data/curated_summaries.json  검토된 한국어 요약·키워드·기관 동향 메모
+data/curated_summaries.json  검토된 한국어 요약·키워드·기관 동향 메모(items[].title_ko 포함)
+data/seen_items.json         기관별로 한 번이라도 목록에서 본 항목 열쇠(새 소식 재판정 방지)
 data/manual/{id}.json        담당자가 직접 확인한 내용(수동 기록)
 data/snapshots/{id}.json     기관별 마지막 정상 본문 스냅샷(비교 기준)
 data/changes.jsonl           변경 이력 원장(append-only)
