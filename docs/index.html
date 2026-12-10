@@ -19,6 +19,7 @@
     --radius:16px; --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.12);
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0; background:var(--bg); color:var(--ink);
@@ -157,6 +158,68 @@
     opacity:0; pointer-events:none; transition:.2s; z-index:200; box-shadow:0 12px 30px -12px rgba(15,23,42,.5);
   }
   .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  /* 이번 주 신규 변동 */
+  .new-banner{
+    display:flex; gap:10px 16px; align-items:center; flex-wrap:wrap;
+    margin:16px 0 0; padding:13px 16px; border:1px solid var(--green-line);
+    background:linear-gradient(180deg,#F0FDF4,#ECFDF5); border-radius:14px;
+  }
+  .new-banner .nb-main{display:flex; align-items:baseline; gap:7px; font-size:13px; font-weight:700; color:#14532D; white-space:nowrap}
+  .new-banner .nb-num{font-size:19px; font-weight:800; letter-spacing:-.02em}
+  .new-banner .nb-list{margin:0; padding:0; list-style:none; display:flex; gap:2px 14px; flex-wrap:wrap; font-size:12px; color:#166534; flex:1 1 280px; min-width:0}
+  .new-banner .nb-list li{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
+  .new-banner .nb-list b{font-weight:700}
+  .new-banner .nb-list .nb-more{color:#15803D; font-weight:700}
+  .new-banner .btn{background:#fff; white-space:nowrap}
+
+  /* 보기 탭 */
+  .viewtabs{display:flex; gap:4px; margin:22px 0 0; border-bottom:1px solid var(--line); flex-wrap:wrap}
+  .vtab{
+    border:1px solid transparent; border-bottom:2px solid transparent; background:none; font:inherit;
+    font-size:13px; font-weight:700; color:var(--muted); padding:9px 14px; border-radius:10px 10px 0 0; cursor:pointer;
+  }
+  .vtab:hover{color:var(--ink); background:#F1F5F9}
+  .vtab[aria-pressed="true"]{color:var(--teal-dark); border-bottom-color:var(--teal); background:#fff}
+  .vtab .n{font-size:11px; font-weight:700; color:var(--muted); margin-left:5px}
+
+  /* 평가인증 기준 비교표 */
+  .cmp-tools{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:12px 0 10px}
+  .cmp-tools .lab{display:inline-flex; align-items:center; gap:7px; font-size:12.5px; color:#475569; cursor:pointer}
+  .cmp-tools .spacer{flex:1}
+  .cmp-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:14px; background:#fff; box-shadow:var(--shadow)}
+  .cmp-table{width:100%; border-collapse:collapse; font-size:12.8px; min-width:940px}
+  .cmp-table caption{caption-side:top; text-align:left; padding:12px 14px 0; font-size:12px; color:var(--muted)}
+  .cmp-table th{
+    position:sticky; top:0; background:#F8FAFC; text-align:left; font-size:11.5px; letter-spacing:.02em;
+    color:#475569; font-weight:700; padding:11px 12px; border-bottom:1px solid var(--line); white-space:nowrap; z-index:1;
+  }
+  .cmp-table th button{display:inline-flex; align-items:center; gap:4px; background:none; border:0; font:inherit; color:inherit; cursor:pointer; padding:0}
+  .cmp-table th .arrow{font-size:10px; color:var(--teal); opacity:.8}
+  .cmp-table td{padding:11px 12px; border-bottom:1px solid #F1F5F9; vertical-align:top; color:#334155; line-height:1.55}
+  .cmp-table tbody tr{cursor:pointer}
+  .cmp-table tbody tr:hover{background:var(--teal-50)}
+  .cmp-table tbody tr:focus-visible{outline:2px solid var(--teal); outline-offset:-2px}
+  .cmp-table .c-name{font-weight:700; color:var(--ink); min-width:172px}
+  .cmp-table .c-name small{display:block; font-weight:600; font-size:11px; color:var(--muted)}
+  .cmp-table .c-country{white-space:nowrap}
+  .cmp-table .empty-cell{color:#94A3B8}
+  .cmp-table .new-dot{display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--green); margin-right:6px; vertical-align:middle}
+  @media (max-width:760px){
+    .new-banner{gap:8px 12px}
+    .new-banner .nb-list{flex-basis:100%; order:3}
+    .cmp-wrap{border:0; background:none; box-shadow:none; overflow:visible}
+    .cmp-table{min-width:0; display:block; font-size:13px}
+    .cmp-table caption{padding-left:0}
+    .cmp-table thead{display:none}
+    .cmp-table tbody{display:grid; gap:10px}
+    .cmp-table tr{display:block; border:1px solid var(--line); border-radius:14px; background:#fff; padding:13px 15px; box-shadow:var(--shadow)}
+    .cmp-table td{display:grid; grid-template-columns:84px minmax(0,1fr); gap:8px; padding:6px 0; border:0}
+    .cmp-table td::before{content:attr(data-label); font-size:11.5px; font-weight:700; color:var(--muted); padding-top:2px}
+    .cmp-table td.c-name{display:block; font-size:14.5px; padding:0 0 8px; border-bottom:1px solid #F1F5F9; margin-bottom:6px}
+    .cmp-table td.c-name::before{display:none}
+    .cmp-tools .lab{width:100%}
+  }
 
   /* grid */
   .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:14px; margin-bottom:8px}
@@ -335,6 +398,13 @@
 
   <section class="stats" id="stats" aria-label="요약 지표"></section>
 
+  <div class="new-banner" id="newBanner" hidden aria-live="polite"></div>
+
+  <div class="viewtabs" role="group" aria-label="보기 방식">
+    <button class="vtab" type="button" data-view="cards" aria-pressed="true">기관 카드<span class="n" id="vtCards"></span></button>
+    <button class="vtab" type="button" data-view="table" aria-pressed="false">평가인증 기준 비교표<span class="n" id="vtTable"></span></button>
+  </div>
+
   <section class="t-block" id="timelineBlock">
     <div class="t-card">
       <div class="t-head">
@@ -394,6 +464,31 @@
   </div>
 
   <div class="grid" id="grid"></div>
+
+  <section id="cmpSection" hidden aria-label="평가인증 기준 비교표">
+    <div class="cmp-tools">
+      <label class="lab"><input type="checkbox" id="cmpOnly" /> 인증 대상·주기·기준 정보가 있는 기관만</label>
+      <span class="spacer"></span>
+      <button class="btn" type="button" id="cmpCopy">비교표 복사 (Markdown)</button>
+      <button class="btn" type="button" id="cmpCsv">CSV 다운로드</button>
+    </div>
+    <div class="cmp-wrap">
+      <table class="cmp-table" id="cmpTable">
+        <caption id="cmpCaption"></caption>
+        <thead>
+          <tr>
+            <th scope="col"><button type="button" data-sort="name">기관명 <span class="arrow"></span></button></th>
+            <th scope="col"><button type="button" data-sort="country">국가 <span class="arrow"></span></button></th>
+            <th scope="col"><button type="button" data-sort="accredits_ko">인증 대상 <span class="arrow"></span></button></th>
+            <th scope="col"><button type="button" data-sort="cycle_ko">평가 주기 <span class="arrow"></span></button></th>
+            <th scope="col"><button type="button" data-sort="standards_ko">핵심 기준 <span class="arrow"></span></button></th>
+            <th scope="col"><button type="button" data-sort="founded">설립 <span class="arrow"></span></button></th>
+          </tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+  </section>
 
   <section class="block">
     <h2>최근 변경 이력</h2>
@@ -503,7 +598,8 @@
   var RECENT_DAYS = 180;
   var TIMELINE_PAGE = 8;
 
-  var state = { status: "all", region: "all", topic: "all", q: "", timelineAll: false };
+  var state = { status: "all", region: "all", topic: "all", q: "", timelineAll: false,
+                view: "cards", cmpOnly: false, cmpSort: { key: "fill", dir: "desc" } };
   var DATA = null;
   var map = null, layer = null, markers = {};
 
@@ -560,6 +656,28 @@
   function itemsOf(a) { var u = a.updates; return (u && u.items) || []; }
   function freshOf(a) { var u = a.updates; return (u && u.fresh) || []; }
   function topicOf(a) { return a.topic_tag || "일반·기타"; }
+
+  // 이번 점검에서 새 소식·변경이 있었는지. (status.json 의 is_new_this_run, 없으면 fresh/changed 로 판단)
+  function isNew(a) {
+    if (typeof a.is_new_this_run === "boolean") return a.is_new_this_run;
+    return !!(a.changed || freshOf(a).length);
+  }
+  function newCount() {
+    if (!DATA) return 0;
+    if (typeof DATA.new_count === "number") return DATA.new_count;
+    if (Array.isArray(DATA.new_items)) return DATA.new_items.length;
+    var s = DATA.summary || {};
+    return (s.new_items || 0) + (s.changed || 0);
+  }
+  // 비교표에 실을 정보가 하나라도 있는지
+  function hasFacts(a) {
+    return !!(a.accredits_ko || a.cycle_ko || a.standards_ko || a.founded);
+  }
+  function fillScore(a) {
+    return ["accredits_ko", "cycle_ko", "standards_ko", "founded"].filter(function (k) {
+      return a[k] && String(a[k]).trim();
+    }).length;
+  }
 
   function latestDate(a) {
     var best = "";
@@ -794,9 +912,14 @@
   /* ---------------- filters ---------------- */
   function renderChips() {
     var rows = DATA.agencies;
-    var counts = { all: rows.length, changed: 0, ok: 0, error: 0 };
-    rows.forEach(function (a) { counts[stateOf(a)]++; });
-    var defs = [["all", "전체"], ["changed", "변경"], ["ok", "정상"], ["error", "확인 불가"]];
+    var counts = { all: rows.length, new: 0, changed: 0, ok: 0, error: 0 };
+    rows.forEach(function (a) {
+      counts[stateOf(a)]++;
+      if (isNew(a)) counts.new++;
+    });
+    var defs = [["all", "전체"]];
+    if (counts.new) defs.push(["new", "신규 변동"]);
+    defs = defs.concat([["changed", "변경"], ["ok", "정상"], ["error", "확인 불가"]]);
     el("stateChips").innerHTML = defs.map(function (d) {
       return '<button class="chip" type="button" data-state="' + d[0] + '" aria-pressed="' + (state.status === d[0]) + '">' +
         d[1] + '<span class="n">' + counts[d[0]] + "</span></button>";
@@ -821,7 +944,8 @@
 
   function matches(a) {
     var q = state.q.trim().toLowerCase();
-    if (state.status !== "all" && stateOf(a) !== state.status) return false;
+    if (state.status === "new" && !isNew(a)) return false;
+    if (state.status !== "all" && state.status !== "new" && stateOf(a) !== state.status) return false;
     if (state.region !== "all" && a.region !== state.region) return false;
     if (state.topic !== "all" && topicOf(a) !== state.topic) return false;
     if (!q) return true;
@@ -835,6 +959,122 @@
     return DATA.agencies.filter(matches).sort(function (x, y) {
       return order[stateOf(x)] - order[stateOf(y)];
     });
+  }
+
+  /* ---------------- 이번 주 신규 변동 ---------------- */
+  function renderBanner() {
+    var box = el("newBanner");
+    if (!box) return;
+    var n = newCount();
+    var fresh = (DATA.new_items || []).slice();
+    if (!fresh.length) {
+      // 필드가 없는 예전 status.json 호환: 기관별 fresh 목록을 모아 보여 준다.
+      DATA.agencies.forEach(function (a) {
+        freshOf(a).forEach(function (i) {
+          fresh.push({ id: a.id, acronym: a.acronym, name_ko: a.name_ko, title: i.title, url: i.url });
+        });
+      });
+    }
+    if (!n) { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    var list = fresh.slice(0, 3).map(function (i) {
+      return "<li><b>" + esc(i.acronym || i.name_ko || "") + "</b> · " + esc((i.title || "").slice(0, 46)) + "</li>";
+    }).join("");
+    if (fresh.length > 3) list += '<li class="nb-more">외 ' + (fresh.length - 3) + "건</li>";
+    box.innerHTML =
+      '<span class="nb-main"><span class="nb-num">' + n + "</span>이번 주 신규 변동</span>" +
+      (list ? '<ul class="nb-list">' + list + "</ul>"
+            : '<span class="nb-list">본문 변경·새 소식이 감지된 기관이 있습니다.</span>') +
+      '<button class="btn" type="button" data-newonly="1">신규만 보기</button>';
+  }
+
+  /* ---------------- 평가인증 기준 비교표 ---------------- */
+  var CMP_COLS = [
+    { key: "name", label: "기관명" },
+    { key: "country", label: "국가" },
+    { key: "accredits_ko", label: "인증 대상" },
+    { key: "cycle_ko", label: "평가 주기" },
+    { key: "standards_ko", label: "핵심 기준" },
+    { key: "founded", label: "설립" }
+  ];
+
+  function cmpRows() {
+    var rows = DATA.agencies.filter(matches).filter(function (a) {
+      return !state.cmpOnly || hasFacts(a);
+    });
+    var key = state.cmpSort.key, dir = state.cmpSort.dir === "asc" ? 1 : -1;
+    rows.sort(function (x, y) {
+      if (key === "fill") {   // 기본: 기준·주기 정보가 많이 채워진 기관부터
+        var d = fillScore(y) - fillScore(x);
+        if (d) return d;
+        return x.name_ko < y.name_ko ? -1 : x.name_ko > y.name_ko ? 1 : 0;
+      }
+      var vx = key === "name" ? x.name_ko : (x[key] || "");
+      var vy = key === "name" ? y.name_ko : (y[key] || "");
+      if (!vx && vy) return 1;   // 빈 값은 정렬 방향과 무관하게 뒤로
+      if (vx && !vy) return -1;
+      return (vx < vy ? -1 : vx > vy ? 1 : 0) * dir;
+    });
+    return rows;
+  }
+
+  function renderCmp() {
+    var body = el("cmpBody");
+    if (!body) return;
+    var rows = cmpRows();
+    var cycleN = DATA.agencies.filter(function (a) { return a.cycle_ko; }).length;
+    var foundedN = DATA.agencies.filter(function (a) { return a.founded; }).length;
+    el("cmpCaption").textContent = rows.length + "개 기관 · 행을 누르면 기관 상세가 열립니다. 위 검색·필터가 표에도 적용됩니다. " +
+      "평가 주기·설립연도는 기관이 공개한 경우에만 표기합니다(주기 " + cycleN + "곳 · 설립 " + foundedN + "곳).";
+    document.querySelectorAll(".cmp-table th button").forEach(function (b) {
+      var arrow = b.querySelector(".arrow");
+      if (arrow) arrow.textContent = (b.getAttribute("data-sort") === state.cmpSort.key)
+        ? (state.cmpSort.dir === "asc" ? "▲" : "▼") : "";
+    });
+    body.innerHTML = rows.map(function (a) {
+      var cells = CMP_COLS.map(function (c) {
+        if (c.key === "name") {
+          return '<td class="c-name">' + (isNew(a) ? '<span class="new-dot" title="이번 주 신규 변동"></span>' : "") +
+            esc(a.name_ko) + "<small>" + esc(a.acronym) + (a.name_en ? " · " + esc(a.name_en) : "") + "</small></td>";
+        }
+        if (c.key === "country") {
+          return '<td class="c-country" data-label="' + c.label + '">' + esc(a.country || "—") + "</td>";
+        }
+        var v = a[c.key] || "";
+        return '<td data-label="' + c.label + '"' + (v ? "" : ' class="empty-cell"') + ">" + (v ? esc(v) : "—") + "</td>";
+      }).join("");
+      return '<tr tabindex="0" data-detail="' + esc(a.id) + '">' + cells + "</tr>";
+    }).join("") || '<tr><td colspan="6" class="empty-cell">조건에 맞는 기관이 없습니다.</td></tr>';
+  }
+
+  function renderView() {
+    var cards = state.view === "cards";
+    el("grid").hidden = !cards;
+    el("cmpSection").hidden = cards;
+    document.querySelectorAll(".vtab").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === state.view));
+    });
+    if (el("vtCards")) el("vtCards").textContent = DATA.agencies.length;
+    if (el("vtTable")) el("vtTable").textContent = DATA.agencies.filter(hasFacts).length;
+    if (!cards) renderCmp();
+  }
+
+  function cmpExportRows() {
+    return cmpRows().map(function (a) {
+      return {
+        name: a.name_ko, acronym: a.acronym, country: a.country || "",
+        accredits: a.accredits_ko || "", cycle: a.cycle_ko || "",
+        standards: a.standards_ko || "", founded: a.founded || ""
+      };
+    });
+  }
+  function cmpMarkdown() {
+    var cell = function (v) { return String(v == null ? "" : v).replace(/\|/g, "\\|"); };
+    var head = "| 기관명 | 국가 | 인증 대상 | 평가 주기 | 핵심 기준 | 설립 |\n| --- | --- | --- | --- | --- | --- |";
+    return head + "\n" + cmpExportRows().map(function (r) {
+      return "| " + cell(r.name) + " (" + cell(r.acronym) + ") | " + cell(r.country) + " | " + cell(r.accredits) +
+        " | " + cell(r.cycle) + " | " + cell(r.standards) + " | " + cell(r.founded) + " |";
+    }).join("\n");
   }
 
   /* ---------------- cards ---------------- */
@@ -968,7 +1208,8 @@
   function focusCard(id) {
     state.status = "all"; state.region = "all"; state.topic = "all"; state.q = "";
     el("q").value = "";
-    renderChips(); renderGrid();
+    state.view = "cards";
+    renderChips(); renderGrid(); renderView();
     var node = document.getElementById("card-" + id);
     if (!node) return;
     node.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1199,14 +1440,51 @@
   }
 
   function bind() {
-    el("q").addEventListener("input", function (e) { state.q = e.target.value; renderGrid(); });
+    el("q").addEventListener("input", function (e) { state.q = e.target.value; renderGrid(); renderCmp(); });
+    el("cmpOnly").addEventListener("change", function (e) { state.cmpOnly = e.target.checked; renderCmp(); });
+    el("cmpCopy").addEventListener("click", function () {
+      var text = cmpMarkdown();
+      copyText(text, function () { toast("비교표를 Markdown으로 복사했습니다"); });
+    });
+    el("cmpCsv").addEventListener("click", function () {
+      var rows = cmpExportRows();
+      var q = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
+      var lines = [["기관명", "약어", "국가", "인증 대상", "평가 주기", "핵심 기준", "설립"].map(q).join(",")];
+      rows.forEach(function (r) {
+        lines.push([r.name, r.acronym, r.country, r.accredits, r.cycle, r.standards, r.founded].map(q).join(","));
+      });
+      var blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "평가인증기준_비교표_" + localDate() + ".csv";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+      toast(rows.length + "개 기관 비교표를 CSV로 저장했습니다");
+    });
     document.addEventListener("click", function (e) {
       var s = e.target.closest("[data-state]");
-      if (s) { state.status = s.getAttribute("data-state"); renderChips(); renderGrid(); return; }
+      if (s) { state.status = s.getAttribute("data-state"); renderChips(); renderGrid(); renderCmp(); return; }
       var r = e.target.closest("[data-region]");
-      if (r) { state.region = r.getAttribute("data-region"); renderChips(); renderGrid(); return; }
+      if (r) { state.region = r.getAttribute("data-region"); renderChips(); renderGrid(); renderCmp(); return; }
       var t = e.target.closest("[data-topic]");
-      if (t) { state.topic = t.getAttribute("data-topic"); renderChips(); renderGrid(); return; }
+      if (t) { state.topic = t.getAttribute("data-topic"); renderChips(); renderGrid(); renderCmp(); return; }
+      var v = e.target.closest("[data-view]");
+      if (v) { state.view = v.getAttribute("data-view"); renderView(); return; }
+      var so = e.target.closest(".cmp-table th [data-sort]");
+      if (so) {
+        var key = so.getAttribute("data-sort");
+        if (state.cmpSort.key === key) state.cmpSort.dir = state.cmpSort.dir === "asc" ? "desc" : "asc";
+        else state.cmpSort = { key: key, dir: key === "name" || key === "country" ? "asc" : "asc" };
+        renderCmp(); return;
+      }
+      var no = e.target.closest("[data-newonly]");
+      if (no) {
+        state.status = "new"; state.view = "cards";
+        renderChips(); renderGrid(); renderView();
+        var grid = el("grid");
+        if (grid && grid.scrollIntoView) grid.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
       var g = e.target.closest("[data-goto]");
       if (g) { e.preventDefault(); focusCard(g.getAttribute("data-goto")); return; }
       var d = e.target.closest("[data-detail]");
@@ -1215,7 +1493,13 @@
       if (mu) { openManual(mu.getAttribute("data-manual")); return; }
       if (e.target.closest("[data-close]")) { hideModals(); return; }
     });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideModals(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { hideModals(); return; }
+      if (e.key === "Enter" || e.key === " ") {
+        var row = e.target.closest && e.target.closest("tr[data-detail]");
+        if (row) { e.preventDefault(); openDetail(row.getAttribute("data-detail")); }
+      }
+    });
     ["mDate", "mTitle", "mSummary", "mUrl"].forEach(function (id) {
       el(id).addEventListener("input", function () {
         refreshManual(el("manualModal").getAttribute("data-agency") || "");
@@ -1249,10 +1533,13 @@
       }).join("");
     }
     renderStats(d);
+    renderBanner();
     renderTimeline();
     buildMap(d);
     renderChips();
     renderGrid();
+    renderCmp();
+    renderView();
     renderChanges(changes);
     renderLimits(d);
     bind();

@@ -29,6 +29,28 @@
 `GEMINI_API_KEY`가 없어도 **수집·요약(검토본/발췌)·변경 감지·이력 기록은 그대로 동작**합니다.
 키가 있으면 새 항목과 주간 다이제스트의 요약이 자동 생성됩니다(무료 티어 모델 폴백).
 
+요약 모델은 Gemma 4(`gemma-4-31b-it` → `gemma-4-26b-a4b-it`)를 먼저 쓰고, 과부하(503)·빈 응답이면
+`gemini-*-flash-lite`로 넘어갑니다. Gemma 4는 사고(thinking) 토큰을 함께 생성하므로 출력 한도를
+넉넉히 주고, 응답에서는 마지막 JSON의 `summary_ko`·`topic_tag`만 사용합니다.
+항목별로 어느 모델이 요약했는지는 `updates.items[].summary_model`에 남습니다.
+
+## 자동 감지용 필드 (`docs/data/status.json`)
+
+매주 점검 결과 최상위에 아래 값이 항상 들어갑니다. 다른 자동화(예: 주간 `check.sh`)가
+이 파일 하나만 읽어 신규 변동 여부를 판단할 수 있습니다.
+
+- `generated_at`: 점검 시각(ISO 8601, KST)
+- `new_count` · `latest_run_new_count`: 이번 점검의 신규 변동 합계(새 공지·뉴스 + 본문 변경)
+- `news_new_count`, `page_change_count`: 각각 새 공지·뉴스, 본문 변경 건수
+- `new_items`: 새로 게시된 공지·뉴스 배열(`id`, `acronym`, `name_ko`, `country`, `date`, `title`, `url`, `summary_ko`)
+- `changed_pages`: 본문이 바뀐 기관 배열(`id`, `acronym`, `name_ko`, `url`, `summary_ko`)
+- 기관별 `is_new_this_run`: 이번 점검에서 새 소식·변경이 있었는지(대시보드 ‘신규 변동’ 표시용)
+
+```bash
+# 신규 변동 여부만 가볍게 확인
+curl -s https://beanalogue.github.io/kikom-global-monitor/data/status.json | jq '.new_count, .generated_at'
+```
+
 ## 구조
 
 ```

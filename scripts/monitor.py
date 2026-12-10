@@ -1305,6 +1305,8 @@ def main() -> int:
 
     for row, news in zip(rows, news_rows):
         row["updates"] = news
+        # 이번 점검에서 새 소식이나 본문 변경이 있었는지(대시보드 ‘이번 주 신규 변동’ 표시용).
+        row["is_new_this_run"] = bool(row.get("changed") or (news or {}).get("fresh"))
         agency = next(a for a in agencies if a["id"] == row["id"])
         row["manual"] = newsfeed.load_manual(MANUAL_DIR / f"{row['id']}.json")
         items = (news or {}).get("items") or []
@@ -1365,6 +1367,28 @@ def main() -> int:
                 continue
         history.reverse()
 
+    # 신규 변동(새 공지·뉴스 + 본문 변경)을 따로 모아 둔다.
+    # 다른 자동화(check.sh 등)가 status.json 하나로 읽을 수 있도록 최상위에 고정 필드로 둔다.
+    fresh_items_payload = [
+        {
+            "id": row["id"],
+            "acronym": row["acronym"],
+            "name_ko": row["name_ko"],
+            "country": row["country"],
+            "date": item.get("date"),
+            "title": item.get("title"),
+            "url": item.get("url") or row["url"],
+            "summary_ko": item.get("summary_ko") or item.get("title"),
+        }
+        for row, item in fresh_pairs
+    ]
+    changed_pages_payload = [
+        {"id": row["id"], "acronym": row["acronym"], "name_ko": row["name_ko"],
+         "url": row["url"], "summary_ko": row.get("summary_ko")}
+        for row in changed_rows
+    ]
+    new_count = len(fresh_items_payload) + len(changed_pages_payload)
+
     payload = {
         "generated_at": now_iso,
         "generated_at_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -1393,6 +1417,12 @@ def main() -> int:
         },
         "digest_ko": digest,
         "digest_model": digest_model,
+        "new_count": new_count,
+        "latest_run_new_count": new_count,
+        "news_new_count": len(fresh_items_payload),
+        "page_change_count": len(changed_pages_payload),
+        "new_items": fresh_items_payload,
+        "changed_pages": changed_pages_payload,
         "agencies": rows,
     }
 
