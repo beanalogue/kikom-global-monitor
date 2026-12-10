@@ -166,6 +166,10 @@
     background:linear-gradient(180deg,#F0FDF4,#ECFDF5); border-radius:14px;
   }
   .new-banner .nb-main{display:flex; align-items:baseline; gap:7px; font-size:13px; font-weight:700; color:#14532D; white-space:nowrap}
+  .new-banner.zero{background:#fff; border-color:var(--line)}
+  .new-banner.zero .nb-main{color:#475569}
+  .new-banner.zero .nb-num{font-size:16px}
+  .new-banner.zero .nb-list{color:var(--muted)}
   .new-banner .nb-num{font-size:19px; font-weight:800; letter-spacing:-.02em}
   .new-banner .nb-list{margin:0; padding:0; list-style:none; display:flex; gap:2px 14px; flex-wrap:wrap; font-size:12px; color:#166534; flex:1 1 280px; min-width:0}
   .new-banner .nb-list li{white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
@@ -456,7 +460,7 @@
     <div class="chips" id="topicChips" role="group" aria-label="주제 필터"></div>
   </div>
 
-  <div class="export-row">
+  <div class="export-row" id="exportRow">
     <span class="count" id="resultCount">—</span>
     <span class="spacer"></span>
     <button class="btn" type="button" id="copyMd">표 복사 (Markdown)</button>
@@ -975,8 +979,16 @@
         });
       });
     }
-    if (!n) { box.hidden = true; box.innerHTML = ""; return; }
+    if (!n) {
+      box.hidden = false;
+      box.className = "new-banner zero";
+      box.innerHTML =
+        '<span class="nb-main"><span class="nb-num">0</span>이번 주 신규 변동</span>' +
+        '<span class="nb-list">이번 점검에서 새로 게시된 공지·뉴스나 본문 변경이 없었습니다.</span>';
+      return;
+    }
     box.hidden = false;
+    box.className = "new-banner";
     var list = fresh.slice(0, 3).map(function (i) {
       return "<li><b>" + esc(i.acronym || i.name_ko || "") + "</b> · " + esc((i.title || "").slice(0, 46)) + "</li>";
     }).join("");
@@ -1051,6 +1063,7 @@
     var cards = state.view === "cards";
     el("grid").hidden = !cards;
     el("cmpSection").hidden = cards;
+    if (el("exportRow")) el("exportRow").hidden = !cards;
     document.querySelectorAll(".vtab").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === state.view));
     });
