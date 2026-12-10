@@ -308,7 +308,7 @@
         <span><i class="key blocked"></i>자동 확인 제한</span>
         <span id="legendCount" style="margin-left:auto"></span>
       </div>
-      <p class="map-note" id="mapNote">표시 위치는 기관이 밝힌 소재 도시를 기준으로 하며, 소재지가 확인되지 않은 기관은 국가 단위로 표시합니다.</p>
+      <p class="map-note" id="mapNote">표시 위치는 기관이 밝힌 소재 도시를 기준으로 하며, 소재지가 확인되지 않은 기관은 국가 단위로 표시합니다. · 지도 경계: Natural Earth</p>
     </div>
   </section>
 
@@ -419,6 +419,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <script>
 (function () {
   "use strict";
@@ -507,13 +508,11 @@
       el("map").innerHTML = '<div class="empty" style="padding:40px 18px">지도를 표시할 수 없습니다. 아래 기관 목록에서 위치와 동향을 확인해 주세요.</div>';
       return;
     }
-    map = L.map("map", { scrollWheelZoom: false, worldCopyJump: true, attributionControl: true })
+    map = L.map("map", { scrollWheelZoom: false, worldCopyJump: true, attributionControl: false, minZoom: 1, maxZoom: 6, zoomControl: true })
       .setView([22, 12], 2);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      subdomains: "abcd", maxZoom: 9, minZoom: 1,
-      attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
-    }).addTo(map);
+    map.attributionControl && map.attributionControl.setPrefix(false);
     layer = L.layerGroup().addTo(map);
+    drawBasemap();
 
     var pts = [];
     d.agencies.forEach(function (a) {
@@ -554,6 +553,23 @@
       if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.25));
     });
     window.addEventListener("resize", function () { if (map) map.invalidateSize(); });
+  }
+
+  function drawBasemap() {
+    // 타일 대신 세계 경계 벡터(Natural Earth)를 그린다: 키가 필요 없고 화면 색과 맞는다.
+    if (typeof fetch !== "function" || typeof topojson === "undefined") return;
+    fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (topo) {
+        if (!topo || !map) return;
+        var geo = topojson.feature(topo, topo.objects.countries);
+        L.geoJSON(geo, {
+          interactive: false,
+          style: { fillColor: "#EDF2F6", fillOpacity: 1, color: "#D6E0E8", weight: 0.7 }
+        }).addTo(map);
+        if (layer) layer.bringToFront();
+      })
+      .catch(function () { /* 배경 없이 마커만 표시 */ });
   }
 
   function syncMap() {
