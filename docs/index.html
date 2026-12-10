@@ -87,7 +87,7 @@
   .btn:hover{border-color:#CBD5E1; color:var(--ink)}
   .btn.primary{background:var(--teal); border-color:var(--teal); color:#fff}
   .btn.primary:hover{background:var(--teal-dark); border-color:var(--teal-dark); color:#fff}
-  #map{height:420px; background:#F7FAFC; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  #map{height:390px; background:#F4F7FA; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
   .legend{display:flex; gap:14px; flex-wrap:wrap; padding:11px 18px 14px; font-size:11.5px; color:var(--muted); align-items:center}
   .legend span{display:inline-flex; align-items:center; gap:6px}
   .key{width:9px; height:9px; border-radius:50%; display:inline-block; border:2px solid #fff; box-shadow:0 0 0 1px rgba(15,23,42,.14)}
@@ -308,7 +308,7 @@
         <span><i class="key blocked"></i>자동 확인 제한</span>
         <span id="legendCount" style="margin-left:auto"></span>
       </div>
-      <p class="map-note" id="mapNote">표시 위치는 기관이 밝힌 소재 도시를 기준으로 하며, 소재지가 확인되지 않은 기관은 국가 단위로 표시합니다. · 지도 경계: Natural Earth</p>
+      <p class="map-note" id="mapNote">표시 위치는 기관이 밝힌 소재 도시를 기준으로 하며, 소재지가 확인되지 않은 기관은 국가 단위로 표시합니다.</p>
     </div>
   </section>
 
@@ -419,7 +419,6 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <script>
 (function () {
   "use strict";
@@ -509,12 +508,13 @@
       return;
     }
     map = L.map("map", {
-      scrollWheelZoom: false, attributionControl: false, minZoom: 1, maxZoom: 6, zoomControl: true,
-      maxBounds: [[-70, -190], [85, 190]], maxBoundsViscosity: 1.0
+      scrollWheelZoom: false, minZoom: 1, maxZoom: 7, zoomControl: true,
+      maxBounds: [[-72, -200], [88, 200]], maxBoundsViscosity: 1.0,
+      attributionControl: true
     }).setView([24, 10], 2);
-    map.attributionControl && map.attributionControl.setPrefix(false);
+    map.attributionControl.setPrefix(false);
+    addBasemap();
     layer = L.layerGroup().addTo(map);
-    drawBasemap();
 
     var pts = [];
     d.agencies.forEach(function (a) {
@@ -557,21 +557,25 @@
     window.addEventListener("resize", function () { if (map) map.invalidateSize(); });
   }
 
-  function drawBasemap() {
-    // 타일 대신 세계 경계 벡터(Natural Earth)를 그린다: 키가 필요 없고 화면 색과 맞는다.
-    if (typeof fetch !== "function" || typeof topojson === "undefined") return;
-    fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json")
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (topo) {
-        if (!topo || !map) return;
-        var geo = topojson.feature(topo, topo.objects.countries);
-        L.geoJSON(geo, {
-          interactive: false,
-          style: { fillColor: "#E7EEF4", fillOpacity: 1, color: "#CFDDE8", weight: 0.8 }
+  function addBasemap() {
+    // 옅은 회색 지도(키 불필요). 타일이 막히면 표준 지도로 자동 대체한다.
+    var gray = L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+      { maxZoom: 7, attribution: "Tiles &copy; Esri" }
+    );
+    var errors = 0, swapped = false;
+    gray.on("tileerror", function () {
+      errors += 1;
+      if (!swapped && errors >= 3) {
+        swapped = true;
+        map.removeLayer(gray);
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 8, attribution: "&copy; OpenStreetMap contributors"
         }).addTo(map);
         if (layer) layer.bringToFront();
-      })
-      .catch(function () { /* 배경 없이 마커만 표시 */ });
+      }
+    });
+    gray.addTo(map);
   }
 
   function syncMap() {
