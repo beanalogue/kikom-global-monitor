@@ -146,12 +146,12 @@
   .trend-h .src{margin-left:auto; font-size:10.5px; color:#94A3B8}
   .trend-main{margin:0 0 8px; font-size:12.8px; color:#334155; line-height:1.62}
   .updates{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px}
-  .updates li{display:grid; grid-template-columns:56px 1fr; gap:8px; align-items:start}
+  .updates li{display:grid; grid-template-columns:56px minmax(0,1fr); gap:8px; align-items:start}
   .updates .d{font-size:10.5px; color:var(--muted); font-variant-numeric:tabular-nums; padding-top:2px; letter-spacing:-.01em}
-  .updates .t{font-size:12.3px; font-weight:650; line-height:1.45; color:#1E293B}
+  .updates .t{font-size:12.3px; font-weight:650; line-height:1.45; color:#1E293B; overflow-wrap:anywhere}
   .updates .t a{color:inherit; text-decoration:none}
   .updates .t a:hover{color:var(--teal); text-decoration:underline}
-  .updates .s{margin:2px 0 0; font-size:11.8px; color:#5A6B7F; line-height:1.55}
+  .updates .s{margin:2px 0 0; font-size:11.8px; color:#5A6B7F; line-height:1.55; overflow-wrap:anywhere}
   .tags{display:flex; gap:5px; flex-wrap:wrap; margin-top:9px}
   .tag{font-size:10.5px; color:var(--teal-dark); background:var(--teal-50); border:1px solid var(--teal-100); border-radius:5px; padding:2px 7px}
   .trend-fail{margin:0; font-size:12px; color:#9A3412; background:var(--red-bg); border:1px solid var(--red-line); border-radius:9px; padding:9px 11px; line-height:1.55}
