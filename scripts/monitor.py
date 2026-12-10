@@ -201,12 +201,118 @@ def _curl_get(url: str) -> dict:
     return last
 
 
+# --------------------------------------------------------------------------- #
+# 브라우저 확인(작업증명) 페이지
+# --------------------------------------------------------------------------- #
+# 일부 기관(ETCMA 등)은 일반 클라이언트에 “브라우저 확인” 페이지를 주고, 그 안의
+# 스크립트가 SHA-256 작업증명을 풀어 /__bot-check 에 제출한 뒤에 본문을 내준다.
+# 사람이 브라우저를 여는 것과 같은 절차를 한 번 수행해 본문을 받는다.
+_SHA_K = (
+    0x428A2F98, 0x71374491, 0xB5C0FBCF, 0xE9B5DBA5, 0x3956C25B, 0x59F111F1, 0x923F82A4, 0xAB1C5ED5,
+    0xD807AA98, 0x12835B01, 0x243185BE, 0x550C7DC3, 0x72BE5D74, 0x80DEB1FE, 0x9BDC06A7, 0xC19BF174,
+    0xE49B69C1, 0xEFBE4786, 0x0FC19DC6, 0x240CA1CC, 0x2DE92C6F, 0x4A7484AA, 0x5CB0A9DC, 0x76F988DA,
+    0x983E5152, 0xA831C66D, 0xB00327C8, 0xBF597FC7, 0xC6E00BF3, 0xD5A79147, 0x06CA6351, 0x14292967,
+    0x27B70A85, 0x2E1B2138, 0x4D2C6DFC, 0x53380D13, 0x650A7354, 0x766A0ABB, 0x81C2C92E, 0x92722C85,
+    0xA2BFE8A1, 0xA81A664B, 0xC24B8B70, 0xC76C51A3, 0xD192E819, 0xD6990624, 0xF40E3585, 0x106AA070,
+    0x19A4C116, 0x1E376C08, 0x2748774C, 0x34B0BCB5, 0x391C0CB3, 0x4ED8AA4A, 0x5B9CCA4F, 0x682E6FF3,
+    0x748F82EE, 0x78A5636F, 0x84C87814, 0x8CC70208, 0x90BEFFFA, 0xA4506CEB, 0xBEF9A3F7, 0xC67178F2,
+)
+_U32 = 0xFFFFFFFF
+
+
+def _sha256_first_word(token: bytes, nonce: int) -> int:
+    """확인 페이지 스크립트와 같은 방식(SHA-256 첫 워드에 nonce 를 넣은 값)을 계산한다."""
+    words = [0] * 64
+    for i in range(min(32, len(token))):
+        words[i >> 2] |= token[i] << (24 - 8 * (i & 3))
+    words[8] = nonce
+    words[9] = 0x80000000
+    words[15] = (len(token) + 4) * 8
+    for i in range(16, 64):
+        x, y = words[i - 15], words[i - 2]
+        s0 = ((x >> 7) | (x << 25)) ^ ((x >> 18) | (x << 14)) ^ (x >> 3)
+        s1 = ((y >> 17) | (y << 15)) ^ ((y >> 19) | (y << 13)) ^ (y >> 10)
+        words[i] = (words[i - 16] + s0 + words[i - 7] + s1) & _U32
+    a, b, c, d = 0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A
+    e, f, g, h = 0x510E527F, 0x9B05688C, 0x1F83D9AB, 0x5BE0CD19
+    rr = lambda v, n: ((v >> n) | (v << (32 - n))) & _U32  # noqa: E731
+    for i in range(64):
+        s1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)
+        ch = (e & f) ^ (~e & g)
+        t1 = (h + s1 + ch + _SHA_K[i] + words[i]) & _U32
+        s0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)
+        maj = (a & b) ^ (a & c) ^ (b & c)
+        t2 = (s0 + maj) & _U32
+        h, g, f, e = g, f, e, (d + t1) & _U32
+        d, c, b, a = c, b, a, (t1 + t2) & _U32
+    return (0x6A09E667 + a) & _U32
+
+
+def _solve_pow(token: str, difficulty: int, budget: float = 45.0) -> str | None:
+    if difficulty > 5:
+        return None
+    target = 2 ** (32 - 4 * difficulty)
+    raw = token.encode()
+    deadline = time.time() + budget
+    nonce = 0
+    while nonce <= 0xFFFFFFFF:
+        if _sha256_first_word(raw, nonce) < target:
+            return f"{nonce:08x}"
+        nonce += 1
+        if (nonce & 8191) == 0 and time.time() > deadline:
+            return None
+    return None
+
+
+def _pow_challenge(result: dict) -> bool:
+    body = result.get("body") or b""
+    if not body or len(body) > 40000:
+        return False
+    head = body[:20000].decode("utf-8", "ignore")
+    return "__bot-check" in head and "powDifficulty" in head
+
+
+def _pow_get(url: str) -> dict | None:
+    """브라우저 확인(작업증명) 페이지를 풀었다가 다시 받아 온 결과를 돌려준다."""
+    try:
+        session = (cffi_requests.Session(impersonate="chrome") if HAVE_CFFI
+                   else requests.Session())
+        first = session.get(url, timeout=(CONNECT_TIMEOUT, TIMEOUT), allow_redirects=True, verify=False)
+        html = first.text[:20000]
+        token = re.search(r'const token = "([0-9a-fA-F]+)"', html)
+        diff = re.search(r"powDifficulty = (\d+)", html)
+        if not (token and diff):
+            return None
+        proof = _solve_pow(token.group(1), int(diff.group(1)))
+        if not proof:
+            return None
+        scheme, host = re.match(r"(https?)://([^/]+)", url).groups()
+        session.post(
+            f"{scheme}://{host}/__bot-check",
+            params={"score": 0, "token": token.group(1), "proof": proof},
+            timeout=(CONNECT_TIMEOUT, TIMEOUT), allow_redirects=False, verify=False,
+        )
+        second = session.get(url, timeout=(CONNECT_TIMEOUT, TIMEOUT), allow_redirects=True, verify=False)
+        return {
+            "status": second.status_code,
+            "final_url": str(second.url),
+            "body": second.content,
+            "method": "browser-check",
+            "error": None if second.status_code < 400 else f"HTTP {second.status_code}",
+            "tls_verified": True,
+        }
+    except Exception as exc:  # noqa: BLE001
+        print(f"  브라우저 확인 처리 실패({url}): {type(exc).__name__}", file=sys.stderr)
+        return None
+
+
 def fetch_with_retry(url: str) -> dict:
     """한 번의 403·빈 응답으로 ‘확인 불가’가 되지 않게 짧게 쉬었다 한 번 더 시도한다."""
     result = fetch(url)
     if _usable(result):
         return result
-    time.sleep(2.5)
+    # 202(확인 대기)는 서버가 잠시 뒤 본문을 주는 경우가 있어 조금 더 기다린다.
+    time.sleep(3 if result.get("status") in (202, 203) else 2.5)
     second = fetch(url)
     if _usable(second):
         return second
@@ -215,7 +321,7 @@ def fetch_with_retry(url: str) -> dict:
 
 
 def _challenged(result: dict) -> bool:
-    """봇 확인·차단 안내 페이지를 정상 응답에서 걸러 낸다."""
+    """브라우저 확인·보안 검증 안내 페이지를 정상 응답에서 걸러 낸다."""
     body = result.get("body") or b""
     if not body:
         return False
@@ -247,7 +353,8 @@ def fetch(url: str) -> dict:
 
     정상 본문을 얻은 첫 경로를 쓰고, 모두 실패하면 가장 정보가 많은 결과를 남긴다.
     도메인이 사라진 경우(DNS 실패)와 연속 시간 초과는 다른 경로로도 결과가
-    달라지지 않으므로 곧바로 마친다.
+    달라지지 않으므로 곧바로 마친다. 브라우저 확인(작업증명) 페이지가 오면
+    그 문제를 풀어 본문을 받는 경로를 한 번 더 시도한다.
     """
     attempts: list[dict] = []
     for getter in (_requests_get, _cffi_get, _curl_get):
@@ -256,6 +363,13 @@ def fetch(url: str) -> dict:
         if _usable(result):
             result["error"] = None
             return result
+        if _pow_challenge(result):
+            solved = _pow_get(url)
+            if solved is not None:
+                attempts.append(solved)
+                if _usable(solved):
+                    solved["error"] = None
+                    return solved
         if _dns_failure(result):
             break
         if _timeout_failure(result) and len(attempts) >= 2:
@@ -646,26 +760,32 @@ def save_snapshot(agency_id: str, payload: dict) -> None:
 
 
 def humanize_error(status: int | None, err: str | None) -> str:
-    """기술적 오류 문자열을 화면에 보여 줄 한국어 한 줄로 바꾼다."""
+    """기술적 오류 문자열을 화면에 보여 줄 한국어 한 줄로 바꾼다.
+
+    기관이 자동 접속을 막은 경우에도 원인을 단정하지 않고 “접속 제한으로 직접
+    확인 필요”로 통일해 안내한다.
+    """
     text = (err or "").lower()
     if status and 400 <= status < 500:
         return {
-            401: "접근이 제한되어 있습니다(401)",
-            403: "봇 차단으로 접속이 거부되었습니다(403)",
+            401: "접속 제한으로 직접 확인 필요(401)",
+            403: "접속 제한으로 직접 확인 필요(403)",
             404: "페이지를 찾을 수 없습니다(404)",
-            429: "요청이 제한되었습니다(429)",
-        }.get(status, f"서버가 요청을 거부했습니다({status})")
+            429: "요청이 많아 응답이 제한되었습니다 — 직접 확인 필요(429)",
+        }.get(status, f"서버가 요청을 거부했습니다({status}) — 직접 확인 필요")
     if status and status >= 500:
-        return f"서버 오류가 발생했습니다({status})"
+        return f"서버 오류가 발생했습니다({status}) — 직접 확인 필요"
+    if status and 200 <= status < 300:
+        return "접속 제한 응답을 받았습니다 — 직접 확인 필요"
     if "could not resolve" in text or "name or service not known" in text:
         return "도메인 주소를 찾지 못했습니다(사이트 이전·폐쇄 가능)"
     if "timed out" in text or "timeout" in text:
-        return "접속 시간이 초과되었습니다(해외 접속 차단 가능)"
+        return "응답이 없습니다(시간 초과) — 직접 확인 필요"
     if "http/2" in text or "stream" in text or "reset" in text:
-        return "서버가 연결을 끊었습니다(브라우저 외 접속 차단)"
+        return "서버가 연결을 끊었습니다 — 직접 확인 필요"
     if "ssl" in text or "certificate" in text:
         return "보안 인증서 문제로 접속하지 못했습니다"
-    return "응답을 받지 못했습니다"
+    return "응답을 받지 못했습니다 — 직접 확인 필요"
 
 
 def check_one(agency: dict, now_iso: str, prev_row: dict | None,
@@ -728,11 +848,11 @@ def check_one(agency: dict, now_iso: str, prev_row: dict | None,
         "blocked": bool(status in (401, 403, 429, 503)) or (not ok and _challenged(result)),
         "empty_page": False,
         "error": None if ok else (
-            "봇 확인(차단) 페이지가 반환되어 본문을 얻지 못했습니다" if _challenged(result)
+            "접속 제한(확인 요구) 페이지가 반환되어 본문을 얻지 못했습니다" if _challenged(result)
             else (result["error"] or f"HTTP {status}")
         ),
         "error_ko": None if ok else (
-            "기관이 자동 접속을 제한하여 본문을 받지 못했습니다" if _challenged(result)
+            "접속 제한으로 직접 확인 필요" if _challenged(result)
             else humanize_error(status, result["error"])
         ),
         "title": "",
@@ -767,17 +887,20 @@ def check_one(agency: dict, now_iso: str, prev_row: dict | None,
     text = page["text"]
     challenge = bool(CHALLENGE.search(f"{page['title']} {text[:400]}"))
     if len(text) < 200 or challenge:
-        # 화면을 자바스크립트로 그리거나 봇 확인 페이지를 돌려준 경우: 이전 정상
+        # 화면을 자바스크립트로 그리거나 확인 페이지를 돌려준 경우: 이전 정상
         # 스냅샷을 보존하고 오류로 기록한다(비교 기준을 망가뜨리지 않기 위해).
         row["state"] = "error"
         row["blocked"] = challenge
         row["empty_page"] = len(text) < 200
         row["title"] = page["title"] or (prev_row or {}).get("title", "")
         row["error"] = (
-            "봇 확인(차단) 페이지가 반환되어 본문을 얻지 못했습니다" if challenge
+            "접속 제한(확인 요구) 페이지가 반환되어 본문을 얻지 못했습니다" if challenge
             else "본문 텍스트를 얻지 못했습니다(자바스크립트 렌더링 의심)"
         )
-        row["error_ko"] = row["error"]
+        row["error_ko"] = (
+            "접속 제한으로 직접 확인 필요" if challenge
+            else "본문을 받지 못했습니다 — 직접 확인 필요"
+        )
         snap = load_snapshot(agency["id"])
         if snap:
             row["core_hash"] = snap.get("core_hash")

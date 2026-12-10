@@ -164,7 +164,7 @@
     "공지",
     "인증기준"
    ],
-   "access_note_ko": "기관 홈페이지가 해외 네트워크에서 응답하지 않습니다(태국 외 접속 제한으로 추정). 담당자가 직접 확인해야 합니다.",
+   "access_note_ko": "해외 접속이 제한되어 있습니다 — 접속 제한으로 직접 확인 필요.",
    "geo": {
     "lat": 13.7563,
     "lon": 100.5018,
@@ -176,7 +176,7 @@
     "label": "위원회 공지(직접 확인)",
     "mode": "page"
    },
-   "manual_hint_ko": "해외 접속이 차단되어 자동 확인이 불가능합니다. 공지사항·인증기준 게시판을 직접 열어 새 소식이 있는지 확인해 주세요.",
+   "manual_hint_ko": "공지사항·인증기준 게시판을 직접 확인해 주세요.",
    "topic_tag": "면허·규제",
    "accredits_ko": "태국 전통의학 의료인의 면허 등록과 교육과정 인증",
    "standards_ko": "면허 등록 기준·교육과정 인증 기준"
@@ -484,7 +484,7 @@
     "규제",
     "공지"
    ],
-   "access_note_ko": "기관 홈페이지가 자동 접속에 보안 검증을 요구합니다. 브라우저에서 직접 확인해야 합니다.",
+   "access_note_ko": "보안 확인(사람 확인)이 있어 자동 접속이 되지 않습니다 — 접속 제한으로 직접 확인 필요.",
    "geo": {
     "lat": 51.7,
     "lon": 0.11,
@@ -492,11 +492,11 @@
     "city": "에핑(에식스)"
    },
    "news": {
-    "url": "https://ehtpa.org/",
-    "label": "협회 소식(직접 확인)",
-    "mode": "page"
+    "url": "https://ehtpa.org/news/",
+    "label": "협회 소식(News)",
+    "mode": "items"
    },
-   "manual_hint_ko": "보안 검증으로 자동 접속이 막힙니다. 뉴스·교육기준 페이지를 직접 확인해 주세요.",
+   "manual_hint_ko": "뉴스 페이지(ehtpa.org/news/)를 직접 확인해 주세요. 가장 최근 소식은 2024년 자료입니다.",
    "topic_tag": "인증기준·편람",
    "accredits_ko": "유럽 약초·전통의학 교육과정(회원단체 경유)",
    "standards_ko": "교육·규제 기준 조정, 회원단체 기준 문서"
@@ -517,19 +517,19 @@
     "교육",
     "공지"
    ],
-   "fetch_mode": "browser",
-   "access_note_ko": "기관 홈페이지가 자동 접속 확인(보안 검증)을 요구합니다. 자동 확인이 되지 않으면 브라우저에서 직접 확인해야 합니다.",
+   "fetch_url": "https://www.etcma.org/category/latest-news/",
+   "access_note_ko": "자동 접속 시 브라우저 확인(작업증명)을 거칩니다. 자동 확인이 되지 않으면 직접 확인이 필요합니다.",
    "geo": {
     "lat": 51.5074,
     "lon": -0.1278,
     "precision": "country"
    },
    "news": {
-    "url": "https://www.etcma.org/",
-    "label": "협회 소식(직접 확인)",
-    "mode": "page"
+    "url": "https://www.etcma.org/category/latest-news/",
+    "label": "협회 소식(Latest News)",
+    "mode": "items"
    },
-   "manual_hint_ko": "브라우저 보안 검증으로 자동 접속이 막힙니다. 뉴스·교육기준 페이지를 직접 확인해 주세요.",
+   "manual_hint_ko": "뉴스 페이지가 브라우저 확인을 거칩니다. 자동 확인이 되지 않으면 직접 확인이 필요합니다.",
    "topic_tag": "면허·규제",
    "accredits_ko": "유럽 각국 중의학 협회(회원단체) 기준 공유",
    "standards_ko": "교육·안전 기준 공유"
@@ -615,7 +615,7 @@
    ],
    "alt_url": "https://moh.gov.gh/traditional-medicine-practice-council/",
    "alt_label": "가나 보건부 소개 페이지",
-   "access_note_ko": "기관 홈페이지가 해외 접속을 차단(\"Access denied\")하고 있습니다. 가나 현지 네트워크가 아니면 접속되지 않습니다.",
+   "access_note_ko": "해외 접속이 제한되어 있습니다 — 접속 제한으로 직접 확인 필요.",
    "geo": {
     "lat": 5.6037,
     "lon": -0.187,
@@ -627,7 +627,7 @@
     "label": "위원회 공지(직접 확인)",
     "mode": "page"
    },
-   "manual_hint_ko": "가나 현지 네트워크가 아니면 홈페이지 접속이 차단됩니다. 보건부 소개 페이지와 위원회 공지를 직접 확인해 주세요.",
+   "manual_hint_ko": "보건부 소개 페이지와 위원회 공지를 직접 확인해 주세요.",
    "topic_tag": "면허·규제",
    "accredits_ko": "가나 전통·대체의학 실무자 등록",
    "standards_ko": "법정 위원회 등록·규제 기준"
@@ -786,13 +786,14 @@
     "precision": "city",
     "city": "상하이"
    },
+   "access_note_ko": "소식 게시판이 자동 접속을 거부합니다(403 Forbidden) — 접속 제한으로 직접 확인 필요.",
    "news": {
     "url": "https://www.apqn.org/updates",
     "label": "소식(News & Updates)",
     "mode": "items",
     "browser": true
    },
-   "manual_hint_ko": "해외 자동 접속이 제한될 수 있습니다. 소식(Updates) 페이지를 직접 확인해 주세요.",
+   "manual_hint_ko": "소식(Updates) 페이지를 직접 열어 확인해 주세요.",
    "topic_tag": "인증기준·편람",
    "accredits_ko": "아시아·태평양 지역 질보증 기관 네트워크",
    "standards_ko": "역내 질보증 기준·역량강화 사업"
@@ -980,6 +981,7 @@
     "공지"
    ],
    "fetch_mode": "browser",
+   "access_note_ko": "뉴스·공지 페이지가 자동 접속 확인을 요구합니다 — 자동 확인이 되지 않으면 직접 확인이 필요합니다.",
    "geo": {
     "lat": -37.8136,
     "lon": 144.9631,

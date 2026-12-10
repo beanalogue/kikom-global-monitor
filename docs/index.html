@@ -1173,7 +1173,7 @@
     }
     if (blocked.length) {
       bits.push('<div style="margin-top:6px"><b>접속이 제한된 기관(' + blocked.length + ")</b> · " +
-        blocked.map(function (a) { return esc(a.acronym); }).join(", ") + " — 기관이 자동 접속을 제한하고 있어 공식 사이트에서 직접 확인해 주세요.</div>");
+        blocked.map(function (a) { return esc(a.acronym); }).join(", ") + " — 접속 제한으로 직접 확인이 필요합니다. 공식 사이트에서 확인해 주세요.</div>");
     }
     if (manual.length) {
       bits.push('<div style="margin-top:6px"><b>담당자 확인 기록이 있는 기관(' + manual.length + ")</b> · " +
