@@ -1,5 +1,77 @@
 [
  {
+  "checked_at": "2026-12-10T14:55:39+09:00",
+  "id": "ncism",
+  "name_ko": "인도 인도전통의학위원회",
+  "acronym": "NCISM",
+  "country": "인도",
+  "kind": "news",
+  "date": null,
+  "excerpt": "UG PG and commencement of new PG courses AY 2027-28",
+  "summary_ko": "2027-28학년도 UG·PG 과정과 신설 PG 과정 개설에 관한 회람입니다.",
+  "url": "https://ncismindia.org/assets/pdf/UG  PG and commencement of new PG courses AY 2027-28.pdf"
+ },
+ {
+  "checked_at": "2026-12-10T14:55:39+09:00",
+  "id": "ncism",
+  "name_ko": "인도 인도전통의학위원회",
+  "acronym": "NCISM",
+  "country": "인도",
+  "kind": "news",
+  "date": null,
+  "excerpt": "ADVISORY ON COLLEGES DENIED PERMISSION BY NCISM BUT PERMITTED BY INTERIM ORDER OF HONOURABLE COURTS",
+  "summary_ko": "NCISM이 불허가한 대학이 법원의 임시처분으로 운영되는 경우에 대한 안내(Advisory)입니다.",
+  "url": "https://ncismindia.org/assets/pdf/20260828354007085.pdf"
+ },
+ {
+  "checked_at": "2026-12-10T14:55:39+09:00",
+  "id": "ncism",
+  "name_ko": "인도 인도전통의학위원회",
+  "acronym": "NCISM",
+  "country": "인도",
+  "kind": "news",
+  "date": null,
+  "excerpt": "Restriction on debarred teaching faculty from marking attendance in the Aadhaar Enabled Biometric Attendance System (AEBAS) -reg",
+  "summary_ko": "교원 자격이 제한된 교원의 AEBAS(생체 출결) 입력을 제한하는 조치를 안내했습니다.",
+  "url": "https://ncismindia.org/assets/pdf/All ASUS Colleges - Restriction on Debarred Teaching Faculties.pdf"
+ },
+ {
+  "checked_at": "2026-12-10T14:55:39+09:00",
+  "id": "ncism",
+  "name_ko": "인도 인도전통의학위원회",
+  "acronym": "NCISM",
+  "country": "인도",
+  "kind": "news",
+  "date": null,
+  "excerpt": "Communication of additional list of faculty members whose Teacher Codes have been withheld - reg",
+  "summary_ko": "교원 코드가 보류된 교원의 추가 명단을 통보했습니다.",
+  "url": "https://ncismindia.org/assets/pdf/Combined File on paper data as on 17.09.2026.pdf"
+ },
+ {
+  "checked_at": "2026-12-10T14:55:39+09:00",
+  "id": "ncism",
+  "name_ko": "인도 인도전통의학위원회",
+  "acronym": "NCISM",
+  "country": "인도",
+  "kind": "news",
+  "date": null,
+  "excerpt": "Withholdment of teacher code and Restriction on Engagement of Faculye in your Institution",
+  "summary_ko": "교원 코드 보류와 해당 교원 채용 제한 조치를 안내했습니다.",
+  "url": "https://ncismindia.org/assets/pdf/Withholdment of teacher code and Restriction on Engagement of Faculye in your Institution - 04.09.2026.pdf"
+ },
+ {
+  "checked_at": "2026-12-10T14:55:39+09:00",
+  "id": "ncism",
+  "name_ko": "인도 인도전통의학위원회",
+  "acronym": "NCISM",
+  "country": "인도",
+  "kind": "news",
+  "date": null,
+  "excerpt": "Extension of submission of Application from the academic session 2027-28.",
+  "summary_ko": "2027-28학년도 신설·증원 신청 기간을 연장한다고 안내했습니다.",
+  "url": "https://ncismindia.org/assets/pdf/Extension of submission of Application from the academic session 2027-28 with Link.pdf"
+ },
+ {
   "checked_at": "2026-12-10T14:48:44+09:00",
   "id": "qaa",
   "name_ko": "영국 고등교육질보증원",
