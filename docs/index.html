@@ -529,12 +529,21 @@
     layer = L.layerGroup().addTo(map);
 
     var pts = [];
+    var placed = [];
     d.agencies.forEach(function (a) {
       if (!a.geo || typeof a.geo.lat !== "number") return;
+      // 같은 도시에 있는 기관이 완전히 겹치지 않도록 아주 작은 간격을 둔다(지도 배율에서는 구분되지 않는 수준).
+      var lat = a.geo.lat, lon = a.geo.lon;
+      for (var k = 0; k < placed.length; k++) {
+        if (Math.abs(placed[k][0] - lat) < 0.2 && Math.abs(placed[k][1] - lon) < 0.2) {
+          lat += 0.22; lon -= 0.28;
+        }
+      }
+      placed.push([lat, lon]);
       var ms = mapState(a);
       var color = ms === "ok" ? "#15803D" : ms === "changed" ? "#D97706" : ms === "error" ? "#DC2626" : "#94A3B8";
       var changed = stateOf(a) === "changed";
-      var m = L.circleMarker([a.geo.lat, a.geo.lon], {
+      var m = L.circleMarker([lat, lon], {
         radius: changed ? 8 : 7,
         color: "#fff", weight: 2, fillColor: color, fillOpacity: 1,
         opacity: 1
@@ -545,7 +554,7 @@
       m.bindTooltip(a.acronym + " · " + a.country, { direction: "top", offset: [0, -6], opacity: .9 });
       m.addTo(layer);
       markers[a.id] = m;
-      pts.push([a.geo.lat, a.geo.lon]);
+      pts.push([lat, lon]);
     });
 
     map.on("popupopen", function (e) {
