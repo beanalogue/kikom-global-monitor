@@ -419,7 +419,32 @@
     "행사"
    ],
    "page_summary": "고등교육 질보증 기관의 국제 네트워크로, 뉴스·간행물·행사 소식과 ISG 정합성 검토 결과를 게시합니다.",
-   "items": []
+   "items": [
+    {
+     "match": "Innovation and Research Award",
+     "summary": "2026–2027 INQAAHE 혁신·연구상 논문 공모를 시작했습니다."
+    },
+    {
+     "match": "SINAES to Host Lecture",
+     "summary": "회원기관 소식: 코스타리카 SINAES가 '고등교육 2030 비전' 강연을 개최합니다."
+    },
+    {
+     "match": "Call for Proposals Deadline Extended",
+     "summary": "2027 INQAAHE 콘퍼런스 발표 제안 마감이 연장되었습니다."
+    },
+    {
+     "match": "official website is now available",
+     "summary": "2027 INQAAHE 콘퍼런스 공식 웹사이트가 열렸습니다."
+    },
+    {
+     "match": "Sponsorship Opportunities",
+     "summary": "2027 콘퍼런스 후원사 모집 안내입니다."
+    },
+    {
+     "match": "CONAC Achieves Alignment",
+     "summary": "도미니카공화국 CONAC이 INQAAHE 국제기준(ISG) 정합성 검토를 통과했습니다."
+    }
+   ]
   },
   "chea": {
    "keywords": [

@@ -940,7 +940,10 @@ def check_news(agency: dict, now_iso: str, prev_row: dict | None, prefetched: di
         if not item.get("summary_ko"):
             excerpt = newsfeed.fallback_summary(item)
             # 발췌가 제목과 같은 글자면 카드에서 두 번 읽히므로 생략한다.
-            if excerpt and re.sub(r"\W+", "", excerpt.lower())[:70] == re.sub(r"\W+", "", (item.get("title") or "").lower())[:70]:
+            excerpt = re.sub(r"^(?:#[^\s]+\s+)+", "", excerpt)
+            t_norm = re.sub(r"\W+", "", (item.get("title") or "").lower())
+            e_norm = re.sub(r"\W+", "", excerpt.lower())
+            if excerpt and t_norm and (e_norm == t_norm or (e_norm.startswith(t_norm) and len(e_norm) - len(t_norm) < 40)):
                 excerpt = ""
             item["summary_ko"] = excerpt
             item["summary_src"] = "auto" if excerpt else ""

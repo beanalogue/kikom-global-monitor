@@ -61,6 +61,10 @@ JUNK_TITLE = re.compile(
 )
 # 목록이 제목 뒤에 붙여 주는 첨부 파일 크기·신청 기한 조각("(1.01 MB) 12th Dec 2026 तक …")
 FILE_TAIL = re.compile(r"\s*\(\s*\d+(?:\.\d+)?\s*(?:MB|KB|kB|GB)\s*\).*$")
+# 목록이 제목 뒤에 붙여 주는 요일·게시일("Friday, 20 November 2026")
+WEEKDAY_TAIL = re.compile(
+    r"[,]?\s*(?:Mon|Tues?|Wed(?:nes)?|Thu(?:rs)?|Fri|Sat(?:ur)?|Sun)(?:day)?\s*,?\s*"
+    r"\d{1,2}\s+[A-Za-z]{3,9},?\s+\d{4}\s*$", re.I)
 
 
 def _clean(text: str) -> str:
@@ -148,6 +152,7 @@ def clean_title(text: str) -> str:
             break
     t = re.sub(r"\s+", " ", t).strip(" -–|:·")
     t = FILE_TAIL.sub("", t).strip(" -–|:·")
+    t = WEEKDAY_TAIL.sub("", t).strip(" ,-–|:·")
     return t[:200]
 
 

@@ -823,7 +823,8 @@
    "news": {
     "url": "https://www.qaa.ac.uk/news-events/news",
     "label": "뉴스(News)",
-    "mode": "items"
+    "mode": "items",
+    "selector": "article.news-item-box"
    },
    "topic_tag": "인증기준·편람",
    "accredits_ko": "영국 고등·제3기 교육기관의 질보증",
