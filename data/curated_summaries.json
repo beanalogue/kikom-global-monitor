@@ -1,0 +1,234 @@
+{
+  "_note": "기관 공지·뉴스의 한국어 요약(사람 검토본). 항목 제목·URL에 match 문자열이 포함되면 summary 가 붙습니다. 새 항목이 올라오면 자동 요약(AI 키가 있을 때) 또는 원문 발췌로 대체됩니다.",
+  "agencies": {
+    "ikmee": {
+      "keywords": ["평가인증", "KAS2022", "설명회", "사업계획"],
+      "page_summary": "한의학교육 평가인증 기준(KAS2022)과 편람, 평가인증 설명회, 사업계획 관련 공지가 게시되는 기관입니다. 홈페이지가 일시적으로 응답하지 않아 자동 확인이 되지 않으면 직접 열어 확인해 주세요.",
+      "items": []
+    },
+    "jlom": {
+      "keywords": ["ISO/TC249", "표준화", "WHO", "총회"],
+      "page_summary": "일본 전통의학 관련 학회·WHO 협력센터로 구성된 연락체로, ISO/TC249·WHO 표준화 대응 소식을 TOPICS에 올립니다.",
+      "items": [
+        {"match": "2026isotc249", "summary": "2026년 6월 1~4일 도쿄에서 ISO/TC 249/SC 1(전통 중국의학) 제1차 총회를 열고, 개회식 영상이 포함된 보고서(IC2026 report)를 공개했습니다."},
+        {"match": "donation3", "summary": "2024년 9월~2025년 12월 기부자 명단을 공개했습니다. 기부금은 WHO·ISO 전통의학 표준화 활동에 사용됩니다."},
+        {"match": "2026年6月1日", "summary": "2026년 6월 도쿄에서 열리는 ISO/TC 249/SC 1 제1차 총회 안내와 홍보물(전단·포스터)을 게시했습니다."}
+      ]
+    },
+    "ayush": {
+      "keywords": ["정책", "교육", "규제", "공고"],
+      "page_summary": "인도 전통의학(아유르베다·요가·우나니·시다)의 교육·연구·규제 정책과 산하 위원회 공고를 게시합니다. 화면이 스크립트로 구성되어 자동 수집이 일부 제한됩니다.",
+      "items": []
+    },
+    "dghs": {
+      "keywords": ["보도자료", "감염병 대응", "보건정책"],
+      "page_summary": "보건서비스총국은 덴푸열·홍역 등 감염병 대응 보도자료를 거의 매일 게시합니다. 전통의학 교육 인증과 직접 관련된 공지는 드물어, 인증 관련 변화는 별도 확인이 필요합니다.",
+      "items": []
+    },
+    "thaimed": {
+      "keywords": ["면허", "인증기준", "공지"],
+      "page_summary": "태국 전통의학 의료인의 면허 등록과 교육과정 인증을 담당하는 법정 위원회입니다. 해외 네트워크 접속이 차단되어 자동 확인이 되지 않으므로 공지·인증기준을 직접 열어 확인해 주세요.",
+      "items": []
+    },
+    "tcmpb": {
+      "keywords": ["침술 권고", "임상역량평가", "징계 결정", "등록기준"],
+      "page_summary": "싱가포르 전통중의학(TCM) 의료인 등록·면허를 담당하는 법정 위원회로, 임상 기준 권고와 시험·징계 관련 공지를 게시합니다.",
+      "items": [
+        {"match": "advisory-on-acupuncture-treatment-methods", "summary": "TCMPB가 '침술 치료방법 권고(Advisory)'를 발표했습니다. 2027년 1월 1일 시행되며, 등록 중의사·침술사가 지켜야 할 일반적 침술 시술 기준과 환자 안전·진료 일관성을 다룹니다."},
+        {"match": "grounds-of-decision-261117-tcmp-li-xiang", "summary": "등록 중의사 TCMP Li Xiang에 대한 징계 결정 이유(Grounds of Decision)를 공개했습니다."},
+        {"match": "implementation-of-the-clinical-competency-assessment", "summary": "TCMPB 자격시험에 임상역량평가(CCA, Clinical Competency Assessment)를 도입한다는 공지를 게시했습니다(2026-10-05)."},
+        {"match": "environmental-sustainability-disclosure", "summary": "2025 회계연도 환경·지속가능성 공시 자료를 공개했습니다."}
+      ]
+    },
+    "nccaom": {
+      "keywords": ["자격인증", "시험", "기관 개편"],
+      "page_summary": "2026년 1월 NCCAOM에서 NCBAHM(미국 침구·약초의학 국가인증위원회)으로 개편된 뒤 공개 게시판의 새 글이 드물고, 자동 수집되는 최신 글은 2022년입니다. 자격·시험 정보는 사이트의 별도 안내 페이지에서 확인이 필요합니다.",
+      "items": [
+        {"match": "divya-parikh-new-position", "summary": "당시 NCCAOM 이사였던 Divya Parikh가 민간 보험사 The Doctors Company의 데이터 거버넌스 담당 수석부사장으로 자리를 옮겼다는 2022년 소식입니다."},
+        {"match": "new-nccaom-board-chair-announcement", "summary": "NCCAOM 이사회가 Iman Majd 박사를 신임 의장으로 선출했다는 2020년 발표입니다."},
+        {"match": "hhs-pain-management-best-practices", "summary": "미국 보건복지부(HHS)의 통증 관리 모범사례 보고서를 지지한다는 2019년 성명입니다."}
+      ]
+    },
+    "acatm": {
+      "keywords": ["인증 절차", "국제 기관", "회비"],
+      "page_summary": "인증 절차·기준 문서와 국제 인증기관 목록을 제공하며, 별도 뉴스 게시판은 운영하지 않습니다. 인증 관련 변경은 인증 절차·기준 페이지를 직접 확인해 주세요.",
+      "items": []
+    },
+    "acahm": {
+      "keywords": ["인증기준 개정", "공개 의견", "연차보고서", "비용조사"],
+      "page_summary": "미국 침술·한약 교육프로그램 인증위원회로, 인증기준 개정과 인증 결정·회의 일정을 뉴스로 공지합니다.",
+      "items": [
+        {"match": "proposed-revisions-to-standards", "summary": "ACAHM이 '포괄 기준과 준거(Comprehensive Standards and Criteria)' 전면 개정안에 대한 공개 의견 수렴을 시작했습니다. 연방교육부 규정에 따른 정기 검토로, 실질적 변경과 표현 정비가 함께 담겼습니다."},
+        {"match": "2024-ar-and-2025tpc-summary", "summary": "2024 회계연도 연차보고서와 2025년 전체 프로그램 비용조사(Total Program Cost Survey) 결과 요약을 공개했습니다."},
+        {"match": "acahm-update", "summary": "ACAHM의 월간 업데이트로, 위원회 활동과 일정·인증 관련 소식을 모아 전합니다."},
+        {"match": "acahm-announces-election-of-two-new-commissioners", "summary": "ACAHM이 신임 위원 2명 선출을 발표했습니다."}
+      ]
+    },
+    "cnme": {
+      "keywords": ["이사회", "자연의학 인증", "공개 세션", "사무국장"],
+      "page_summary": "미국 자연의학 박사(ND) 교육프로그램 인증위원회로, 이사회 구성과 인정(recognition) 관련 소식을 뉴스로 게시합니다.",
+      "items": [
+        {"match": "new-board-members-elected", "summary": "CNME가 이사회에 신임 위원 7명을 선임했습니다. 고등교육 분야에서 경력을 쌓은 인사들로 구성했습니다."},
+        {"match": "upcoming-public-session", "summary": "2026년 10월 23일 열리는 이사회 공개 세션 일정을 예고했습니다."},
+        {"match": "board-of-directors-appoints-friis", "summary": "CNME 이사회가 Jan W. Friis, Jr.(J.D.)를 신임 사무국장(Executive Director)으로 선임했습니다."},
+        {"match": "call-for-nominations", "summary": "CNME 이사회 위원 후보 추천 공고를 게시했습니다."},
+        {"match": "continued-recognition-from-u-s-department-of-education", "summary": "미국 교육부로부터 인정(recognition)을 계속 유지했다고 발표했습니다."}
+      ]
+    },
+    "nama": {
+      "keywords": ["아유르베다", "직업 윤리", "협회 운영"],
+      "page_summary": "미국 아유르베다 의학 전문직 협회로, 협회 운영과 직역 관련 성명·행사 소식을 게시합니다.",
+      "items": [
+        {"match": "welcomes back hilary garivaltis", "summary": "NAMA가 Hilary Garivaltis를 임시 사무총장(Interim Executive Director)으로 다시 맞이했다고 알렸습니다."},
+        {"match": "safeguarding the sovereignty", "summary": "아유르베다의 '주권 보호' 청원에 대해 NAMA 이사회가 공개 서한으로 입장을 밝혔습니다(2025-11-07)."},
+        {"match": "landmark roundtable", "summary": "2025 NAMA 학술대회에서 미국 아유르베다 직역의 미래를 다룬 원탁회의를 열었다고 전했습니다."}
+      ]
+    },
+    "baab": {
+      "keywords": ["위원회 모집", "교육 기준", "인증"],
+      "page_summary": "영국 침술 학위과정을 인증하는 독립 위원회로, 기준 문서와 위원회 모집·소식은 뉴스 페이지에 게시됩니다.",
+      "items": [
+        {"match": "baab.org.uk/news", "summary": "BAcC가 교육위원회·인증위원회에 참여할 위원 3명을 공개 모집한다는 공지가 최신 글로 게시되어 있습니다(마감 2026-09-21)."},
+        {"match": "accreditation", "summary": "BAcC 교육·인증 위원회 위원 공개 모집 공지가 뉴스 페이지의 최신 글입니다."}
+      ]
+    },
+    "bacc": {
+      "keywords": ["침술 연구", "안전", "전문직 기준"],
+      "page_summary": "영국 침술사 전문직 협회로, 침술 연구·안전·회원 활동 소식을 뉴스와 블로그로 게시합니다.",
+      "items": [
+        {"match": "ear-seeds-from-wellness-trend-to-traditional-acupuncture", "summary": "이침(ear seeds)이 웰니스 트렌드에서 전통 침술 영역으로 다시 주목받는 흐름을 다룬 협회 글입니다(2026-12-09)."},
+        {"match": "acupuncture-for-anxiety-during-pregnancy", "summary": "임신 중 불안에 대한 침술을 다루며, BAcC 회원이 HELLO! 지면에 소개된 내용을 전했습니다."},
+        {"match": "international-research-award-for-traditional-chinese-medicine", "summary": "AGTCM(독일 중의학·침술협회) 연구상 후보 공모 소식을 전했습니다."},
+        {"match": "fairer-vat-treatment", "summary": "같은 전문직 기준을 적용받는데도 부가세(VAT) 대우가 다른 점을 지적하며 형평성을 요구하는 글입니다."}
+      ]
+    },
+    "tcmab": {
+      "keywords": ["안전 공지", "인증과정", "ATCM"],
+      "page_summary": "영국 중의학(TCM) 교육과정을 인증하는 위원회(ATCM 산하)로, 인증·안전 관련 자료를 뉴스·행사 페이지에 올립니다.",
+      "items": [
+        {"match": "pcc-urgent-safety-notice", "summary": "영국 1차의료위원회(PCC)의 긴급 안전 공지로, 비멸균 알코올 프리 와이프 오염과 임상 피부 준비 사용에 대한 주의를 전합니다."},
+        {"match": "obituary", "summary": "ATCM 창립 회장 Dr Dinghui Luo가 2023년 12월 31일 홍콩에서 별세(향년 78세)했다는 부고입니다."},
+        {"match": "comments-on-article", "summary": "체외수정(배아이식) 여성의 임신율에 대한 침 자극 연구에 대해 ATCM이 제기한 논평 자료입니다."}
+      ]
+    },
+    "ehtpa": {
+      "keywords": ["교육기준", "규제", "유럽"],
+      "page_summary": "유럽 약초·전통의학 실무자 단체들의 연합으로, 교육·규제 기준 조정 소식을 게시합니다. 보안 검증으로 자동 접속이 막혀 직접 확인이 필요합니다.",
+      "items": []
+    },
+    "etcma": {
+      "keywords": ["교육", "안전 기준", "유럽"],
+      "page_summary": "유럽 각국 중의학 협회의 연합체로, 교육·안전 기준 공유 소식을 게시합니다. 브라우저 보안 검증으로 자동 접속이 막혀 직접 확인이 필요합니다.",
+      "items": []
+    },
+    "fht": {
+      "keywords": ["보완요법 연구", "회원 소식", "학술행사"],
+      "page_summary": "영국 전인치료·보완요법 실무자 연합으로, 보완요법 연구와 회원·행사 소식을 뉴스로 게시합니다.",
+      "items": [
+        {"match": "new-review-explores-reiki-and-therapeutic-touch", "summary": "완화의료에서 레이키와 치료적 접촉(therapeutic touch)을 다룬 새 문헌고찰을 소개했습니다."},
+        {"match": "new-survey-finds-cams-is-now-mainstream", "summary": "보완대체의학(CAM)이 이제 주류가 되었다는 새 설문 결과를 전했습니다."},
+        {"match": "ipm-congress-conference-program-now-live", "summary": "IPM Congress 2026 프로그램이 공개되었다고 알렸습니다."}
+      ]
+    },
+    "epasa": {
+      "keywords": ["보완의학 규제", "판례", "남아공"],
+      "page_summary": "남아프리카공화국 민족의학 실무자 협회로, 규제·법적 쟁점과 협회 소식을 뉴스로 게시합니다.",
+      "items": [
+        {"match": "a-big-win-for-natural-medicine", "summary": "남아공 대법원 항소부가 2017년 보완의학 규정을 무효화한 고등법원 판결을 확정했습니다. 보완의학 제품 규제 권한을 둘러싼 판단으로, 자연의학 실무 환경에 큰 영향을 준 사건입니다."}
+      ]
+    },
+    "tmpc": {
+      "keywords": ["등록", "규제", "공지"],
+      "page_summary": "가나 전통·대체의학 실무자를 등록·규제하는 법정 위원회입니다. 가나 현지 네트워크가 아니면 접속이 차단되어 직접 확인이 필요합니다.",
+      "items": []
+    },
+    "atms": {
+      "keywords": ["이사 선거", "어워드", "교육 보조금"],
+      "page_summary": "호주 자연의학·전인의학 실무자 협회로, 이사회·회원·교육 소식을 뉴스로 게시합니다.",
+      "items": [
+        {"match": "atms-announces-board-election-results", "summary": "ATMS가 2026년 11월 20일 정기총회에서 이사 선거 결과를 발표했습니다. Lis Conlon 신임 선출, Rebecca Lang·Donna Eddy 재선."},
+        {"match": "award-winners-announced", "summary": "2026 ATMS 어워드 수상자를 발표했습니다."},
+        {"match": "simon-schot-education-grant", "summary": "2026 Simon Schot 교육 보조금 수혜자를 갈라 디너에서 발표했습니다."},
+        {"match": "research-grant-recipients", "summary": "2026 ATMS 연구보조금 수혜자를 발표했습니다."}
+      ]
+    },
+    "nzamh": {
+      "keywords": ["보도자료", "규제 대응", "약초학"],
+      "page_summary": "뉴질랜드 의료약초학자 협회로, 규제·정책 대응 보도자료를 게시합니다.",
+      "items": [
+        {"match": "opposition-to-proposed-changes", "summary": "뉴질랜드 유전자변형생물체(GMO) 규정 개정안에 반대하는 협회 보도자료입니다(2024-12-02)."}
+      ]
+    },
+    "inqaahe": {
+      "keywords": ["질보증", "국제 네트워크", "행사"],
+      "page_summary": "고등교육 질보증 기관의 국제 네트워크로, 뉴스·간행물·행사 소식을 게시합니다. 목록이 스크립트로 표시되어 자동 수집이 제한적입니다.",
+      "items": []
+    },
+    "chea": {
+      "keywords": ["연방 규정", "인정(recognition)", "정책 성명"],
+      "page_summary": "미국 고등교육 인증기관의 전국 조정기구로, 연방 인정 정책과 인증 동향 분석을 뉴스로 게시합니다.",
+      "items": [
+        {"match": "chea-releases-guidance-state-officials", "summary": "CHEA가 주 정부 관계자를 위한 인증기관 인정(recognition) 안내 자료를 발표했습니다."},
+        {"match": "key-takeaways", "summary": "미국 교육부의 최근 인증기관 인정 결정을 정리한 분석을 공개했습니다."},
+        {"match": "final-aim-regulation-statement", "summary": "CHEA가 교육부의 최종 AIM(Accreditation, Innovation, and Modernization) 규정에 대한 입장을 밝혔습니다. 일부 명확화는 환영하지만 핵심 우려는 해소되지 않았다고 평가했습니다."},
+        {"match": "recognizes-", "summary": "CHEA가 인정(recognition) 기관을 추가로 승인했다고 발표했습니다."}
+      ]
+    },
+    "apqn": {
+      "keywords": ["역내 네트워크", "행사", "소식"],
+      "page_summary": "아시아·태평양 지역 고등교육 질보증 기관 네트워크로, 소식과 행사 안내를 게시합니다. 자동 접속이 제한될 수 있어 직접 확인이 필요합니다.",
+      "items": []
+    },
+    "qaa": {
+      "keywords": ["기준서", "연차보고서", "자문단", "고등교육"],
+      "page_summary": "영국 고등·제3기 교육의 질보증 기관으로, 기준서·보고서·자문단 구성 소식을 뉴스로 게시합니다.",
+      "items": [
+        {"match": "new virtual exhibition explores", "summary": "경영교육의 미래를 다룬 온라인 전시를 공개했습니다."},
+        {"match": "access to he annual report", "summary": "Access to HE(고등교육 접근과정) 연차보고서를 발표했습니다."},
+        {"match": "characteristics statement for first-cycle", "summary": "학사과정(First-Cycle) 자격의 특성 기준서(Characteristics Statement)를 발표했습니다."},
+        {"match": "advisory groups for upcoming subject", "summary": "교과 벤치마크 기준서 개정을 위한 자문단 구성을 발표했습니다."},
+        {"match": "lifelong learning", "summary": "평생학습 관련 행사에서 얻은 핵심 교훈을 공유했습니다."}
+      ]
+    },
+    "enqa": {
+      "keywords": ["ESG 2027", "외부평가", "EQAF", "국제 전문가"],
+      "page_summary": "유럽 고등교육 질보증 기관 협회로, ESG 개정과 회원·행사 소식을 뉴스로 게시합니다.",
+      "items": [
+        {"match": "esg-2027-approved-by-bologna-follow-up-group", "summary": "2026년 11월 5일 더블린 BFUG 회의에서 ESG 2027 최종안이 승인되었습니다. 2027년 5월 이아시-키시너우 장관회의 채택을 거쳐 ESG 2015를 대체하며, ENQA는 전환 정책과 2027년 교육·확산 일정을 준비합니다."},
+        {"match": "fineecs-open-call-for-international-experts", "summary": "핀란드 FINEEC가 국제 평가위원 공모를 안내했습니다(마감 2026-12-22)."},
+        {"match": "call-for-hosts-2028-european-quality-assurance-forum", "summary": "2028 유럽질보증포럼(EQAF) 개최기관 공모를 시작했습니다."},
+        {"match": "nceqe-call-for-international-experts", "summary": "조지아 NCEQE가 국제 평가위원 공모를 안내했습니다(마감 2026-12-20)."},
+        {"match": "job-posting-at-the-hong-kong-council", "summary": "파트너 기관 소식: 홍콩 학술·직업자격인정위원회(HKCAAVQ) 채용 공고를 전했습니다."}
+      ]
+    },
+    "wfme": {
+      "keywords": ["의학교육 인증", "WHO 협력", "임원 선출"],
+      "page_summary": "세계 의학교육 인증 기준(Global Standards)을 제·개정하고 인증기관을 승인하는 국제 기구로, 활동·임원 소식을 뉴스로 게시합니다.",
+      "items": [
+        {"match": "wfme-president-elect-represents-wfme", "summary": "WFME 차기 회장(당선자)이 2026년 10월 조지아 트빌리시에서 열린 두 국제회의에 WFME를 대표해 참석했습니다."},
+        {"match": "wfme-participates-in-the-76th-who-regional-committee", "summary": "WFME가 2026년 10월 코펜하겐에서 열린 WHO 유럽지역위원회 제76차 회의에 참여했습니다."},
+        {"match": "professor-dr-pongsak-wannakrairot", "summary": "Pongsak Wannakrairot 교수가 WFME 집행이사회에서 차기 부회장으로 선출되어 2027년 1월 1일부터 4년 임기를 시작합니다."}
+      ]
+    },
+    "who-tcm": {
+      "keywords": ["연구 의제", "전통의학 보고서", "WHO"],
+      "page_summary": "WHO의 전통·보완·통합의학 주제 페이지로, 전략·보고서·통계와 최신 간행물을 제공합니다.",
+      "items": [
+        {"match": "cupping-therapy", "summary": "부항요법 교육·훈련 실태를 정리한 WHO 보고서를 공개했습니다."},
+        {"match": "global-research-priorities", "summary": "WHO가 전통·보완·통합의학(T&CM) 글로벌 연구 우선순위와 2025–2034 의제를 발표했습니다."},
+        {"match": "annual-report-2025", "summary": "WHO 전통의학센터의 2025 연차보고서를 공개했습니다."},
+        {"match": "integration-of-traditional", "summary": "전통·보완·통합의학을 보건체계에 통합하기 위한 개념·접근 관련 자료를 공개했습니다."}
+      ]
+    },
+    "ncism": {
+      "keywords": ["회람", "인증", "시험"],
+      "page_summary": "인도 아유르베다·시다·우나니 교육기관의 인증을 담당하는 국가위원회로, 회람(circular)과 공지를 게시합니다. 화면이 스크립트로 구성되어 자동 수집이 일부 제한됩니다.",
+      "items": []
+    },
+    "cmba": {
+      "keywords": ["등록기준", "인증 교육과정", "공지"],
+      "page_summary": "호주 중의학·침술 의료인의 등록과 인증 교육과정을 관장하는 국가위원회(Ahpra 산하)로, 뉴스·공지를 게시합니다. 화면이 스크립트로 구성되어 자동 수집이 일부 제한됩니다.",
+      "items": []
+    }
+  }
+}

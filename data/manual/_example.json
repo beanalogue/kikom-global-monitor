@@ -1,0 +1,13 @@
+{
+ "agency_id": "ehtpa",
+ "entries": [
+  {
+   "date": "2026-12-10",
+   "title": "예시: 협회 뉴스 페이지 확인",
+   "url": "https://ehtpa.org/",
+   "summary_ko": "이 파일을 복사해 기관 id 이름(예: ehtpa.json)으로 저장하면 다음 점검에 대시보드에 표시됩니다.",
+   "source": "담당자 확인",
+   "added_at": "2026-12-10T10:00:00+09:00"
+  }
+ ]
+}

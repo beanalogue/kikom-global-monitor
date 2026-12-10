@@ -28,6 +28,9 @@ from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import newsfeed  # noqa: E402
+
 try:  # 뉴스(RSS) 피드를 점검할 때 나오는 파서 경고가 로그를 가리지 않게 한다.
     from bs4 import XMLParsedAsHTMLWarning
     import warnings
@@ -50,6 +53,8 @@ CHANGES_PATH = ROOT / "data" / "changes.jsonl"
 OUT_DIR = ROOT / "docs" / "data"
 STATUS_PATH = OUT_DIR / "status.json"
 CHANGES_JSON_PATH = OUT_DIR / "changes.json"
+CURATED_PATH = ROOT / "data" / "curated_summaries.json"
+MANUAL_DIR = ROOT / "data" / "manual"
 
 KST = timezone(timedelta(hours=9))
 UA = (
@@ -626,6 +631,8 @@ def check_one(agency: dict, now_iso: str, prev_row: dict | None,
         "fetch_note_ko": agency.get("fetch_note_ko"),
         "note_ko": agency["note_ko"],
         "watch": agency.get("watch", []),
+        "geo": agency.get("geo"),
+        "manual_hint_ko": agency.get("manual_hint_ko"),
         "checked_at": now_iso,
         "http_status": status,
         "final_url": result["final_url"],
@@ -656,6 +663,9 @@ def check_one(agency: dict, now_iso: str, prev_row: dict | None,
         "summary_model": None,
         "excerpt": "",
         "baseline": False,
+        "updates": None,
+        "manual": [],
+        "keywords": [],
     }
 
     if not ok:
@@ -728,6 +738,179 @@ def check_one(agency: dict, now_iso: str, prev_row: dict | None,
     return row
 
 
+# --------------------------------------------------------------------------- #
+# 공지·뉴스 수집
+# --------------------------------------------------------------------------- #
+def summarize_update(agency: dict, item: dict, api_key: str, models: list[str]) -> tuple[str | None, str | None]:
+    prompt = (
+        "너는 전통·보완대체의학 교육 평가인증기관의 해외 동향을 정리하는 연구 보조원이다.\n"
+        f"기관: {agency['name_ko']} ({agency['acronym']}, {agency['country']})\n"
+        f"자료 제목: {item.get('title')}\n"
+        f"게시일: {item.get('date') or '미상'}\n"
+        f"본문 발췌: {(item.get('snippet') or '')[:700]}\n\n"
+        "요구사항: 한국어 1~2문장, 합쳐서 120자 이내. '- ' 없이 문장만. "
+        "확인된 사실만 쓰고 추측하거나 없는 내용을 만들지 말 것. "
+        "교육·인증 기준과 관련된 내용이면 그 점을 짚어 줄 것."
+    )
+    return gemini(prompt, api_key, models, max_tokens=220)
+
+
+def check_news(agency: dict, now_iso: str, prev_row: dict | None, prefetched: dict | None,
+               api_key: str, models: list[str], curated: dict | None) -> dict | None:
+    """기관의 공지·뉴스 페이지에서 최근 항목과 요약을 만든다."""
+    cfg = agency.get("news")
+    if not cfg:
+        return None
+    url = cfg["url"]
+    if prefetched is not None:
+        result = prefetched
+    elif cfg.get("browser"):
+        result = {"status": None, "final_url": url, "body": b"", "method": "browser",
+                  "error": "브라우저 렌더링을 사용할 수 없습니다", "tls_verified": True}
+    else:
+        result = fetch(url)
+
+    ok = _usable(result)
+    out = {
+        "url": url,
+        "label": cfg.get("label") or "공지·뉴스",
+        "checked_at": now_iso,
+        "http_status": result.get("status"),
+        "method": result.get("method"),
+        "state": "ok" if ok else "error",
+        "error_ko": None if ok else humanize_error(result.get("status"), result.get("error")),
+        "hash": None,
+        "items": [],
+        "fresh": [],
+        "baseline": False,
+    }
+    if not ok:
+        previous = (prev_row or {}).get("updates") or {}
+        out["items"] = previous.get("items") or []
+        return out
+
+    items, how = newsfeed.extract(result["body"], result["final_url"], cfg, agency["name_ko"])
+    out["method"] = how
+    out["hash"] = sha(newsfeed.page_signature(result["body"]))
+
+    previous_items = ((prev_row or {}).get("updates") or {}).get("items") or []
+    # 사이트 이름·메뉴가 제목으로 잡힌 항목은 버린다.
+    names = {agency["acronym"], agency["name_en"], agency["name_ko"], agency.get("former_acronym") or ""}
+    names = {re.sub(r"\W+", "", n.lower()) for n in names if n}
+    items = [i for i in items if re.sub(r"\W+", "", (i.get("title") or "").lower()) not in names]
+
+    items = newsfeed.merge_cache(previous_items, items)
+    newsfeed.apply_curated(items, curated)
+    out["baseline"] = not previous_items
+    fresh = [] if out["baseline"] else newsfeed.new_items(previous_items, items)
+
+    if api_key:
+        budget = 10
+        for item in items:
+            if budget <= 0:
+                break
+            if item.get("summary_ko") or item.get("summary_src") == "gemini-miss":
+                continue
+            text, _model = summarize_update(agency, item, api_key, models)
+            if text:
+                item["summary_ko"] = text
+                item["summary_src"] = "gemini"
+                budget -= 1
+            else:
+                item["summary_src"] = "gemini-miss"
+
+    for item in items:
+        if not item.get("url"):
+            item["url"] = cfg["url"]
+        if not item.get("summary_ko"):
+            excerpt = newsfeed.fallback_summary(item)
+            item["summary_ko"] = excerpt
+            item["summary_src"] = "auto" if excerpt else ""
+        item.pop("snippet_full", None)
+
+    out["items"] = items
+    out["fresh"] = fresh
+    return out
+
+
+def pick_summary(row: dict, curated: dict | None) -> tuple[str | None, str | None]:
+    """대표 요약과 그 출처(kind)를 고른다: manual > item > page."""
+    manual = row.get("manual") or []
+    if manual and manual[0].get("summary_ko"):
+        return manual[0]["summary_ko"], "manual"
+    items = ((row.get("updates") or {}).get("items")) or []
+    for item in items:
+        if item.get("summary_src") in ("curated", "gemini", "cached") and item.get("summary_ko"):
+            return item["summary_ko"], "item"
+    if curated and curated.get("page_summary"):
+        return curated["page_summary"], "page"
+    for item in items:
+        if item.get("summary_ko"):
+            return item["summary_ko"], "item"
+    return None, None
+
+
+def fallback_digest(rows: list[dict]) -> str:
+    total = len(rows)
+    ok = sum(1 for r in rows if r["state"] == "ok")
+    fresh_pairs = [(r, item) for r in rows for item in ((r.get("updates") or {}).get("fresh") or [])]
+    baseline_rows = [r for r in rows if (r.get("updates") or {}).get("baseline")
+                     and (r.get("updates") or {}).get("state") == "ok"]
+    lines = [f"점검 대상 {total}개 기관 중 {ok}개 정상 확인, 자동 확인 불가 {total - ok}개."]
+    if not fresh_pairs and baseline_rows:
+        lines.append(f"공지·뉴스 페이지 {len(baseline_rows)}곳의 최신 항목을 새로 정리했습니다.")
+        latest = None
+        for row in baseline_rows:
+            for item in ((row.get("updates") or {}).get("items") or [])[:1]:
+                if item.get("date") and (latest is None or item["date"] > latest[1]["date"]):
+                    latest = (row, item)
+        if latest and latest[1].get("summary_ko"):
+            lines.append(f"가장 최근: {latest[0]['name_ko']} — {latest[1]['summary_ko'][:90]}")
+    elif fresh_pairs:
+        names = []
+        for row, _item in fresh_pairs:
+            if row["name_ko"] not in names:
+                names.append(row["name_ko"])
+        lines.append(f"새로 게시된 공지·뉴스 {len(fresh_pairs)}건 — " + ", ".join(names[:6])
+                     + (" 외" if len(names) > 6 else ""))
+        newest = max(fresh_pairs, key=lambda p: (p[1].get("date") or ""))
+        item = newest[1]
+        if item.get("summary_src") in ("curated", "gemini", "cached") and item.get("summary_ko"):
+            lines.append(f"가장 최근: {newest[0]['name_ko']} — {item['summary_ko'][:90]}")
+    else:
+        lines.append("이번 점검에서는 새로 게시된 공지·뉴스가 확인되지 않았습니다.")
+    blocked = [r for r in rows if r["state"] != "ok"]
+    if blocked:
+        lines.append("자동 확인이 막힌 기관: " + ", ".join(r["acronym"] for r in blocked) + " — 직접 확인이 필요합니다.")
+    return "\n".join(lines)
+
+
+def rebuild() -> int:
+    """네트워크 점검 없이 수동 기록·검토 요약을 반영해 status.json 을 다시 만든다."""
+    if not STATUS_PATH.exists():
+        print("status.json 이 없습니다. 먼저 전체 점검을 실행하세요.")
+        return 1
+    data = json.loads(STATUS_PATH.read_text(encoding="utf-8"))
+    catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+    agencies = {a["id"]: a for a in catalog["agencies"]}
+    curated_all = newsfeed.load_curated(CURATED_PATH)
+    for row in data["agencies"]:
+        agency = agencies.get(row["id"])
+        if not agency:
+            continue
+        row["manual"] = newsfeed.load_manual(MANUAL_DIR / f"{row['id']}.json")
+        curated = curated_all.get(row["id"])
+        items = ((row.get("updates") or {}).get("items")) or []
+        newsfeed.apply_curated(items, curated)
+        row["keywords"] = newsfeed.keywords_for(items, curated, agency.get("watch", []))
+        row["summary_ko"], row["summary_kind"] = pick_summary(row, curated)
+    data["summary"]["manual"] = sum(len(r.get("manual") or []) for r in data["agencies"])
+    data["summary"]["summaries"] = sum(1 for r in data["agencies"] if r.get("summary_ko"))
+    STATUS_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"수동 기록 반영 완료: {STATUS_PATH.relative_to(ROOT)}")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="해외 평가인증기관 변경 모니터링")
     parser.add_argument("--only", help="쉼표로 구분한 기관 id 만 점검")
@@ -736,7 +919,12 @@ def main() -> int:
     parser.add_argument("--no-summary", action="store_true", help="Gemini 요약 생략")
     parser.add_argument("--no-browser", action="store_true",
                         help="브라우저 렌더링을 쓰지 않는다(자바스크립트 사이트는 수동 확인으로 남김)")
+    parser.add_argument("--rebuild", action="store_true",
+                        help="네트워크 점검 없이 수동 확인 기록과 검토 요약만 반영해 다시 만든다")
     args = parser.parse_args()
+
+    if args.rebuild:
+        return rebuild()
 
     catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
     agencies = catalog["agencies"]
@@ -784,28 +972,84 @@ def main() -> int:
             text, model = summarize_change(row, row["excerpt"] or row["title"], api_key, models)
             row["summary_ko"], row["summary_model"] = text, model
             print(f"  요약 생성: {row['id']} ({model if text else '실패'})")
+
+    # ------------------------------------------------------------------ #
+    # 공지·뉴스 페이지 점검 (최근 항목 + 한국어 요약)
+    # ------------------------------------------------------------------ #
+    curated_all = newsfeed.load_curated(CURATED_PATH)
+    news_browser_targets = [
+        (f"{a['id']}::news", a["news"]["url"])
+        for a in agencies if (a.get("news") or {}).get("browser")
+    ]
+    rendered_news: dict[str, dict] = {}
+    if news_browser_targets and not args.no_browser:
+        if browser_available():
+            print("  브라우저 렌더링(공지·뉴스) " + str(len(news_browser_targets)) + "개: "
+                  + ", ".join(key.replace("::news", "") for key, _ in news_browser_targets))
+            rendered_news = browser_fetch_many(news_browser_targets)
+
+    def _news(agency_row: dict) -> dict | None:
+        agency = agency_row
+        return check_news(
+            agency, now_iso, previous.get(agency["id"]),
+            rendered_news.get(f"{agency['id']}::news"), api_key, models,
+            curated_all.get(agency["id"]),
+        )
+
+    with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+        news_rows = list(pool.map(_news, agencies))
+
+    for row, news in zip(rows, news_rows):
+        row["updates"] = news
+        agency = next(a for a in agencies if a["id"] == row["id"])
+        row["manual"] = newsfeed.load_manual(MANUAL_DIR / f"{row['id']}.json")
+        items = (news or {}).get("items") or []
+        row["keywords"] = newsfeed.keywords_for(items, curated_all.get(row["id"]), agency.get("watch", []))
+        row["summary_ko"], row["summary_kind"] = pick_summary(row, curated_all.get(row["id"]))
+
+    news_ok = sum(1 for r in rows if (r.get("updates") or {}).get("state") == "ok")
+    fresh_pairs = [(r, i) for r in rows for i in ((r.get("updates") or {}).get("fresh") or [])]
+    print(f"  공지·뉴스 확인 {news_ok}/{len(rows)}개, 새 항목 {len(fresh_pairs)}건")
+
+    digest = digest if api_key else None
+    if api_key and changed_rows:
         digest, digest_model = summarize_run(
             ok, len(rows), len(changed_rows), errors, api_key, models,
             [r["name_ko"] for r in changed_rows],
         )
-    else:
-        print("  GEMINI_API_KEY 없음 — 요약 없이 해시·변경 감지만 기록")
+    if not digest:
+        digest, digest_model = fallback_digest(rows), None
+    if not api_key:
+        print("  GEMINI_API_KEY 없음 — 검토된 한국어 요약과 원문 발췌로 대체")
 
-    # 변경 이력 누적
+    # 변경 이력 누적(본문 변경 + 새 공지·뉴스)
     CHANGES_PATH.parent.mkdir(parents=True, exist_ok=True)
-    if changed_rows:
-        with CHANGES_PATH.open("a", encoding="utf-8") as fp:
-            for row in changed_rows:
-                fp.write(json.dumps({
-                    "checked_at": row["checked_at"],
-                    "id": row["id"],
-                    "name_ko": row["name_ko"],
-                    "acronym": row["acronym"],
-                    "country": row["country"],
-                    "excerpt": row["excerpt"][:600],
-                    "summary_ko": row["summary_ko"],
-                    "url": row["url"],
-                }, ensure_ascii=False) + "\n")
+    with CHANGES_PATH.open("a", encoding="utf-8") as fp:
+        for row in changed_rows:
+            fp.write(json.dumps({
+                "checked_at": row["checked_at"],
+                "id": row["id"],
+                "name_ko": row["name_ko"],
+                "acronym": row["acronym"],
+                "country": row["country"],
+                "kind": "page",
+                "excerpt": row["excerpt"][:600],
+                "summary_ko": row["summary_ko"],
+                "url": row["url"],
+            }, ensure_ascii=False) + "\n")
+        for row, item in fresh_pairs:
+            fp.write(json.dumps({
+                "checked_at": row["checked_at"],
+                "id": row["id"],
+                "name_ko": row["name_ko"],
+                "acronym": row["acronym"],
+                "country": row["country"],
+                "kind": "news",
+                "date": item.get("date"),
+                "excerpt": item.get("title", "")[:200],
+                "summary_ko": item.get("summary_ko") or item.get("title"),
+                "url": item.get("url") or row["url"],
+            }, ensure_ascii=False) + "\n")
 
     history: list[dict] = []
     if CHANGES_PATH.exists():
@@ -838,6 +1082,9 @@ def main() -> int:
             "minor_changed": sum(1 for r in rows if r["minor_changed"]),
             "baseline": sum(1 for r in rows if r["baseline"]),
             "summaries": sum(1 for r in rows if r["summary_ko"]),
+            "news_ok": news_ok,
+            "new_items": len(fresh_pairs),
+            "manual": sum(len(r.get("manual") or []) for r in rows),
         },
         "digest_ko": digest,
         "digest_model": digest_model,

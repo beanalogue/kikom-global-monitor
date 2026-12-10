@@ -1,6 +1,6 @@
 {
-  "catalog_version": "1.1.0",
-  "updated": "2026-12-09",
+  "catalog_version": "1.2.0",
+  "updated": "2026-12-10",
   "basis": "「국가별 전통·보완대체의학 교육 평가인증기관 현황조사」(2025년 개정판) 수록 21개 기관 + 국제 품질보증 네트워크 및 참고 기관",
   "agencies": [
     {
@@ -19,7 +19,19 @@
         "인증기준",
         "공지",
         "사업계획"
-      ]
+      ],
+      "geo": {
+        "lat": 37.5648,
+        "lon": 126.854,
+        "precision": "city",
+        "city": "서울 강서구"
+      },
+      "news": {
+        "url": "https://www.ikmee.or.kr/",
+        "label": "평가원 홈페이지 최신 소식",
+        "mode": "page"
+      },
+      "manual_hint_ko": "평가원 홈페이지가 일시적으로 응답하지 않는 경우가 있습니다. 온라인 평가인증 시스템 공지도 함께 확인해 주세요."
     },
     {
       "id": "jlom",
@@ -37,7 +49,19 @@
         "표준",
         "총회",
         "공지"
-      ]
+      ],
+      "geo": {
+        "lat": 35.6812,
+        "lon": 139.7671,
+        "precision": "city",
+        "city": "도쿄"
+      },
+      "news": {
+        "url": "https://jlom.umin.jp/index.html",
+        "label": "TOPICS(일본어 페이지)",
+        "mode": "items",
+        "selector": "#main dt"
+      }
     },
     {
       "id": "ayush",
@@ -56,7 +80,19 @@
         "공고",
         "교육"
       ],
-      "fetch_mode": "browser"
+      "fetch_mode": "browser",
+      "geo": {
+        "lat": 28.6139,
+        "lon": 77.209,
+        "precision": "city",
+        "city": "뉴델리"
+      },
+      "news": {
+        "url": "https://ayush.gov.in/",
+        "label": "부처 홈페이지 최신 소식",
+        "mode": "page",
+        "browser": true
+      }
     },
     {
       "id": "dghs",
@@ -73,7 +109,18 @@
       "watch": [
         "공지",
         "법령"
-      ]
+      ],
+      "geo": {
+        "lat": 23.8103,
+        "lon": 90.4125,
+        "precision": "city",
+        "city": "다카"
+      },
+      "news": {
+        "url": "https://dghs.gov.bd/",
+        "label": "보도자료·공지(প্রেস রিলিজ)",
+        "mode": "items"
+      }
     },
     {
       "id": "thaimed",
@@ -91,7 +138,19 @@
         "공지",
         "인증기준"
       ],
-      "access_note_ko": "기관 홈페이지가 해외 네트워크에서 응답하지 않습니다(태국 외 접속 제한으로 추정). 담당자가 직접 확인해야 합니다."
+      "access_note_ko": "기관 홈페이지가 해외 네트워크에서 응답하지 않습니다(태국 외 접속 제한으로 추정). 담당자가 직접 확인해야 합니다.",
+      "geo": {
+        "lat": 13.7563,
+        "lon": 100.5018,
+        "precision": "city",
+        "city": "방콕"
+      },
+      "news": {
+        "url": "https://thaimed.or.th/",
+        "label": "위원회 공지(직접 확인)",
+        "mode": "page"
+      },
+      "manual_hint_ko": "해외 접속이 차단되어 자동 확인이 불가능합니다. 공지사항·인증기준 게시판을 직접 열어 새 소식이 있는지 확인해 주세요."
     },
     {
       "id": "tcmpb",
@@ -109,7 +168,18 @@
         "등록",
         "공지",
         "교육기관"
-      ]
+      ],
+      "geo": {
+        "lat": 1.3521,
+        "lon": 103.8198,
+        "precision": "city",
+        "city": "싱가포르"
+      },
+      "news": {
+        "url": "https://www.tcmpb.gov.sg/publications-and-newsroom/announcements/",
+        "label": "공지(Announcements)",
+        "mode": "items"
+      }
     },
     {
       "id": "nccaom",
@@ -130,7 +200,19 @@
       ],
       "former_acronym": "NCCAOM",
       "fetch_url": "https://www.ncbahm.org/feed/",
-      "fetch_note_ko": "공지·뉴스(RSS) 페이지를 점검합니다."
+      "fetch_note_ko": "공지·뉴스(RSS) 페이지를 점검합니다.",
+      "geo": {
+        "lat": 38.9072,
+        "lon": -77.0369,
+        "precision": "city",
+        "city": "워싱턴 D.C."
+      },
+      "news": {
+        "url": "https://www.ncbahm.org/feed/",
+        "label": "공지·뉴스(RSS)",
+        "mode": "feed",
+        "exclude": "^Protected"
+      }
     },
     {
       "id": "acatm",
@@ -147,7 +229,13 @@
       "watch": [
         "인증기준",
         "공지"
-      ]
+      ],
+      "geo": {
+        "lat": 33.7175,
+        "lon": -117.8311,
+        "precision": "country"
+      },
+      "manual_hint_ko": "뉴스 전용 게시판이 없어 자동 수집이 제한됩니다. 인증 절차·기준 페이지를 직접 확인해 주세요."
     },
     {
       "id": "acahm",
@@ -164,7 +252,18 @@
       "watch": [
         "인증기준",
         "공지"
-      ]
+      ],
+      "geo": {
+        "lat": 44.9028,
+        "lon": -93.5663,
+        "precision": "city",
+        "city": "엑셀시오(미네소타)"
+      },
+      "news": {
+        "url": "https://www.acahm.org/news",
+        "label": "뉴스·공지(News)",
+        "mode": "items"
+      }
     },
     {
       "id": "cnme",
@@ -181,7 +280,19 @@
       "watch": [
         "인증기준",
         "공지"
-      ]
+      ],
+      "geo": {
+        "lat": 39.149,
+        "lon": -78.14,
+        "precision": "city",
+        "city": "클리어브룩(버지니아)"
+      },
+      "news": {
+        "url": "https://cnme.org/news/",
+        "label": "뉴스(News)",
+        "mode": "items",
+        "exclude": "Contact Us|Publications"
+      }
     },
     {
       "id": "nama",
@@ -199,7 +310,18 @@
         "교육",
         "자격",
         "공지"
-      ]
+      ],
+      "geo": {
+        "lat": 38.5797,
+        "lon": -121.4773,
+        "precision": "city",
+        "city": "새크라멘토"
+      },
+      "news": {
+        "url": "https://www.ayurvedanama.org/nama-news",
+        "label": "협회 소식(NAMA News)",
+        "mode": "items"
+      }
     },
     {
       "id": "baab",
@@ -216,7 +338,18 @@
       "watch": [
         "인증기준",
         "공지"
-      ]
+      ],
+      "geo": {
+        "lat": 51.4985,
+        "lon": -0.233,
+        "precision": "city",
+        "city": "런던"
+      },
+      "news": {
+        "url": "https://www.baab.org.uk/news",
+        "label": "최신 소식(News)",
+        "mode": "latest"
+      }
     },
     {
       "id": "bacc",
@@ -234,7 +367,18 @@
         "회원",
         "교육",
         "공지"
-      ]
+      ],
+      "geo": {
+        "lat": 51.4985,
+        "lon": -0.233,
+        "precision": "city",
+        "city": "런던"
+      },
+      "news": {
+        "url": "https://acupuncture.org.uk/news/",
+        "label": "뉴스·블로그(News)",
+        "mode": "items"
+      }
     },
     {
       "id": "tcmab",
@@ -251,7 +395,18 @@
       "watch": [
         "인증기준",
         "인증과정"
-      ]
+      ],
+      "geo": {
+        "lat": 51.5715,
+        "lon": -0.146,
+        "precision": "city",
+        "city": "런던(하이게이트)"
+      },
+      "news": {
+        "url": "https://www.atcm.co.uk/news-events",
+        "label": "뉴스·행사(News & Events)",
+        "mode": "items"
+      }
     },
     {
       "id": "ehtpa",
@@ -270,7 +425,19 @@
         "규제",
         "공지"
       ],
-      "access_note_ko": "기관 홈페이지가 자동 접속에 보안 검증을 요구합니다. 브라우저에서 직접 확인해야 합니다."
+      "access_note_ko": "기관 홈페이지가 자동 접속에 보안 검증을 요구합니다. 브라우저에서 직접 확인해야 합니다.",
+      "geo": {
+        "lat": 51.7,
+        "lon": 0.11,
+        "precision": "city",
+        "city": "에핑(에식스)"
+      },
+      "news": {
+        "url": "https://ehtpa.org/",
+        "label": "협회 소식(직접 확인)",
+        "mode": "page"
+      },
+      "manual_hint_ko": "보안 검증으로 자동 접속이 막힙니다. 뉴스·교육기준 페이지를 직접 확인해 주세요."
     },
     {
       "id": "etcma",
@@ -289,7 +456,18 @@
         "공지"
       ],
       "fetch_mode": "browser",
-      "access_note_ko": "기관 홈페이지가 자동 접속 확인(보안 검증)을 요구합니다. 자동 확인이 되지 않으면 브라우저에서 직접 확인해야 합니다."
+      "access_note_ko": "기관 홈페이지가 자동 접속 확인(보안 검증)을 요구합니다. 자동 확인이 되지 않으면 브라우저에서 직접 확인해야 합니다.",
+      "geo": {
+        "lat": 51.5074,
+        "lon": -0.1278,
+        "precision": "country"
+      },
+      "news": {
+        "url": "https://www.etcma.org/",
+        "label": "협회 소식(직접 확인)",
+        "mode": "page"
+      },
+      "manual_hint_ko": "브라우저 보안 검증으로 자동 접속이 막힙니다. 뉴스·교육기준 페이지를 직접 확인해 주세요."
     },
     {
       "id": "fht",
@@ -306,7 +484,18 @@
       "watch": [
         "인정요법",
         "회원"
-      ]
+      ],
+      "geo": {
+        "lat": 50.933,
+        "lon": -1.418,
+        "precision": "city",
+        "city": "사우샘프턴"
+      },
+      "news": {
+        "url": "https://www.fht.org.uk/news-topics/latest-news",
+        "label": "최신 뉴스(Latest news)",
+        "mode": "items"
+      }
     },
     {
       "id": "epasa",
@@ -323,7 +512,18 @@
       "watch": [
         "공지",
         "교육"
-      ]
+      ],
+      "geo": {
+        "lat": -25.7461,
+        "lon": 28.1881,
+        "precision": "city",
+        "city": "프리토리아"
+      },
+      "news": {
+        "url": "https://eppasa.co.za/news/",
+        "label": "뉴스(News)",
+        "mode": "latest"
+      }
     },
     {
       "id": "tmpc",
@@ -343,7 +543,19 @@
       ],
       "alt_url": "https://moh.gov.gh/traditional-medicine-practice-council/",
       "alt_label": "가나 보건부 소개 페이지",
-      "access_note_ko": "기관 홈페이지가 해외 접속을 차단(\"Access denied\")하고 있습니다. 가나 현지 네트워크가 아니면 접속되지 않습니다."
+      "access_note_ko": "기관 홈페이지가 해외 접속을 차단(\"Access denied\")하고 있습니다. 가나 현지 네트워크가 아니면 접속되지 않습니다.",
+      "geo": {
+        "lat": 5.6037,
+        "lon": -0.187,
+        "precision": "city",
+        "city": "아크라"
+      },
+      "news": {
+        "url": "https://www.tmpc.gov.gh/",
+        "label": "위원회 공지(직접 확인)",
+        "mode": "page"
+      },
+      "manual_hint_ko": "가나 현지 네트워크가 아니면 홈페이지 접속이 차단됩니다. 보건부 소개 페이지와 위원회 공지를 직접 확인해 주세요."
     },
     {
       "id": "atms",
@@ -361,7 +573,19 @@
         "교육",
         "회원",
         "공지"
-      ]
+      ],
+      "geo": {
+        "lat": -33.8226,
+        "lon": 151.1987,
+        "precision": "city",
+        "city": "시드니"
+      },
+      "news": {
+        "url": "https://www.atms.com.au/news/feed/",
+        "label": "뉴스(RSS)",
+        "mode": "feed",
+        "exclude": "(?i)recipe|muffin|smoothie|salad|tea blend"
+      }
     },
     {
       "id": "nzamh",
@@ -378,7 +602,19 @@
       "watch": [
         "교육",
         "공지"
-      ]
+      ],
+      "geo": {
+        "lat": -37.787,
+        "lon": 175.2793,
+        "precision": "city",
+        "city": "해밀턴"
+      },
+      "news": {
+        "url": "https://nzamh.org.nz/about-us/press-releases",
+        "label": "보도자료(Press releases)",
+        "mode": "items",
+        "selector": "div.page-primary-font p"
+      }
     },
     {
       "id": "inqaahe",
@@ -397,7 +633,18 @@
         "총회",
         "공지",
         "인증기준"
-      ]
+      ],
+      "geo": {
+        "lat": 41.3874,
+        "lon": 2.1621,
+        "precision": "city",
+        "city": "바르셀로나"
+      },
+      "news": {
+        "url": "https://www.inqaahe.org/news-and-publications/news/",
+        "label": "뉴스(News)",
+        "mode": "page"
+      }
     },
     {
       "id": "chea",
@@ -414,7 +661,18 @@
       "watch": [
         "인증기준",
         "공지"
-      ]
+      ],
+      "geo": {
+        "lat": 38.9072,
+        "lon": -77.0369,
+        "precision": "city",
+        "city": "워싱턴 D.C."
+      },
+      "news": {
+        "url": "https://www.chea.org/news",
+        "label": "뉴스(News)",
+        "mode": "items"
+      }
     },
     {
       "id": "apqn",
@@ -432,7 +690,19 @@
         "회원",
         "공지",
         "총회"
-      ]
+      ],
+      "geo": {
+        "lat": 31.2304,
+        "lon": 121.4737,
+        "precision": "city",
+        "city": "상하이"
+      },
+      "news": {
+        "url": "https://www.apqn.org/updates",
+        "label": "소식(News & Updates)",
+        "mode": "items"
+      },
+      "manual_hint_ko": "해외 자동 접속이 제한될 수 있습니다. 소식(Updates) 페이지를 직접 확인해 주세요."
     },
     {
       "id": "qaa",
@@ -450,7 +720,18 @@
         "기준",
         "공지",
         "보고서"
-      ]
+      ],
+      "geo": {
+        "lat": 51.8642,
+        "lon": -2.238,
+        "precision": "city",
+        "city": "글로스터"
+      },
+      "news": {
+        "url": "https://www.qaa.ac.uk/news-events/news",
+        "label": "뉴스(News)",
+        "mode": "items"
+      }
     },
     {
       "id": "enqa",
@@ -468,7 +749,19 @@
         "ESG",
         "회원",
         "공지"
-      ]
+      ],
+      "geo": {
+        "lat": 50.8378,
+        "lon": 4.4072,
+        "precision": "city",
+        "city": "브뤼셀"
+      },
+      "news": {
+        "url": "https://www.enqa.eu/news/",
+        "label": "뉴스(News)",
+        "mode": "items",
+        "selector": "article.elementor-post"
+      }
     },
     {
       "id": "wfme",
@@ -486,7 +779,18 @@
         "인증기준",
         "공지",
         "승인기관"
-      ]
+      ],
+      "geo": {
+        "lat": 55.6968,
+        "lon": 12.56,
+        "precision": "city",
+        "city": "코펜하겐"
+      },
+      "news": {
+        "url": "https://wfme.org/feed/",
+        "label": "뉴스(RSS)",
+        "mode": "feed"
+      }
     },
     {
       "id": "who-tcm",
@@ -504,7 +808,18 @@
         "전략",
         "보고서",
         "통계"
-      ]
+      ],
+      "geo": {
+        "lat": 46.2044,
+        "lon": 6.1432,
+        "precision": "city",
+        "city": "제네바"
+      },
+      "news": {
+        "url": "https://www.who.int/health-topics/traditional-complementary-and-integrative-medicine",
+        "label": "주제 페이지 최신 자료",
+        "mode": "page"
+      }
     },
     {
       "id": "ncism",
@@ -521,7 +836,19 @@
       "watch": [
         "인증기준",
         "공지"
-      ]
+      ],
+      "geo": {
+        "lat": 28.67,
+        "lon": 77.13,
+        "precision": "city",
+        "city": "뉴델리"
+      },
+      "news": {
+        "url": "https://ncismindia.org/circular-notification.php",
+        "label": "회람·공지(Circular & Notification)",
+        "mode": "items",
+        "browser": true
+      }
     },
     {
       "id": "cmba",
@@ -539,7 +866,19 @@
         "등록기준",
         "공지"
       ],
-      "fetch_mode": "browser"
+      "fetch_mode": "browser",
+      "geo": {
+        "lat": -37.8136,
+        "lon": 144.9631,
+        "precision": "city",
+        "city": "멜버른"
+      },
+      "news": {
+        "url": "https://www.chinesemedicineboard.gov.au/News/",
+        "label": "뉴스(News)",
+        "mode": "items",
+        "browser": true
+      }
     }
   ]
 }

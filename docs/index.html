@@ -4,9 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>국제 전통·보완대체의학 교육 평가인증기관 모니터</title>
-<meta name="description" content="국가별 전통·보완대체의학 교육 평가인증기관의 공식 홈페이지를 주 1회 점검하고 변경 사항을 기록하는 동향 모니터링 대시보드" />
+<meta name="description" content="국가별 전통·보완대체의학 교육 평가인증기관의 공식 홈페이지와 공지·뉴스를 주 1회 확인해 최근 동향을 한국어로 요약하는 모니터링 대시보드" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
 <style>
   :root{
     --bg:#F8FAFC; --card:#FFFFFF; --ink:#0F172A; --muted:#64748B; --line:#E2E8F0;
@@ -14,6 +15,7 @@
     --amber:#B45309; --amber-bg:#FFFBEB; --amber-line:#FDE68A;
     --red:#B91C1C; --red-bg:#FEF2F2; --red-line:#FECACA;
     --green:#15803D; --green-bg:#F0FDF4; --green-line:#BBF7D0;
+    --slate:#475569; --slate-bg:#F1F5F9;
     --radius:16px; --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.12);
   }
   *{box-sizing:border-box}
@@ -28,8 +30,8 @@
   code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.86em}
 
   /* header */
-  .top{background:#fff; border-bottom:1px solid var(--line)}
-  .top-in{display:flex; align-items:center; gap:14px; padding:16px 0; flex-wrap:wrap}
+  .top{background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:30}
+  .top-in{display:flex; align-items:center; gap:14px; padding:14px 0; flex-wrap:wrap}
   .mark{
     width:38px; height:38px; border-radius:11px; flex:none;
     background:linear-gradient(135deg,var(--teal) 0%,#1B4332 100%);
@@ -47,13 +49,10 @@
   .dot{width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.85}
 
   /* hero */
-  .hero{padding:38px 0 8px}
+  .hero{padding:36px 0 8px}
   .eyebrow{font-size:12px; font-weight:700; letter-spacing:.12em; color:var(--teal); text-transform:uppercase}
-  h1{
-    margin:10px 0 10px; font-size:clamp(25px,4.4vw,38px); line-height:1.24; letter-spacing:-.03em; font-weight:800;
-    text-wrap:balance; overflow-wrap:break-word;
-  }
-  .lede{margin:0; max-width:70ch; color:#475569; font-size:14.5px}
+  h1{margin:10px 0 10px; font-size:clamp(25px,4.4vw,38px); line-height:1.24; letter-spacing:-.03em; font-weight:800; text-wrap:balance; overflow-wrap:break-word}
+  .lede{margin:0; max-width:72ch; color:#475569; font-size:14.5px}
   .lede b{color:var(--ink); font-weight:650}
 
   .digest{
@@ -62,25 +61,50 @@
   }
   .digest h2{margin:0 0 7px; font-size:12px; letter-spacing:.06em; color:var(--muted); font-weight:700; text-transform:uppercase}
   .digest ul{margin:0; padding-left:2px; list-style:none; font-size:13.5px; color:#334155}
-  .digest li{margin:3px 0}
+  .digest li{margin:3px 0; padding-left:12px; position:relative}
+  .digest li::before{content:""; position:absolute; left:0; top:.62em; width:4px; height:4px; border-radius:50%; background:var(--teal-100)}
 
   /* stats */
   .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:24px 0 6px}
-  .stat{
-    background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; box-shadow:var(--shadow);
-  }
+  .stat{background:#fff; border:1px solid var(--line); border-radius:14px; padding:15px 16px 13px; box-shadow:var(--shadow)}
   .stat .k{font-size:11.5px; color:var(--muted); font-weight:650; letter-spacing:.02em}
-  .stat .v{font-size:30px; font-weight:800; letter-spacing:-.04em; line-height:1.15; margin-top:4px}
+  .stat .v{font-size:29px; font-weight:800; letter-spacing:-.04em; line-height:1.15; margin-top:4px; display:flex; align-items:baseline; gap:6px}
+  .stat .v small{font-size:12px; font-weight:650; letter-spacing:0; color:var(--muted)}
   .stat .s{font-size:11px; color:var(--muted); margin-top:2px}
   .stat.is-changed .v{color:var(--amber)} .stat.is-error .v{color:var(--red)} .stat.is-ok .v{color:var(--teal)}
 
-  /* controls */
-  .controls{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:26px 0 14px}
-  .search{position:relative; flex:1 1 240px; max-width:320px}
-  .search input{
-    width:100%; padding:10px 12px 10px 34px; border-radius:10px; border:1px solid var(--line);
-    background:#fff; font:inherit; font-size:13.5px; color:var(--ink);
+  /* map */
+  .map-block{margin:26px 0 8px}
+  .map-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden}
+  .map-head{display:flex; align-items:flex-start; gap:12px; padding:16px 18px 12px; flex-wrap:wrap}
+  .map-head h2{margin:0; font-size:17px; font-weight:750; letter-spacing:-.02em}
+  .map-head p{margin:3px 0 0; font-size:12.5px; color:var(--muted)}
+  .map-tools{margin-left:auto; display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+  .btn{
+    border:1px solid var(--line); background:#fff; color:var(--slate); border-radius:9px;
+    padding:7px 12px; font:inherit; font-size:12.5px; font-weight:650; cursor:pointer; transition:.15s;
   }
+  .btn:hover{border-color:#CBD5E1; color:var(--ink)}
+  .btn.primary{background:var(--teal); border-color:var(--teal); color:#fff}
+  .btn.primary:hover{background:var(--teal-dark); border-color:var(--teal-dark); color:#fff}
+  #map{height:400px; background:#EAF1F6; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; padding:11px 18px 14px; font-size:11.5px; color:var(--muted); align-items:center}
+  .legend span{display:inline-flex; align-items:center; gap:6px}
+  .key{width:9px; height:9px; border-radius:50%; display:inline-block; border:2px solid #fff; box-shadow:0 0 0 1px rgba(15,23,42,.14)}
+  .key.ok{background:#15803D} .key.changed{background:#D97706} .key.error{background:#DC2626} .key.blocked{background:#94A3B8}
+  .map-note{padding:0 18px 14px; font-size:11px; color:#94A3B8}
+  .leaflet-popup-content{margin:12px 14px; font-family:inherit}
+  .popup-name{font-weight:750; font-size:13.5px; letter-spacing:-.01em; margin-bottom:2px}
+  .popup-meta{font-size:11px; color:var(--muted); margin-bottom:7px}
+  .popup-sum{font-size:12px; color:#334155; line-height:1.55; margin:0 0 8px}
+  .popup-links{display:flex; gap:10px; font-size:11.5px; flex-wrap:wrap}
+  .leaflet-container{font-family:inherit}
+  .leaflet-container a{color:var(--teal)}
+
+  /* controls */
+  .controls{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:30px 0 14px}
+  .search{position:relative; flex:1 1 240px; max-width:320px}
+  .search input{width:100%; padding:10px 12px 10px 34px; border-radius:10px; border:1px solid var(--line); background:#fff; font:inherit; font-size:13.5px; color:var(--ink)}
   .search input:focus{outline:2px solid var(--teal-100); border-color:var(--teal); outline-offset:0}
   .search svg{position:absolute; left:11px; top:50%; transform:translateY(-50%); width:15px; height:15px; stroke:var(--muted)}
   .chips{display:flex; gap:6px; flex-wrap:wrap}
@@ -93,15 +117,13 @@
   .chip .n{opacity:.65; font-weight:600; margin-left:3px; font-size:11px}
 
   /* grid */
-  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px; margin-bottom:8px}
-  .card{
-    display:flex; flex-direction:column; background:#fff; border:1px solid var(--line);
-    border-radius:var(--radius); padding:18px 18px 15px; box-shadow:var(--shadow); transition:.18s;
-  }
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:14px; margin-bottom:8px}
+  .card{display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:18px 18px 14px; box-shadow:var(--shadow); transition:.18s}
   .card:hover{transform:translateY(-2px); border-color:#CBD5E1}
   .card.changed{border-color:var(--amber-line); box-shadow:0 0 0 3px rgba(253,230,138,.28), var(--shadow)}
   .card.failed{background:#FCFCFD}
-  .card-top{display:flex; align-items:center; gap:8px; margin-bottom:9px}
+  .card.dim{opacity:.55}
+  .card-top{display:flex; align-items:center; gap:8px; margin-bottom:9px; flex-wrap:wrap}
   .country{font-size:11.5px; font-weight:700; color:var(--teal-dark); background:var(--teal-50); border:1px solid var(--teal-100); padding:3px 8px; border-radius:6px; white-space:nowrap}
   .region{font-size:11.5px; color:var(--muted)}
   .state{margin-left:auto; font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; white-space:nowrap; border:1px solid transparent}
@@ -110,30 +132,49 @@
   .state.error{color:var(--red); background:var(--red-bg); border-color:var(--red-line)}
   .card h3{margin:0; font-size:16.5px; font-weight:750; letter-spacing:-.02em; line-height:1.35}
   .en{margin:3px 0 0; font-size:11.5px; color:var(--muted); line-height:1.45; word-break:normal; overflow-wrap:anywhere}
-  .badges{display:flex; gap:6px; flex-wrap:wrap; margin:11px 0 9px}
+  .badges{display:flex; gap:6px; flex-wrap:wrap; margin:10px 0 8px}
   .badge{font-size:11px; font-weight:650; padding:3px 8px; border-radius:6px; background:#F1F5F9; color:#475569; border:1px solid #E2E8F0}
   .badge.role{background:var(--teal-50); color:var(--teal-dark); border-color:var(--teal-100)}
-  .note{margin:0; font-size:13px; color:#475569; line-height:1.68}
-  .summary{margin:10px 0 0; padding:10px 12px; background:#F8FAFC; border:1px dashed var(--line); border-radius:9px; font-size:12.5px; color:#334155; white-space:pre-line}
-  .summary .lbl{display:block; font-size:10.5px; font-weight:700; letter-spacing:.06em; color:var(--teal); margin-bottom:4px}
+  .note{margin:0; font-size:12.5px; color:#475569; line-height:1.65}
+
+  /* trend block */
+  .trend{margin:12px -4px 0; padding:12px 14px 11px; background:#FBFDFE; border:1px solid #E6EEF4; border-radius:11px}
+  .trend-h{display:flex; align-items:center; gap:8px; margin-bottom:7px; flex-wrap:wrap}
+  .trend-h .lab{font-size:10.5px; font-weight:800; letter-spacing:.06em; color:var(--teal); text-transform:uppercase}
+  .trend-h .lab.page{color:var(--muted)}
+  .trend-h .src{margin-left:auto; font-size:10.5px; color:#94A3B8}
+  .trend-main{margin:0 0 8px; font-size:12.8px; color:#334155; line-height:1.62}
+  .updates{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px}
+  .updates li{display:grid; grid-template-columns:56px 1fr; gap:8px; align-items:start}
+  .updates .d{font-size:10.5px; color:var(--muted); font-variant-numeric:tabular-nums; padding-top:2px; letter-spacing:-.01em}
+  .updates .t{font-size:12.3px; font-weight:650; line-height:1.45; color:#1E293B}
+  .updates .t a{color:inherit; text-decoration:none}
+  .updates .t a:hover{color:var(--teal); text-decoration:underline}
+  .updates .s{margin:2px 0 0; font-size:11.8px; color:#5A6B7F; line-height:1.55}
+  .tags{display:flex; gap:5px; flex-wrap:wrap; margin-top:9px}
+  .tag{font-size:10.5px; color:var(--teal-dark); background:var(--teal-50); border:1px solid var(--teal-100); border-radius:5px; padding:2px 7px}
+  .trend-fail{margin:0; font-size:12px; color:#9A3412; background:var(--red-bg); border:1px solid var(--red-line); border-radius:9px; padding:9px 11px; line-height:1.55}
+  .manual{margin-top:8px; border-left:2px solid var(--teal-100); padding-left:10px}
+  .manual .who{font-size:10.5px; font-weight:700; color:var(--teal-dark); letter-spacing:.03em}
+  .manual p{margin:2px 0 0; font-size:12px; color:#334155; line-height:1.55}
+  .manual .d{font-size:10.5px; color:var(--muted); margin-right:6px}
+
   details.diff{margin-top:10px; font-size:12px}
   details.diff summary{cursor:pointer; color:var(--amber); font-weight:650; list-style:none}
   details.diff summary::-webkit-details-marker{display:none}
   details.diff summary::before{content:"▸ "; font-size:10px}
   details.diff[open] summary::before{content:"▾ "}
-  details.diff .body{
-    margin-top:8px; padding:10px 12px; background:var(--amber-bg); border:1px solid var(--amber-line);
-    border-radius:8px; color:#78350F; font-size:11.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; max-height:220px; overflow:auto;
-  }
-  .errbox{margin-top:10px; padding:9px 11px; background:var(--red-bg); border:1px solid var(--red-line); border-radius:8px; font-size:11.5px; color:#7F1D1D; line-height:1.55}
-  .card-foot{margin-top:auto; padding-top:13px; display:flex; align-items:center; gap:8px; border-top:1px solid #F1F5F9; margin-top:14px}
-  .checked{font-size:11px; color:var(--muted)}
-  .visit{margin-left:auto; font-size:12px; font-weight:650; text-decoration:none; display:inline-flex; align-items:center; gap:4px}
-  .visit:hover{text-decoration:underline}
-  .watch{margin:9px 0 0; font-size:11px; color:#94A3B8}
-  .fetchnote{margin:6px 0 0; font-size:11px; color:var(--muted)}
-  .errbox .lastok{display:block; margin-top:4px; color:#9A3412; opacity:.85}
-  .card-alt{margin-top:9px; font-size:12px}
+  details.diff .body{margin-top:8px; padding:10px 12px; background:var(--amber-bg); border:1px solid var(--amber-line); border-radius:8px; color:#78350F; font-size:11.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word; max-height:220px; overflow:auto}
+
+  .card-foot{margin-top:auto; padding-top:12px; display:flex; align-items:center; gap:8px; border-top:1px solid #F1F5F9; margin-top:14px; flex-wrap:wrap}
+  .checked{font-size:10.8px; color:var(--muted)}
+  .foot-links{margin-left:auto; display:flex; gap:10px; align-items:center}
+  .visit,.detail{font-size:11.8px; font-weight:650; text-decoration:none; display:inline-flex; align-items:center; gap:4px; background:none; border:none; padding:0; cursor:pointer; font-family:inherit}
+  .visit{color:var(--teal)}
+  .detail{color:var(--slate)}
+  .visit:hover,.detail:hover{text-decoration:underline}
+  .watch{margin:8px 0 0; font-size:10.8px; color:#94A3B8}
+  .card-alt{margin-top:8px; font-size:11.8px}
   .card-alt .alt{font-weight:650; text-decoration:none}
   .card-alt .alt:hover{text-decoration:underline}
 
@@ -148,6 +189,7 @@
   .row .who{flex:none; width:190px; font-size:13px; font-weight:650; line-height:1.45}
   .row .who small{display:block; font-weight:500; color:var(--muted); font-size:11px}
   .row .what{font-size:12.5px; color:#475569; white-space:pre-line; word-break:break-word}
+  .row .what .k{display:inline-block; font-size:10px; font-weight:700; color:var(--teal-dark); background:var(--teal-50); border:1px solid var(--teal-100); border-radius:5px; padding:1px 6px; margin-right:6px; vertical-align:1px}
   .empty{padding:26px 18px; text-align:center; color:var(--muted); font-size:13px}
 
   /* method */
@@ -165,18 +207,53 @@
   .foot{display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start; font-size:12px; color:var(--muted)}
   .foot .sp{margin-left:auto}
 
+  /* modal */
+  .modal{position:fixed; inset:0; z-index:100; display:none}
+  .modal[open],.modal.show{display:block}
+  .modal-bg{position:absolute; inset:0; background:rgba(15,23,42,.42); backdrop-filter:blur(2px)}
+  .modal-panel{
+    position:relative; max-width:720px; margin:5vh auto; background:#fff; border-radius:18px;
+    box-shadow:0 24px 60px -20px rgba(15,23,42,.4); max-height:90vh; overflow:auto;
+  }
+  .modal-head{display:flex; gap:12px; align-items:flex-start; padding:20px 22px 12px; border-bottom:1px solid var(--line); position:sticky; top:0; background:#fff; z-index:2}
+  .modal-head h3{margin:0; font-size:18px; letter-spacing:-.02em; line-height:1.35}
+  .modal-head .meta{font-size:11.5px; color:var(--muted); margin-top:3px}
+  .modal-close{margin-left:auto; border:none; background:#F1F5F9; color:var(--slate); width:32px; height:32px; border-radius:9px; cursor:pointer; font-size:16px; line-height:1; flex:none}
+  .modal-body{padding:18px 22px 22px}
+  .modal-body h4{font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin:18px 0 8px}
+  .modal-body h4:first-child{margin-top:0}
+  .kv{display:grid; grid-template-columns:96px 1fr; gap:6px 12px; font-size:12.5px}
+  .kv dt{color:var(--muted)} .kv dd{margin:0; color:#334155}
+  .modal-links{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+  .modal-links a,.modal-links button{font-size:12.5px}
+  .field{margin-bottom:12px}
+  .field label{display:block; font-size:12px; font-weight:650; color:var(--slate); margin-bottom:5px}
+  .field input,.field textarea,.field select{
+    width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:9px; font:inherit; font-size:13px; color:var(--ink); background:#fff;
+  }
+  .field textarea{min-height:76px; resize:vertical}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--teal-100); border-color:var(--teal)}
+  .hint{font-size:11.5px; color:var(--muted); margin:6px 0 0; line-height:1.6}
+  .json{margin:10px 0 0; padding:12px; background:#0F172A; color:#E2E8F0; border-radius:10px; font-family:ui-monospace,Menlo,monospace; font-size:11px; line-height:1.6; overflow:auto; max-height:220px; white-space:pre}
+  .modal-actions{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap}
+
   @media (max-width:860px){
     .stats{grid-template-columns:repeat(2,1fr)}
     .method{grid-template-columns:1fr}
     .row{flex-wrap:wrap; gap:4px 12px}
     .row .who{width:auto}
     .row .what{flex-basis:100%}
+    #map{height:340px}
+    .modal-panel{margin:0; border-radius:0; max-height:100vh; min-height:100vh}
   }
   @media (max-width:560px){
-    .hero{padding-top:26px}
+    .hero{padding-top:24px}
     .grid{grid-template-columns:1fr}
     .top-right{width:100%; margin-left:0}
-    .stat .v{font-size:26px}
+    .stat .v{font-size:25px}
+    #map{height:300px}
+    .updates li{grid-template-columns:50px 1fr}
+    .kv{grid-template-columns:84px 1fr}
   }
 </style>
 </head>
@@ -191,7 +268,7 @@
     </div>
     <div class="top-right">
       <span class="pill live"><span class="dot"></span><span id="cadence">매주 월요일 09:00 자동 점검</span></span>
-      <span class="pill">공식 홈페이지 기준</span>
+      <span class="pill">공식 홈페이지·공지 기준</span>
     </div>
   </div>
 </header>
@@ -201,9 +278,8 @@
     <p class="eyebrow">국제 평가인증기관 동향 모니터링</p>
     <h1>국가별 전통·보완대체의학 교육<br />평가인증기관의 최신 동향을 한눈에</h1>
     <p class="lede">
-      「국가별 전통·보완대체의학 교육 평가인증기관 현황조사」(2025년 개정판)에 수록된 <b>기관의 공식 홈페이지를 주 1회 점검</b>해
-      공지·인증기준·교육과정과 관련된 변경 사항을 기록합니다.
-      마지막 점검 <b id="lastRun">불러오는 중…</b>
+      「국가별 전통·보완대체의학 교육 평가인증기관 현황조사」(2025년 개정판)에 수록된 기관의 <b>공식 홈페이지와 공지·뉴스 페이지를 주 1회 확인</b>해
+      최근 소식을 한국어로 정리합니다. 마지막 점검 <b id="lastRun">불러오는 중…</b>
     </p>
     <div class="digest" id="digestBox" hidden>
       <h2>이번 점검 요약</h2>
@@ -212,6 +288,29 @@
   </section>
 
   <section class="stats" id="stats" aria-label="요약 지표"></section>
+
+  <section class="map-block">
+    <div class="map-card">
+      <div class="map-head">
+        <div>
+          <h2>기관 소재와 최근 동향</h2>
+          <p>핀을 누르면 기관의 최근 소식 요약과 공식 링크가 열립니다. 핀 색은 이번 점검 상태입니다.</p>
+        </div>
+        <div class="map-tools">
+          <button class="btn" id="mapFit" type="button">지도 전체 보기</button>
+        </div>
+      </div>
+      <div id="map" role="application" aria-label="세계 지도에 표시된 평가인증기관"></div>
+      <div class="legend">
+        <span><i class="key ok"></i>정상 확인</span>
+        <span><i class="key changed"></i>변경 감지</span>
+        <span><i class="key error"></i>확인 불가</span>
+        <span><i class="key blocked"></i>자동 확인 제한</span>
+        <span id="legendCount" style="margin-left:auto"></span>
+      </div>
+      <p class="map-note" id="mapNote">표시 위치는 기관이 밝힌 소재 도시를 기준으로 하며, 소재지가 확인되지 않은 기관은 국가 단위로 표시합니다.</p>
+    </div>
+  </section>
 
   <div class="controls">
     <div class="search">
@@ -226,7 +325,7 @@
 
   <section class="block">
     <h2>최근 변경 이력</h2>
-    <p class="sub">제목·설명·주요 소제목이 직전 점검과 달라진 경우만 기록합니다. 최근 60건까지 보관합니다.</p>
+    <p class="sub">핵심 항목이 달라졌거나 새 공지·뉴스가 확인된 경우 기록합니다. 최근 60건까지 보관합니다.</p>
     <div class="changelog" id="changelog"><div class="empty">불러오는 중…</div></div>
   </section>
 
@@ -236,18 +335,18 @@
     <div class="method">
       <div class="m-card">
         <div class="num">STEP 1</div>
-        <h3>공식 페이지 확인</h3>
-        <p>각 기관이 공개한 공식 홈페이지의 본문을 주 1회 수집합니다. 화면을 스크립트로 구성하는 기관은 실제 표시되는 내용을 기준으로 확인합니다.</p>
+        <h3>공식 페이지와 공지 확인</h3>
+        <p>각 기관의 공식 홈페이지와 함께 뉴스·공지·기준(News / Notice / Standards) 페이지를 확인해 최근 항목을 수집합니다. 화면을 스크립트로 구성하는 기관은 실제 표시되는 내용을 기준으로 읽습니다.</p>
       </div>
       <div class="m-card">
         <div class="num">STEP 2</div>
         <h3>직전 점검과 비교</h3>
-        <p>제목·메타 설명·주요 소제목과 본문 전체를 직전 점검 시점과 비교합니다. 핵심 항목이 바뀌면 ‘변경’, 본문만 바뀌면 ‘경미한 변동’으로 표시합니다.</p>
+        <p>제목·메타 설명·주요 소제목과 본문 전체를 직전 점검과 비교합니다. 핵심 항목이 바뀌면 ‘변경’, 본문만 바뀌면 ‘경미한 변동’, 새 게시물은 ‘새 소식’으로 표시합니다.</p>
       </div>
       <div class="m-card">
         <div class="num">STEP 3</div>
-        <h3>이력 기록</h3>
-        <p>변경이 확인되면 바뀐 문장을 발췌해 이력으로 남깁니다. 인증 기준 개정 여부의 최종 판단과 후속 조치는 담당자가 합니다.</p>
+        <h3>요약·기록</h3>
+        <p>최근 항목은 한국어 1~2문장으로 요약해 카드에 붙입니다. 자동 요약이 어려운 항목은 원문 발췌로 표시하고, 담당자가 직접 확인한 내용은 카드에 함께 남깁니다.</p>
       </div>
     </div>
     <div class="limits" id="limits"></div>
@@ -258,7 +357,7 @@
   <div class="wrap foot">
     <div>
       <div><b style="color:var(--ink)">출처</b> · 「국가별 전통·보완대체의학 교육 평가인증기관 현황조사」(2025년 개정판) 수록 21개 기관 + 국제 품질보증 네트워크·참고 기관</div>
-      <div style="margin-top:4px">각 기관의 공식 홈페이지에서 공개된 내용만 수집합니다. 변경 감지는 담당자 확인을 돕기 위한 참고 자료입니다.</div>
+      <div style="margin-top:4px">각 기관의 공식 홈페이지에서 공개된 내용만 수집합니다. 변경 감지와 요약은 담당자 확인을 돕기 위한 참고 자료입니다.</div>
     </div>
     <div class="sp" style="text-align:right">
       <div>최종 갱신 <span id="footTime">—</span></div>
@@ -266,12 +365,67 @@
   </div>
 </footer>
 
+<!-- 상세 보기 -->
+<div class="modal" id="detailModal" aria-hidden="true">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-head">
+      <div>
+        <h3 id="detailTitle">기관</h3>
+        <div class="meta" id="detailMeta"></div>
+      </div>
+      <button class="modal-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+  </div>
+</div>
+
+<!-- 확인 내용 반영 -->
+<div class="modal" id="manualModal" aria-hidden="true">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="manualTitle">
+    <div class="modal-head">
+      <div>
+        <h3 id="manualTitle">확인 내용 반영</h3>
+        <div class="meta" id="manualMeta">직접 확인한 내용을 남기면 다음 점검 때 이 기관 카드에 표시됩니다.</div>
+      </div>
+      <button class="modal-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="mDate">확인 날짜</label>
+        <input id="mDate" type="date" />
+      </div>
+      <div class="field">
+        <label for="mTitle">제목(확인한 공지·자료 이름)</label>
+        <input id="mTitle" type="text" placeholder="예: 2027년도 인증기준 개정 공고" />
+      </div>
+      <div class="field">
+        <label for="mSummary">확인 내용 요약</label>
+        <textarea id="mSummary" placeholder="확인한 내용을 1~2문장으로 적어 주세요."></textarea>
+      </div>
+      <div class="field">
+        <label for="mUrl">원문 링크(선택)</label>
+        <input id="mUrl" type="url" placeholder="https://" />
+      </div>
+      <p class="hint">아래 내용을 복사해 담당자에게 전달하면 해당 기관 카드의 ‘담당자 확인’으로 반영됩니다.</p>
+      <pre class="json" id="mJson"></pre>
+      <div class="modal-actions">
+        <button class="btn primary" type="button" id="mCopy">복사</button>
+        <a class="btn" id="mOpen" href="#" target="_blank" rel="noopener noreferrer">원문 열기</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function () {
   "use strict";
 
   var state = { status: "all", region: "all", q: "" };
   var DATA = null;
+  var map = null, layer = null, markers = {};
 
   var REGION_ORDER = ["아시아", "아메리카", "유럽", "아프리카", "오세아니아", "국제"];
 
@@ -288,9 +442,21 @@
     var p = function (n) { return String(n).padStart(2, "0"); };
     return d.getFullYear() + "." + p(d.getMonth() + 1) + "." + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
   }
+  function fmtDay(iso) {
+    if (!iso) return "";
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+    if (m) return m[2] + "." + m[3];
+    return "";
+  }
   function stateOf(a) {
     if (a.changed) return "changed";
     return a.state === "ok" ? "ok" : "error";
+  }
+  function mapState(a) {
+    var s = stateOf(a);
+    if (s === "changed") return "changed";
+    if (s === "ok") return "ok";
+    return a.blocked ? "blocked" : "error";
   }
   function stateLabel(a) {
     var s = stateOf(a);
@@ -300,27 +466,114 @@
     if (a.empty_page) return "내용 확인 불가";
     return "확인 불가";
   }
+  function updatesOf(a) { return a.updates || null; }
+  function itemsOf(a) { var u = updatesOf(a); return (u && u.items) || []; }
+  function freshOf(a) { var u = updatesOf(a); return (u && u.fresh) || []; }
 
+  /* ---------------- stats ---------------- */
   function renderStats(d) {
     var s = d.summary || {};
+    var changed = s.changed || 0, fresh = s.new_items || 0;
     el("stats").innerHTML = [
-      card("점검 기관", s.total || 0, "모니터링 대상", ""),
-      card("확인 완료", s.ok || 0, "공식 페이지 정상 확인", "is-ok"),
-      card("변경 감지", s.changed || 0, "이번 점검에서 확인된 변경", "is-changed"),
-      card("확인 불가", s.error || 0, "접속 제한 등으로 자동 확인 불가", "is-error")
+      card("점검 기관", s.total || 0, "", "모니터링 대상"),
+      card("확인 완료", s.ok || 0, "", "공식 페이지 정상 확인", "is-ok"),
+      card("변경 감지", changed, fresh ? "새 소식 " + fresh + "건" : "", "이번 점검에서 확인된 변경", "is-changed"),
+      card("확인 불가", s.error || 0, "", "접속 제한 등으로 자동 확인 불가", "is-error")
     ].join("");
-    function card(k, v, sub, cls) {
-      return '<div class="stat ' + cls + '"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="s">' + sub + "</div></div>";
+    function card(k, v, small, sub, cls) {
+      return '<div class="stat ' + (cls || "") + '"><div class="k">' + k + '</div><div class="v">' + v +
+        (small ? '<small>' + small + '</small>' : '') + '</div><div class="s">' + sub + '</div></div>';
     }
   }
 
+  /* ---------------- map ---------------- */
+  function popupHTML(a) {
+    var u = updatesOf(a) || {};
+    var sum = a.summary_ko || "";
+    var label = (a.summary_kind === "page") ? "기관 동향 메모" : "최근 동향";
+    var html = '<div class="popup-name">' + esc(a.name_ko) + "</div>" +
+      '<div class="popup-meta">' + esc(a.country) + (a.geo && a.geo.city ? " · " + esc(a.geo.city) : "") +
+      " · " + esc(a.acronym) + "</div>";
+    if (sum) html += '<p class="popup-sum"><b style="font-weight:700;color:#0F766E">' + label + "</b><br>" + esc(sum.slice(0, 130)) + (sum.length > 130 ? "…" : "") + "</p>";
+    if (u && u.error_ko && !itemsOf(a).length) html += '<p class="popup-sum" style="color:#9A3412">자동 확인 불가 · ' + esc(u.error_ko) + "</p>";
+    html += '<div class="popup-links"><a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">공식 사이트 ↗</a>' +
+      (u && u.url ? '<a href="' + esc(u.url) + '" target="_blank" rel="noopener noreferrer">공지·뉴스 ↗</a>' : "") +
+      '<a href="#card-' + esc(a.id) + '" data-goto="' + esc(a.id) + '">카드 보기</a></div>';
+    return html;
+  }
+
+  function buildMap(d) {
+    if (typeof L === "undefined") {
+      el("map").innerHTML = '<div class="empty" style="padding:40px 18px">지도를 표시할 수 없습니다. 아래 기관 목록에서 위치와 동향을 확인해 주세요.</div>';
+      return;
+    }
+    map = L.map("map", { scrollWheelZoom: false, worldCopyJump: true, attributionControl: true })
+      .setView([22, 12], 2);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+      subdomains: "abcd", maxZoom: 9, minZoom: 1,
+      attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+    }).addTo(map);
+    layer = L.layerGroup().addTo(map);
+
+    var pts = [];
+    d.agencies.forEach(function (a) {
+      if (!a.geo || typeof a.geo.lat !== "number") return;
+      var ms = mapState(a);
+      var color = ms === "ok" ? "#15803D" : ms === "changed" ? "#D97706" : ms === "error" ? "#DC2626" : "#94A3B8";
+      var changed = stateOf(a) === "changed";
+      var m = L.circleMarker([a.geo.lat, a.geo.lon], {
+        radius: changed ? 8 : 6,
+        color: "#fff", weight: 2, fillColor: color, fillOpacity: 1,
+        opacity: 1
+      });
+      m.bindPopup(popupHTML(a), { minWidth: 220, maxWidth: 280 });
+      m.on("mouseover", function () { this.setStyle({ weight: 3 }); });
+      m.on("mouseout", function () { this.setStyle({ weight: 2 }); });
+      m.bindTooltip(a.acronym + " · " + a.country, { direction: "top", offset: [0, -6], opacity: .9 });
+      m.addTo(layer);
+      markers[a.id] = m;
+      pts.push([a.geo.lat, a.geo.lon]);
+    });
+
+    map.on("popupopen", function (e) {
+      var node = e.popup.getElement();
+      if (!node) return;
+      node.addEventListener("click", function (ev) {
+        var t = ev.target.closest("[data-goto]");
+        if (!t) return;
+        ev.preventDefault();
+        map.closePopup();
+        focusCard(t.getAttribute("data-goto"));
+      });
+    });
+
+    if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.25));
+    var noGeo = d.agencies.filter(function (a) { return !a.geo; }).length;
+    el("legendCount").textContent = pts.length + "개 기관 표시" + (noGeo ? " · " + noGeo + "개는 위치 미상" : "");
+    el("mapFit").addEventListener("click", function () {
+      if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.25));
+    });
+    window.addEventListener("resize", function () { if (map) map.invalidateSize(); });
+  }
+
+  function syncMap() {
+    if (!map) return;
+    DATA.agencies.forEach(function (a) {
+      var m = markers[a.id];
+      if (!m) return;
+      var visible = matches(a);
+      m.setStyle({ opacity: visible ? 1 : .18, fillOpacity: visible ? 1 : .12 });
+    });
+  }
+
+  /* ---------------- filters ---------------- */
   function renderChips() {
     var rows = DATA.agencies;
     var counts = { all: rows.length, changed: 0, ok: 0, error: 0 };
     rows.forEach(function (a) { counts[stateOf(a)]++; });
     var defs = [["all", "전체"], ["changed", "변경"], ["ok", "정상"], ["error", "확인 불가"]];
     el("stateChips").innerHTML = defs.map(function (d) {
-      return '<button class="chip" data-state="' + d[0] + '" aria-pressed="' + (state.status === d[0]) + '">' +
+      return '<button class="chip" type="button" data-state="' + d[0] + '" aria-pressed="' + (state.status === d[0]) + '">' +
         d[1] + '<span class="n">' + counts[d[0]] + "</span></button>";
     }).join("");
 
@@ -329,45 +582,107 @@
       var n = rows.filter(function (a) { return a.region === r; }).length;
       if (n) regions.push([r, n]);
     });
-    el("regionChips").innerHTML = '<button class="chip" data-region="all" aria-pressed="' + (state.region === "all") + '">전체 지역</button>' +
+    el("regionChips").innerHTML = '<button class="chip" type="button" data-region="all" aria-pressed="' + (state.region === "all") + '">전체 지역</button>' +
       regions.map(function (r) {
-        return '<button class="chip" data-region="' + esc(r[0]) + '" aria-pressed="' + (state.region === r[0]) + '">' + esc(r[0]) + '<span class="n">' + r[1] + "</span></button>";
+        return '<button class="chip" type="button" data-region="' + esc(r[0]) + '" aria-pressed="' + (state.region === r[0]) + '">' + esc(r[0]) + '<span class="n">' + r[1] + "</span></button>";
       }).join("");
   }
 
-  function visible() {
+  function matches(a) {
     var q = state.q.trim().toLowerCase();
+    if (state.status !== "all" && stateOf(a) !== state.status) return false;
+    if (state.region !== "all" && a.region !== state.region) return false;
+    if (!q) return true;
+    return [a.name_ko, a.name_en, a.acronym, a.former_acronym, a.country, a.role, a.field, (a.geo && a.geo.city) || ""]
+      .join(" ").toLowerCase().indexOf(q) >= 0;
+  }
+
+  function visible() {
     var order = { changed: 0, ok: 1, error: 2 };
-    return DATA.agencies.filter(function (a) {
-      if (state.status !== "all" && stateOf(a) !== state.status) return false;
-      if (state.region !== "all" && a.region !== state.region) return false;
-      if (!q) return true;
-      return [a.name_ko, a.name_en, a.acronym, a.former_acronym, a.country, a.role, a.field]
-        .join(" ").toLowerCase().indexOf(q) >= 0;
-    }).sort(function (x, y) { return order[stateOf(x)] - order[stateOf(y)]; });
+    return DATA.agencies.filter(matches).sort(function (x, y) {
+      return order[stateOf(x)] - order[stateOf(y)];
+    });
+  }
+
+  /* ---------------- cards ---------------- */
+  function updateItemHTML(item) {
+    var d = fmtDay(item.date);
+    var src = item.summary_src;
+    var sum = item.summary_ko || "";
+    var title = esc(item.title);
+    var link = item.url ? '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + title + ' <span aria-hidden="true">↗</span></a>' : title;
+    var sumHTML = "";
+    if (sum && src !== "auto") sumHTML = '<p class="s">' + esc(sum) + "</p>";
+    else if (sum && src === "auto") sumHTML = '<p class="s" style="color:#7C8A9C">원문 발췌 · ' + esc(sum.slice(0, 120)) + (sum.length > 120 ? "…" : "") + "</p>";
+    return "<li><span class=\"d\">" + (d || "—") + "</span><div><div class=\"t\">" + link + "</div>" + sumHTML + "</div></li>";
+  }
+
+  function trendHTML(a, compact) {
+    var u = updatesOf(a);
+    var items = itemsOf(a);
+    var manual = a.manual || [];
+    var out = "";
+
+    if (manual.length) {
+      out += '<div class="manual">';
+      manual.slice(0, compact ? 1 : 4).forEach(function (m) {
+        out += '<div class="who">담당자 확인' + (m.date ? ' <span style="font-weight:600;color:#94A3B8">' + esc(m.date) + "</span>" : "") + "</div>" +
+          "<p>" + esc(m.summary_ko) + (m.url ? ' <a href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">원문 ↗</a>' : "") + "</p>";
+      });
+      out += "</div>";
+    }
+
+    if (!u) {
+      out += '<p class="trend-main">' + esc(a.summary_ko || "공지·뉴스 페이지가 지정되지 않았습니다.") + "</p>";
+      out += tagsHTML(a);
+      return out;
+    }
+
+    if (u.error_ko && !items.length) {
+      out += '<p class="trend-fail">공지·뉴스 자동 확인 불가 · ' + esc(u.error_ko) + "</p>";
+      if (a.summary_ko) out += '<p class="trend-main" style="margin-top:8px">' + esc(a.summary_ko) + "</p>";
+      out += tagsHTML(a);
+      return out;
+    }
+
+    var label = a.summary_kind === "page" ? "기관 동향 메모" : "최근 동향";
+    out += '<div class="trend-h"><span class="lab' + (a.summary_kind === "page" ? " page" : "") + '">' + label + "</span>" +
+      (u.label ? '<span class="src">' + esc(u.label) + "</span>" : "") + "</div>";
+    if (a.summary_kind !== "item" && a.summary_ko) {
+      out += '<p class="trend-main">' + esc(a.summary_ko) + "</p>";
+    }
+    if (items.length) {
+      var show = compact ? items.slice(0, 2) : items.slice(0, 6);
+      out += '<ul class="updates">' + show.map(updateItemHTML).join("") + "</ul>";
+      if (compact && items.length > 2) {
+        out += '<div style="margin-top:8px"><button class="detail" type="button" data-detail="' + esc(a.id) + '">최근 소식 ' + items.length + "건 모두 보기 →</button></div>";
+      }
+    } else if (!a.summary_ko) {
+      out += '<p class="trend-main" style="color:#7C8A9C">이번 점검에서 새로 확인된 항목이 없습니다.</p>';
+    }
+    out += tagsHTML(a);
+    return out;
+  }
+
+  function tagsHTML(a) {
+    var tags = a.keywords || [];
+    if (!tags.length) return "";
+    return '<div class="tags">' + tags.slice(0, 5).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>";
   }
 
   function cardHTML(a) {
     var st = stateOf(a);
     var cls = "card" + (st === "changed" ? " changed" : "") + (st === "error" ? " failed" : "");
-    var summary = a.summary_ko
-      ? '<div class="summary"><span class="lbl">한국어 요약</span>' + esc(a.summary_ko) + "</div>"
-      : "";
     var diff = a.changed && a.excerpt
-      ? '<details class="diff"><summary>변경 발췌 보기</summary><div class="body">' + esc(a.excerpt) + "</div></details>"
-      : "";
-    var errText = a.access_note_ko || a.error_ko || a.error || "응답을 받지 못했습니다";
-    var err = st === "error"
-      ? '<div class="errbox">자동 확인 불가 · ' + esc(errText) +
-        (a.last_ok_at ? '<span class="lastok">마지막 정상 확인 ' + fmtTime(a.last_ok_at) + "</span>" : "") + "</div>"
+      ? '<details class="diff"><summary>본문 변경 발췌 보기</summary><div class="body">' + esc(a.excerpt) + "</div></details>"
       : "";
     var watch = (a.watch && a.watch.length) ? '<p class="watch">감시 항목 · ' + a.watch.map(esc).join(" · ") + "</p>" : "";
-    var fetchNote = a.fetch_note_ko ? '<p class="fetchnote">' + esc(a.fetch_note_ko) + "</p>" : "";
     var alt = a.alt_url
       ? '<a class="alt" href="' + esc(a.alt_url) + '" target="_blank" rel="noopener noreferrer">' + esc(a.alt_label || "관련 페이지") + ' <span aria-hidden="true">↗</span></a>'
       : "";
     var acronymLine = esc(a.acronym) + (a.former_acronym ? " (구 " + esc(a.former_acronym) + ")" : "");
-    return '<article class="' + cls + '">' +
+    var u = updatesOf(a) || {};
+    return '<article class="' + cls + '" id="card-' + esc(a.id) + '">' +
       '<div class="card-top">' +
         '<span class="country">' + esc(a.country) + "</span>" +
         '<span class="region">' + (a.region !== a.country ? esc(a.region) : "") + "</span>" +
@@ -375,12 +690,19 @@
       "</div>" +
       "<h3>" + esc(a.name_ko) + "</h3>" +
       '<p class="en">' + acronymLine + " · " + esc(a.name_en) + "</p>" +
-      '<div class="badges"><span class="badge role">' + esc(a.role) + '</span><span class="badge">' + esc(a.field) + "</span></div>" +
+      '<div class="badges"><span class="badge role">' + esc(a.role) + '</span><span class="badge">' + esc(a.field) + "</span>" +
+      (a.geo && a.geo.city ? '<span class="badge">' + esc(a.geo.city) + "</span>" : "") + "</div>" +
       '<p class="note">' + esc(a.note_ko) + "</p>" +
-      summary + diff + err + watch + fetchNote +
+      '<div class="trend">' + trendHTML(a, true) + "</div>" +
+      diff +
+      watch +
       '<div class="card-foot">' +
-        '<span class="checked">점검 ' + fmtTime(a.checked_at) + (a.last_changed_at && st !== "changed" ? " · 최근 변경 " + fmtTime(a.last_changed_at) : "") + "</span>" +
-        '<a class="visit" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">공식 사이트 <span aria-hidden="true">↗</span></a>' +
+        '<span class="checked">점검 ' + fmtTime(a.checked_at) + "</span>" +
+        '<div class="foot-links">' +
+          '<button class="detail" type="button" data-detail="' + esc(a.id) + '">자세히</button>' +
+          (u.url ? '<a class="visit" href="' + esc(u.url) + '" target="_blank" rel="noopener noreferrer">공지·뉴스 ↗</a>' : "") +
+          '<a class="visit" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">공식 사이트 ↗</a>' +
+        "</div>" +
       "</div>" +
       (alt ? '<div class="card-alt">' + alt + "</div>" : "") +
     "</article>";
@@ -388,6 +710,7 @@
 
   function renderGrid() {
     var rows = visible();
+    syncMap();
     if (!rows.length) {
       el("grid").innerHTML = '<div class="empty" style="grid-column:1/-1">조건에 맞는 기관이 없습니다.</div>';
       return;
@@ -395,6 +718,105 @@
     el("grid").innerHTML = rows.map(cardHTML).join("");
   }
 
+  function focusCard(id) {
+    state.status = "all"; state.region = "all"; state.q = "";
+    el("q").value = "";
+    renderChips(); renderGrid();
+    var node = document.getElementById("card-" + id);
+    if (!node) return;
+    node.scrollIntoView({ behavior: "smooth", block: "center" });
+    node.style.transition = "box-shadow .3s";
+    node.style.boxShadow = "0 0 0 3px rgba(15,118,110,.35), 0 12px 30px -12px rgba(15,23,42,.25)";
+    setTimeout(function () { node.style.boxShadow = ""; }, 2200);
+  }
+
+  /* ---------------- detail ---------------- */
+  function openDetail(id) {
+    var a = DATA.agencies.filter(function (x) { return x.id === id; })[0];
+    if (!a) return;
+    var u = updatesOf(a);
+    var meta = [a.acronym, a.country, a.region].filter(Boolean).join(" · ");
+    el("detailTitle").textContent = a.name_ko;
+    el("detailMeta").textContent = meta;
+    var body = "";
+    body += '<h4>기관 정보</h4><dl class="kv">' +
+      "<dt>영문명</dt><dd>" + esc(a.name_en) + "</dd>" +
+      "<dt>소재</dt><dd>" + esc(a.country) + (a.geo && a.geo.city ? " · " + esc(a.geo.city) : "") + "</dd>" +
+      "<dt>역할</dt><dd>" + esc(a.role) + " · " + esc(a.field) + "</dd>" +
+      "<dt>감시 항목</dt><dd>" + (a.watch || []).map(esc).join(" · ") + "</dd>" +
+      "<dt>점검 상태</dt><dd>" + stateLabel(a) + (a.checked_at ? " · " + fmtTime(a.checked_at) : "") + "</dd>" +
+      "</dl>";
+    body += '<div class="modal-links"><a class="btn" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">공식 사이트</a>' +
+      (u && u.url ? '<a class="btn" href="' + esc(u.url) + '" target="_blank" rel="noopener noreferrer">' + esc(u.label || "공지·뉴스") + "</a>" : "") +
+      (a.alt_url ? '<a class="btn" href="' + esc(a.alt_url) + '" target="_blank" rel="noopener noreferrer">' + esc(a.alt_label || "관련 페이지") + "</a>" : "") +
+      '<button class="btn primary" type="button" data-manual="' + esc(a.id) + '">확인 내용 반영</button></div>';
+    body += "<h4>기관 설명</h4><p style=\"margin:0;font-size:13px;color:#334155;line-height:1.7\">" + esc(a.note_ko) + "</p>";
+
+    if (u) {
+      body += "<h4>" + esc(u.label || "공지·뉴스") + "</h4>";
+      if (a.summary_ko) body += '<p style="margin:0 0 12px;font-size:13px;color:#334155;line-height:1.7">' + esc(a.summary_ko) + "</p>";
+      if (u.error_ko) body += '<p class="trend-fail" style="margin:0 0 10px">자동 확인 불가 · ' + esc(u.error_ko) + "</p>";
+      var items = itemsOf(a);
+      body += items.length
+        ? '<ul class="updates" style="gap:10px">' + items.map(function (i) {
+            var d = fmtDay(i.date);
+            var link = i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer">' + esc(i.title) + " ↗</a>" : esc(i.title);
+            var sum = i.summary_ko && i.summary_src !== "auto"
+              ? '<p class="s">' + esc(i.summary_ko) + "</p>"
+              : (i.summary_ko ? '<p class="s" style="color:#7C8A9C">원문 발췌 · ' + esc(i.summary_ko) + "</p>" : "");
+            return '<li><span class="d">' + (d || "—") + '</span><div><div class="t">' + link + "</div>" + sum + "</div></li>";
+          }).join("") + "</ul>"
+        : '<p style="margin:0;font-size:12.5px;color:#7C8A9C">수집된 최근 항목이 없습니다. 공지·뉴스 페이지를 직접 확인해 주세요.</p>';
+    }
+
+    if ((a.manual || []).length) {
+      body += "<h4>담당자 확인 기록</h4>";
+      body += a.manual.map(function (m) {
+        return '<div class="manual" style="margin-bottom:10px"><div class="who">' + esc(m.source || "담당자 확인") +
+          (m.date ? ' <span style="font-weight:600;color:#94A3B8">' + esc(m.date) + "</span>" : "") + "</div><p>" + esc(m.summary_ko) +
+          (m.url ? ' <a href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">원문 ↗</a>' : "") + "</p></div>";
+      }).join("");
+    }
+
+    if (a.manual_hint_ko) {
+      body += "<h4>직접 확인 안내</h4><p style=\"margin:0;font-size:12.5px;color:#9A3412;line-height:1.7\">" + esc(a.manual_hint_ko) + "</p>";
+    }
+    el("detailBody").innerHTML = body;
+    showModal("detailModal");
+  }
+
+  /* ---------------- manual entry ---------------- */
+  function openManual(id) {
+    var a = DATA.agencies.filter(function (x) { return x.id === id; })[0];
+    if (!a) return;
+    el("manualTitle").textContent = "확인 내용 반영 · " + a.name_ko;
+    el("manualMeta").textContent = "직접 확인한 내용을 남기면 다음 점검 때 이 기관 카드에 ‘담당자 확인’으로 표시됩니다.";
+    el("mDate").value = new Date().toISOString().slice(0, 10);
+    el("mTitle").value = "";
+    el("mSummary").value = "";
+    el("mUrl").value = (updatesOf(a) && updatesOf(a).url) || a.url;
+    el("mJson").textContent = buildManualJSON(a.id);
+    el("mOpen").href = el("mUrl").value;
+    showModal("manualModal");
+    el("manualModal").setAttribute("data-agency", a.id);
+  }
+
+  function buildManualJSON(id) {
+    var payload = {
+      agency_id: id,
+      entries: [{
+        date: el("mDate").value || "",
+        title: el("mTitle").value || "",
+        summary_ko: el("mSummary").value || "",
+        url: el("mUrl").value || "",
+        source: "담당자 확인",
+        added_at: new Date().toISOString().slice(0, 16) + ":00+09:00"
+      }]
+    };
+    return "// data/manual/" + id + ".json 에 추가할 내용\n" + JSON.stringify(payload, null, 2);
+  }
+
+  /* ---------------- changes ---------------- */
   function renderChanges(changes) {
     var box = el("changelog");
     if (!changes || !changes.length) {
@@ -403,33 +825,65 @@
     }
     box.innerHTML = changes.map(function (c) {
       var what = c.summary_ko || c.excerpt || "본문 변경이 감지되었습니다.";
+      var kind = c.kind === "news"
+        ? '<span class="k">새 소식</span>'
+        : (c.kind === "page" ? '<span class="k" style="background:#F1F5F9;color:#475569;border-color:#E2E8F0">본문 변경</span>' : "");
+      var when = c.date ? c.date : fmtTime(c.checked_at);
       return '<div class="row">' +
-        '<div class="when">' + fmtTime(c.checked_at) + "</div>" +
+        '<div class="when">' + esc(when) + "</div>" +
         '<div class="who">' + esc(c.name_ko) + "<small>" + esc(c.acronym) + " · " + esc(c.country) + "</small></div>" +
-        '<div class="what">' + esc(what) + "</div>" +
+        '<div class="what">' + kind + esc(what) + "</div>" +
       "</div>";
     }).join("");
   }
 
+  /* ---------------- limits ---------------- */
   function renderLimits(d) {
     var blocked = d.agencies.filter(function (a) { return a.blocked; });
     var failed = d.agencies.filter(function (a) { return a.state !== "ok" && !a.blocked; });
+    var newsFail = d.agencies.filter(function (a) { var u = updatesOf(a); return u && u.error_ko; });
+    var manual = d.agencies.filter(function (a) { return (a.manual || []).length; });
     var bits = [];
     bits.push("<b>점검 방식의 한계</b>");
     bits.push("<ul>");
-    bits.push("<li>일부 기관은 자동 접속에 보안 검증을 요구하여, 본문을 받지 못하면 ‘확인 불가’로 표시됩니다. 이 경우 링크된 공식 사이트에서 직접 확인해야 합니다.</li>");
+    bits.push("<li>일부 기관은 자동 접속에 보안 검증을 요구합니다. 본문을 받지 못하면 ‘확인 불가’로 표시되며, 링크된 공식 사이트에서 직접 확인해야 합니다.</li>");
     bits.push("<li>해외 접속을 차단하거나 주소가 변경된 기관은 자동 점검 대상에서 제외될 수 있습니다.</li>");
-    bits.push("<li>변경 ‘감지’는 담당자 확인을 돕는 신호이며, 인증 기준 변경 여부의 최종 판정은 사람이 합니다.</li>");
+    bits.push("<li>변경 ‘감지’와 한국어 요약은 담당자 확인을 돕는 신호입니다. 인증 기준 변경 여부의 최종 판정은 사람이 합니다.</li>");
+    bits.push("<li>새로 올라온 항목의 자동 요약이 없을 때는 원문 발췌로 표시합니다.</li>");
     bits.push("</ul>");
     if (blocked.length) {
-      bits.push('<div style="margin-top:12px"><b>현재 자동 확인이 어려운 기관(' + blocked.length + ")</b> · " +
+      bits.push('<div style="margin-top:12px"><b>접속이 제한된 기관(' + blocked.length + ")</b> · " +
         blocked.map(function (a) { return esc(a.acronym); }).join(", ") + " — 공식 사이트에서 직접 확인해 주세요.</div>");
+    }
+    if (newsFail.length) {
+      bits.push('<div style="margin-top:6px"><b>공지·뉴스 자동 확인이 어려운 기관(' + newsFail.length + ")</b> · " +
+        newsFail.map(function (a) { return esc(a.acronym); }).join(", ") + " — 카드의 ‘확인 내용 반영’으로 직접 확인한 내용을 남길 수 있습니다.</div>");
     }
     if (failed.length) {
       bits.push('<div style="margin-top:6px"><b>이번 점검에서 응답을 받지 못한 기관(' + failed.length + ")</b> · " +
         failed.map(function (a) { return esc(a.acronym); }).join(", ") + " — 접속 시간 초과 또는 주소 변경 여부를 확인 중입니다.</div>");
     }
+    if (manual.length) {
+      bits.push('<div style="margin-top:6px"><b>담당자 확인 기록이 있는 기관(' + manual.length + ")</b> · " +
+        manual.map(function (a) { return esc(a.acronym); }).join(", ") + "</div>");
+    }
     el("limits").innerHTML = bits.join("");
+  }
+
+  /* ---------------- modal plumbing ---------------- */
+  function showModal(id) {
+    var m = el(id);
+    m.classList.add("show");
+    m.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function hideModals() {
+    ["detailModal", "manualModal"].forEach(function (id) {
+      var m = el(id);
+      m.classList.remove("show");
+      m.setAttribute("aria-hidden", "true");
+    });
+    document.body.style.overflow = "";
   }
 
   function bind() {
@@ -438,10 +892,40 @@
       var s = e.target.closest("[data-state]");
       if (s) { state.status = s.getAttribute("data-state"); renderChips(); renderGrid(); return; }
       var r = e.target.closest("[data-region]");
-      if (r) { state.region = r.getAttribute("data-region"); renderChips(); renderGrid(); }
+      if (r) { state.region = r.getAttribute("data-region"); renderChips(); renderGrid(); return; }
+      var d = e.target.closest("[data-detail]");
+      if (d) { openDetail(d.getAttribute("data-detail")); return; }
+      var mu = e.target.closest("[data-manual]");
+      if (mu) { openManual(mu.getAttribute("data-manual")); return; }
+      if (e.target.closest("[data-close]")) { hideModals(); return; }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideModals(); });
+    ["mDate", "mTitle", "mSummary", "mUrl"].forEach(function (id) {
+      el(id).addEventListener("input", function () {
+        var modal = el("manualModal");
+        el("mJson").textContent = buildManualJSON(modal.getAttribute("data-agency") || "");
+        if (id === "mUrl") el("mOpen").href = el("mUrl").value || "#";
+      });
+    });
+    el("mCopy").addEventListener("click", function () {
+      var text = el("mJson").textContent;
+      var done = function () {
+        var b = el("mCopy"); var old = b.textContent;
+        b.textContent = "복사됨"; setTimeout(function () { b.textContent = old; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+      } else { fallbackCopy(text, done); }
     });
   }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { /* noop */ }
+    document.body.removeChild(ta);
+  }
 
+  /* ---------------- boot ---------------- */
   function boot(d, changes) {
     DATA = d;
     el("lastRun").textContent = fmtTime(d.generated_at) + " (KST)";
@@ -455,6 +939,7 @@
       }).join("");
     }
     renderStats(d);
+    buildMap(d);
     renderChips();
     renderGrid();
     renderChanges(changes);
@@ -466,6 +951,7 @@
     el("lastRun").textContent = "데이터 없음";
     el("grid").innerHTML = '<div class="empty" style="grid-column:1/-1">' + esc(msg) + "</div>";
     el("stats").innerHTML = "";
+    el("map").innerHTML = '<div class="empty" style="padding:40px 18px">지도를 불러오지 못했습니다.</div>';
   }
 
   Promise.all([
