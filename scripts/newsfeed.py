@@ -220,7 +220,7 @@ def _normalize_items(items, base, exclude, min_title=12):
             "snippet": _clean(it.get("snippet", ""))[:400],
         })
     # 신청 기한·행사 예정일을 게시일로 잘못 읽은 경우가 있어, 훨씬 앞선 날짜는 버린다.
-    limit = (date.today() + timedelta(days=14)).isoformat()
+    limit = (date.today() + timedelta(days=1)).isoformat()
     for item in out:
         if item.get("date") and item["date"] > limit:
             item["date"] = None
