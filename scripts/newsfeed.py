@@ -59,6 +59,8 @@ JUNK_TITLE = re.compile(
     r"|terms|login|log in|donate|home|about us|follow us|share|download|back to|next|previous"
     r"|검색|로그인|회원가입|더보기|목록|이전|다음|홈|전체보기)\b"
 )
+# 목록이 제목 뒤에 붙여 주는 첨부 파일 크기·신청 기한 조각("(1.01 MB) 12th Dec 2026 तक …")
+FILE_TAIL = re.compile(r"\s*\(\s*\d+(?:\.\d+)?\s*(?:MB|KB|kB|GB)\s*\).*$")
 
 
 def _clean(text: str) -> str:
@@ -145,6 +147,7 @@ def clean_title(text: str) -> str:
             t = t[: m.start()].strip(" -–|:·(")
             break
     t = re.sub(r"\s+", " ", t).strip(" -–|:·")
+    t = FILE_TAIL.sub("", t).strip(" -–|:·")
     return t[:200]
 
 
@@ -216,6 +219,11 @@ def _normalize_items(items, base, exclude, min_title=12):
             "date": it.get("date") or parse_date(title),
             "snippet": _clean(it.get("snippet", ""))[:400],
         })
+    # 신청 기한·행사 예정일을 게시일로 잘못 읽은 경우가 있어, 훨씬 앞선 날짜는 버린다.
+    limit = (date.today() + timedelta(days=14)).isoformat()
+    for item in out:
+        if item.get("date") and item["date"] > limit:
+            item["date"] = None
     dated = [i for i in out if i["date"]]
     if dated and len(dated) >= max(2, len(out) // 2):
         out.sort(key=lambda i: i["date"] or "0000", reverse=True)
