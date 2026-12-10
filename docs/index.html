@@ -100,6 +100,7 @@
   .popup-links{display:flex; gap:10px; font-size:11.5px; flex-wrap:wrap}
   .leaflet-container{font-family:inherit}
   .leaflet-container a{color:var(--teal)}
+  .leaflet-tile{filter:brightness(1.06) contrast(.94)}
 
   /* controls */
   .controls{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:30px 0 14px}
@@ -509,7 +510,7 @@
     }
     map = L.map("map", {
       scrollWheelZoom: false, minZoom: 1, maxZoom: 7, zoomControl: true,
-      maxBounds: [[-72, -200], [88, 200]], maxBoundsViscosity: 1.0,
+      maxBounds: [[-72, -186], [88, 186]], maxBoundsViscosity: 1.0,
       attributionControl: true
     }).setView([24, 10], 2);
     map.attributionControl.setPrefix(false);
@@ -523,7 +524,7 @@
       var color = ms === "ok" ? "#15803D" : ms === "changed" ? "#D97706" : ms === "error" ? "#DC2626" : "#94A3B8";
       var changed = stateOf(a) === "changed";
       var m = L.circleMarker([a.geo.lat, a.geo.lon], {
-        radius: changed ? 8 : 6,
+        radius: changed ? 8 : 7,
         color: "#fff", weight: 2, fillColor: color, fillOpacity: 1,
         opacity: 1
       });
