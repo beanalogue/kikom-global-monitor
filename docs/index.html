@@ -73,6 +73,35 @@
   .stat .s{font-size:11px; color:var(--muted); margin-top:2px}
   .stat.is-changed .v{color:var(--amber)} .stat.is-error .v{color:var(--red)} .stat.is-ok .v{color:var(--teal)}
 
+  /* timeline */
+  .t-block{margin:26px 0 6px}
+  .t-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden}
+  .t-head{display:flex; align-items:flex-start; gap:12px; padding:16px 18px 12px; flex-wrap:wrap; border-bottom:1px solid #F1F5F9}
+  .t-head h2{margin:0; font-size:17px; font-weight:750; letter-spacing:-.02em}
+  .t-head p{margin:3px 0 0; font-size:12.5px; color:var(--muted)}
+  .t-head .t-tools{margin-left:auto; display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+  .t-list{list-style:none; margin:0; padding:6px 0}
+  .t-item{display:grid; grid-template-columns:74px minmax(0,1fr); gap:12px; padding:11px 18px; border-bottom:1px solid #F6F8FA; align-items:start}
+  .t-item:last-child{border-bottom:none}
+  .t-date{font-size:11.5px; color:var(--muted); font-variant-numeric:tabular-nums; padding-top:2px; letter-spacing:-.01em}
+  .t-date b{display:block; font-size:12px; color:#334155; font-weight:700}
+  .t-body{min-width:0}
+  .t-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:2px}
+  .t-agency{font-size:12px; font-weight:750; color:var(--teal-dark); background:var(--teal-50); border:1px solid var(--teal-100); padding:1px 8px; border-radius:999px}
+  .t-tag{font-size:10.5px; font-weight:650; color:#475569; background:#F1F5F9; border:1px solid #E2E8F0; padding:1px 7px; border-radius:999px}
+  .t-new{font-size:10px; font-weight:800; color:#B45309; background:var(--amber-bg); border:1px solid var(--amber-line); padding:1px 6px; border-radius:5px; letter-spacing:.02em}
+  .t-title{margin:0; font-size:13.5px; font-weight:650; line-height:1.5; color:#1E293B; overflow-wrap:anywhere}
+  .t-title a{color:inherit; text-decoration:none}
+  .t-title a:hover{color:var(--teal); text-decoration:underline}
+  .t-sum{margin:2px 0 0; font-size:12.3px; color:#5A6B7F; line-height:1.55; overflow-wrap:anywhere}
+  .t-more{padding:10px 18px 14px; text-align:center}
+
+  /* facts */
+  .facts{display:grid; grid-template-columns:1fr; gap:3px; margin:11px 0 8px; padding:11px 13px; background:#FBFCFD; border:1px solid #E8EEF4; border-radius:10px}
+  .fact{display:grid; grid-template-columns:62px minmax(0,1fr); gap:8px; font-size:12.2px; line-height:1.55}
+  .fact dt{color:var(--muted); font-weight:650}
+  .fact dd{margin:0; color:#334155; overflow-wrap:anywhere}
+
   /* map */
   .map-block{margin:26px 0 8px}
   .map-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden}
@@ -87,11 +116,12 @@
   .btn:hover{border-color:#CBD5E1; color:var(--ink)}
   .btn.primary{background:var(--teal); border-color:var(--teal); color:#fff}
   .btn.primary:hover{background:var(--teal-dark); border-color:var(--teal-dark); color:#fff}
+  .btn.ghost{background:transparent}
   #map{height:390px; background:#F4F7FA; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
   .legend{display:flex; gap:14px; flex-wrap:wrap; padding:11px 18px 14px; font-size:11.5px; color:var(--muted); align-items:center}
   .legend span{display:inline-flex; align-items:center; gap:6px}
-  .key{width:9px; height:9px; border-radius:50%; display:inline-block; border:2px solid #fff; box-shadow:0 0 0 1px rgba(15,23,42,.14)}
-  .key.ok{background:#15803D} .key.changed{background:#D97706} .key.error{background:#DC2626} .key.blocked{background:#94A3B8}
+  .key{width:10px; height:10px; border-radius:50%; display:inline-block; border:2px solid #fff; box-shadow:0 0 0 1px rgba(15,23,42,.14)}
+  .key.active{background:#047857} .key.quiet{background:#94A3B8} .key.check{background:#EA580C}
   .map-note{padding:0 18px 14px; font-size:11px; color:#94A3B8}
   .leaflet-popup-content{margin:12px 14px; font-family:inherit}
   .popup-name{font-weight:750; font-size:13.5px; letter-spacing:-.01em; margin-bottom:2px}
@@ -103,7 +133,7 @@
   .leaflet-tile{filter:brightness(1.06) contrast(.94)}
 
   /* controls */
-  .controls{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:30px 0 14px}
+  .controls{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:30px 0 6px}
   .search{position:relative; flex:1 1 240px; max-width:320px}
   .search input{width:100%; padding:10px 12px 10px 34px; border-radius:10px; border:1px solid var(--line); background:#fff; font:inherit; font-size:13.5px; color:var(--ink)}
   .search input:focus{outline:2px solid var(--teal-100); border-color:var(--teal); outline-offset:0}
@@ -116,6 +146,17 @@
   .chip:hover{border-color:#CBD5E1; color:var(--ink)}
   .chip[aria-pressed="true"]{background:var(--teal); border-color:var(--teal); color:#fff}
   .chip .n{opacity:.65; font-weight:600; margin-left:3px; font-size:11px}
+  .filter-row{display:flex; gap:8px 14px; align-items:center; flex-wrap:wrap; margin:10px 0 4px}
+  .filter-row .lab{font-size:11.5px; font-weight:700; color:var(--muted); letter-spacing:.02em; flex:none}
+  .export-row{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:14px 0 14px}
+  .export-row .count{font-size:12px; color:var(--muted); margin-left:2px}
+  .export-row .spacer{flex:1}
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(12px);
+    background:#0F172A; color:#fff; font-size:12.5px; font-weight:600; padding:9px 16px; border-radius:10px;
+    opacity:0; pointer-events:none; transition:.2s; z-index:200; box-shadow:0 12px 30px -12px rgba(15,23,42,.5);
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
 
   /* grid */
   .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:14px; margin-bottom:8px}
@@ -127,16 +168,17 @@
   .card-top{display:flex; align-items:center; gap:8px; margin-bottom:9px; flex-wrap:wrap}
   .country{font-size:11.5px; font-weight:700; color:var(--teal-dark); background:var(--teal-50); border:1px solid var(--teal-100); padding:3px 8px; border-radius:6px; white-space:nowrap}
   .region{font-size:11.5px; color:var(--muted)}
+  .topic{font-size:11px; font-weight:700; color:#475569; background:#F1F5F9; border:1px solid #E2E8F0; padding:2px 7px; border-radius:6px; white-space:nowrap}
   .state{margin-left:auto; font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; white-space:nowrap; border:1px solid transparent}
   .state.ok{color:var(--green); background:var(--green-bg); border-color:var(--green-line)}
   .state.changed{color:var(--amber); background:var(--amber-bg); border-color:var(--amber-line)}
   .state.error{color:var(--red); background:var(--red-bg); border-color:var(--red-line)}
   .card h3{margin:0; font-size:16.5px; font-weight:750; letter-spacing:-.02em; line-height:1.35}
   .en{margin:3px 0 0; font-size:11.5px; color:var(--muted); line-height:1.45; word-break:normal; overflow-wrap:anywhere}
-  .badges{display:flex; gap:6px; flex-wrap:wrap; margin:10px 0 8px}
+  .badges{display:flex; gap:6px; flex-wrap:wrap; margin:10px 0 4px}
   .badge{font-size:11px; font-weight:650; padding:3px 8px; border-radius:6px; background:#F1F5F9; color:#475569; border:1px solid #E2E8F0}
   .badge.role{background:var(--teal-50); color:var(--teal-dark); border-color:var(--teal-100)}
-  .note{margin:0; font-size:12.5px; color:#475569; line-height:1.65}
+  .note{margin:8px 0 0; font-size:12.5px; color:#475569; line-height:1.65}
 
   /* trend block */
   .trend{margin:12px -4px 0; padding:12px 14px 11px; background:#FBFDFE; border:1px solid #E6EEF4; border-radius:11px}
@@ -223,7 +265,7 @@
   .modal-body{padding:18px 22px 22px}
   .modal-body h4{font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin:18px 0 8px}
   .modal-body h4:first-child{margin-top:0}
-  .kv{display:grid; grid-template-columns:96px 1fr; gap:6px 12px; font-size:12.5px}
+  .kv{display:grid; grid-template-columns:88px 1fr; gap:6px 12px; font-size:12.5px}
   .kv dt{color:var(--muted)} .kv dd{margin:0; color:#334155}
   .modal-links{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
   .modal-links a,.modal-links button{font-size:12.5px}
@@ -255,6 +297,9 @@
     #map{height:320px}
     .updates li{grid-template-columns:50px 1fr}
     .kv{grid-template-columns:84px 1fr}
+    .t-item{grid-template-columns:58px minmax(0,1fr); padding:10px 14px; gap:8px}
+    .t-head,.t-more{padding-left:14px; padding-right:14px}
+    .fact{grid-template-columns:56px minmax(0,1fr); font-size:11.8px}
   }
 </style>
 </head>
@@ -290,12 +335,28 @@
 
   <section class="stats" id="stats" aria-label="요약 지표"></section>
 
+  <section class="t-block" id="timelineBlock">
+    <div class="t-card">
+      <div class="t-head">
+        <div>
+          <h2>최근 기관별 주요 동향</h2>
+          <p>기관이 게시한 공지·뉴스와 담당자 확인 기록을 날짜 순으로 모았습니다. 항목을 누르면 원문이 열립니다.</p>
+        </div>
+        <div class="t-tools">
+          <span class="pill" id="timelineCount">—</span>
+        </div>
+      </div>
+      <ul class="t-list" id="timelineList"></ul>
+      <div class="t-more"><button class="btn" type="button" id="timelineMore" hidden></button></div>
+    </div>
+  </section>
+
   <section class="map-block">
     <div class="map-card">
       <div class="map-head">
         <div>
           <h2>기관 소재와 최근 동향</h2>
-          <p>핀을 누르면 기관의 최근 소식 요약과 공식 링크가 열립니다. 핀 색은 이번 점검 상태입니다.</p>
+          <p>핀을 누르면 기관의 최근 소식 요약과 공식 링크가 열립니다. 핀 색은 이번 점검에서 확인된 동향 상태입니다.</p>
         </div>
         <div class="map-tools">
           <button class="btn" id="mapFit" type="button">지도 전체 보기</button>
@@ -303,13 +364,12 @@
       </div>
       <div id="map" role="application" aria-label="세계 지도에 표시된 평가인증기관"></div>
       <div class="legend">
-        <span><i class="key ok"></i>정상 확인</span>
-        <span><i class="key changed"></i>변경 감지</span>
-        <span><i class="key error"></i>확인 불가</span>
-        <span><i class="key blocked"></i>자동 확인 제한</span>
+        <span><i class="key active"></i>최근 소식·변경 있음 <b id="lgActive" style="font-weight:700;color:#334155"></b></span>
+        <span><i class="key quiet"></i>정적·변동 없음 <b id="lgQuiet" style="font-weight:700;color:#334155"></b></span>
+        <span><i class="key check"></i>직접 확인 필요 <b id="lgCheck" style="font-weight:700;color:#334155"></b></span>
         <span id="legendCount" style="margin-left:auto"></span>
       </div>
-      <p class="map-note" id="mapNote">표시 위치는 기관이 밝힌 소재 도시를 기준으로 하며, 소재지가 확인되지 않은 기관은 국가 단위로 표시합니다.</p>
+      <p class="map-note" id="mapNote">표시 위치는 기관이 밝힌 소재 도시를 기준으로 하며, 소재지가 확인되지 않은 기관은 국가 단위로 표시합니다. ‘최근 소식’은 최근 180일 안에 게시된 항목이 있거나 이번 점검에서 변경이 확인된 경우입니다.</p>
     </div>
   </section>
 
@@ -320,6 +380,17 @@
     </div>
     <div class="chips" id="stateChips" role="group" aria-label="상태 필터"></div>
     <div class="chips" id="regionChips" role="group" aria-label="지역 필터"></div>
+  </div>
+  <div class="filter-row">
+    <span class="lab">주제</span>
+    <div class="chips" id="topicChips" role="group" aria-label="주제 필터"></div>
+  </div>
+
+  <div class="export-row">
+    <span class="count" id="resultCount">—</span>
+    <span class="spacer"></span>
+    <button class="btn" type="button" id="copyMd">표 복사 (Markdown)</button>
+    <button class="btn" type="button" id="downloadCsv">CSV 다운로드</button>
   </div>
 
   <div class="grid" id="grid"></div>
@@ -337,7 +408,7 @@
       <div class="m-card">
         <div class="num">STEP 1</div>
         <h3>공식 페이지와 공지 확인</h3>
-        <p>각 기관의 공식 홈페이지와 함께 뉴스·공지·기준(News / Notice / Standards) 페이지를 확인해 최근 항목을 수집합니다. 화면을 스크립트로 구성하는 기관은 실제 표시되는 내용을 기준으로 읽습니다.</p>
+        <p>각 기관의 공식 홈페이지와 함께 뉴스·공지·기준(News / Notice / Standards) 페이지를 확인해 최근 항목을 수집합니다. 화면을 스크립트로 구성하는 기관은 브라우저로 실제 표시되는 내용을 읽습니다.</p>
       </div>
       <div class="m-card">
         <div class="num">STEP 2</div>
@@ -347,7 +418,7 @@
       <div class="m-card">
         <div class="num">STEP 3</div>
         <h3>요약·기록</h3>
-        <p>최근 항목은 한국어 1~2문장으로 요약해 카드에 붙입니다. 자동 요약이 어려운 항목은 원문 발췌로 표시하고, 담당자가 직접 확인한 내용은 카드에 함께 남깁니다.</p>
+        <p>최근 항목은 한국어 1~2문장으로 요약하고 주제(인증기준·편람 / 면허·규제 / 학술·국제회의 / 일반·기타)를 붙입니다. 담당자가 직접 확인한 내용은 카드에 함께 남깁니다.</p>
       </div>
     </div>
     <div class="limits" id="limits"></div>
@@ -409,22 +480,30 @@
         <label for="mUrl">원문 링크(선택)</label>
         <input id="mUrl" type="url" placeholder="https://" />
       </div>
-      <p class="hint">아래 내용을 복사해 담당자에게 전달하면 해당 기관 카드의 ‘담당자 확인’으로 반영됩니다.</p>
+      <p class="hint">입력한 내용은 아래 기록으로 만들 수 있습니다. 복사해 담당자에게 전달하거나, 기록 저장소에 바로 남겨 다음 점검 때 이 기관 카드에 ‘담당자 확인’으로 반영되게 하세요.</p>
       <pre class="json" id="mJson"></pre>
       <div class="modal-actions">
-        <button class="btn primary" type="button" id="mCopy">복사</button>
-        <a class="btn" id="mOpen" href="#" target="_blank" rel="noopener noreferrer">원문 열기</a>
+        <button class="btn primary" type="button" id="mCopy">기록 복사</button>
+        <a class="btn" id="mIssue" href="#" target="_blank" rel="noopener noreferrer">기록 저장소에 남기기</a>
+        <a class="btn ghost" id="mOpen" href="#" target="_blank" rel="noopener noreferrer">원문 열기</a>
       </div>
     </div>
   </div>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function () {
   "use strict";
 
-  var state = { status: "all", region: "all", q: "" };
+  var REPO = "beanalogue/kikom-global-monitor";
+  var TOPICS = ["인증기준·편람", "면허·규제", "학술·국제회의", "일반·기타"];
+  var RECENT_DAYS = 180;
+  var TIMELINE_PAGE = 8;
+
+  var state = { status: "all", region: "all", topic: "all", q: "", timelineAll: false };
   var DATA = null;
   var map = null, layer = null, markers = {};
 
@@ -436,23 +515,23 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  function pad(n) { return String(n).padStart(2, "0"); }
   function fmtTime(iso) {
     if (!iso) return "—";
     var d = new Date(iso);
     if (isNaN(d)) return iso;
-    var p = function (n) { return String(n).padStart(2, "0"); };
-    return d.getFullYear() + "." + p(d.getMonth() + 1) + "." + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+    return d.getFullYear() + "." + pad(d.getMonth() + 1) + "." + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
   }
   function localDate() {
-    var d = new Date(), p = function (n) { return String(n).padStart(2, "0"); };
-    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+    var d = new Date();
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
   }
   function localStamp() {
-    var d = new Date(), p = function (n) { return String(n).padStart(2, "0"); };
+    var d = new Date();
     var off = -d.getTimezoneOffset() / 60;
     var sign = off >= 0 ? "+" : "-";
-    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) +
-      "T" + p(d.getHours()) + ":" + p(d.getMinutes()) + ":00" + sign + p(Math.abs(off)) + ":00";
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) +
+      "T" + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":00" + sign + pad(Math.abs(off)) + ":00";
   }
   function fmtDay(iso) {
     if (!iso) return "";
@@ -460,15 +539,47 @@
     if (m) return m[2] + "." + m[3];
     return "";
   }
+  function daysAgo(iso) {
+    if (!iso) return null;
+    var d = new Date(iso + (iso.length === 10 ? "T00:00:00" : ""));
+    if (isNaN(d)) return null;
+    return Math.floor((Date.now() - d.getTime()) / 86400000);
+  }
+  function toast(msg) {
+    var t = el("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function () { t.classList.remove("show"); }, 1900);
+  }
+
   function stateOf(a) {
     if (a.changed) return "changed";
     return a.state === "ok" ? "ok" : "error";
   }
-  function mapState(a) {
-    var s = stateOf(a);
-    if (s === "changed") return "changed";
-    if (s === "ok") return "ok";
-    return a.blocked ? "blocked" : "error";
+  function itemsOf(a) { var u = a.updates; return (u && u.items) || []; }
+  function freshOf(a) { var u = a.updates; return (u && u.fresh) || []; }
+  function topicOf(a) { return a.topic_tag || "일반·기타"; }
+
+  function latestDate(a) {
+    var best = "";
+    itemsOf(a).forEach(function (i) { if (i.date && i.date > best) best = i.date; });
+    (a.manual || []).forEach(function (m) { if (m.date && m.date > best) best = m.date; });
+    return best;
+  }
+  // 지도 핀 3색: 최근 소식·변경(진초록) / 정적(회색) / 직접 확인 필요(주황)
+  function pinState(a) {
+    if (stateOf(a) === "error") return "check";
+    if (a.changed || freshOf(a).length) return "active";
+    var latest = latestDate(a);
+    if (latest) {
+      var d = daysAgo(latest);
+      if (d !== null && d <= RECENT_DAYS) return "active";
+    }
+    return "quiet";
+  }
+  function pinColor(ps) {
+    return ps === "active" ? "#047857" : ps === "check" ? "#EA580C" : "#94A3B8";
   }
   function stateLabel(a) {
     var s = stateOf(a);
@@ -478,19 +589,20 @@
     if (a.empty_page) return "내용 확인 불가";
     return "확인 불가";
   }
-  function updatesOf(a) { return a.updates || null; }
-  function itemsOf(a) { var u = updatesOf(a); return (u && u.items) || []; }
-  function freshOf(a) { var u = updatesOf(a); return (u && u.fresh) || []; }
+  function summaryText(a) {
+    return a.summary_ko || a.standards_ko || a.note_ko || "" ;
+  }
 
   /* ---------------- stats ---------------- */
   function renderStats(d) {
     var s = d.summary || {};
-    var changed = s.changed || 0, fresh = s.new_items || 0;
+    var active = d.agencies.filter(function (a) { return pinState(a) === "active"; }).length;
+    var check = d.agencies.filter(function (a) { return pinState(a) === "check"; }).length;
     el("stats").innerHTML = [
-      card("점검 기관", s.total || 0, "", "모니터링 대상"),
-      card("확인 완료", s.ok || 0, "", "공식 페이지 정상 확인", "is-ok"),
-      card("변경 감지", changed, fresh ? "새 소식 " + fresh + "건" : "", "이번 점검에서 확인된 변경", "is-changed"),
-      card("확인 불가", s.error || 0, "", "접속 제한 등으로 자동 확인 불가", "is-error")
+      card("점검 기관", s.total || 0, "", "모니터링 대상", ""),
+      card("최근 동향 확인", active, "", "최근 180일 내 소식·변경", "is-ok"),
+      card("새 소식", s.new_items || 0, "", "이번 점검에서 새로 게시", "is-changed"),
+      card("직접 확인 필요", check, "", "접속 제한 등으로 자동 확인 불가", "is-error")
     ].join("");
     function card(k, v, small, sub, cls) {
       return '<div class="stat ' + (cls || "") + '"><div class="k">' + k + '</div><div class="v">' + v +
@@ -498,16 +610,82 @@
     }
   }
 
+  /* ---------------- timeline ---------------- */
+  function timelineEntries() {
+    var out = [];
+    DATA.agencies.forEach(function (a) {
+      var u = a.updates || {};
+      itemsOf(a).forEach(function (i) {
+        out.push({
+          agency: a, date: i.date || "", title: i.title || "", summary: i.summary_ko || "",
+          tag: i.topic_tag || topicOf(a), url: i.url || u.url || a.url, kind: "news"
+        });
+      });
+      (a.manual || []).forEach(function (m) {
+        out.push({
+          agency: a, date: m.date || "", title: m.title || "담당자 확인", summary: m.summary_ko || "",
+          tag: topicOf(a), url: m.url || a.url, kind: "manual"
+        });
+      });
+    });
+    out.sort(function (x, y) {
+      if (!x.date && !y.date) return 0;
+      if (!x.date) return 1;
+      if (!y.date) return -1;
+      return x.date < y.date ? 1 : x.date > y.date ? -1 : 0;
+    });
+    return out;
+  }
+
+  function renderTimeline() {
+    var all = timelineEntries().filter(function (e) { return e.title; });
+    var shown = state.timelineAll ? all : all.slice(0, TIMELINE_PAGE);
+    el("timelineCount").textContent = all.length + "건 · " + DATA.agencies.filter(function (a) { return itemsOf(a).length; }).length + "개 기관";
+    if (!all.length) {
+      el("timelineList").innerHTML = '<li class="t-item"><div class="t-date">—</div><div class="t-body"><p class="t-sum">게시된 공지·뉴스 항목이 없습니다.</p></div></li>';
+      el("timelineMore").hidden = true;
+      return;
+    }
+    el("timelineList").innerHTML = shown.map(function (e) {
+      var d = daysAgo(e.date);
+      var isNew = d !== null && d <= 14;
+      var titleHTML = e.url
+        ? '<a href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">' + esc(e.title) + ' <span aria-hidden="true">↗</span></a>'
+        : esc(e.title);
+      var dateHTML = e.date
+        ? '<b>' + esc(e.date.slice(5, 7)) + "." + esc(e.date.slice(8, 10)) + '</b>' + esc(e.date.slice(0, 4))
+        : "날짜<br>미상";
+      return '<li class="t-item">' +
+        '<div class="t-date">' + dateHTML + '</div>' +
+        '<div class="t-body"><div class="t-top">' +
+          '<a class="t-agency" href="#card-' + esc(e.agency.id) + '" data-goto="' + esc(e.agency.id) + '">' + esc(e.agency.name_ko) + '</a>' +
+          '<span class="t-tag">' + esc(e.tag) + '</span>' +
+          (e.kind === "manual" ? '<span class="t-tag" style="background:#ECFDF5;border-color:#A7F3D0;color:#065F46">담당자 확인</span>' : "") +
+          (isNew ? '<span class="t-new">NEW</span>' : "") +
+        '</div>' +
+        '<p class="t-title">' + titleHTML + '</p>' +
+        (e.summary ? '<p class="t-sum">' + esc(e.summary) + '</p>' : "") +
+        '</div></li>';
+    }).join("");
+    var more = el("timelineMore");
+    if (all.length > TIMELINE_PAGE) {
+      more.hidden = false;
+      more.textContent = state.timelineAll ? "접기" : "최근 동향 " + (all.length - TIMELINE_PAGE) + "건 더 보기";
+    } else {
+      more.hidden = true;
+    }
+  }
+
   /* ---------------- map ---------------- */
   function popupHTML(a) {
-    var u = updatesOf(a) || {};
-    var sum = a.summary_ko || "";
-    var label = (a.summary_kind === "page") ? "기관 동향 메모" : "최근 동향";
+    var u = a.updates || {};
     var html = '<div class="popup-name">' + esc(a.name_ko) + "</div>" +
       '<div class="popup-meta">' + esc(a.country) + (a.geo && a.geo.city ? " · " + esc(a.geo.city) : "") +
-      " · " + esc(a.acronym) + "</div>";
-    if (sum) html += '<p class="popup-sum"><b style="font-weight:700;color:#0F766E">' + label + "</b><br>" + esc(sum.slice(0, 130)) + (sum.length > 130 ? "…" : "") + "</p>";
-    if (u && u.error_ko && !itemsOf(a).length) html += '<p class="popup-sum" style="color:#9A3412">자동 확인 불가 · ' + esc(u.error_ko) + "</p>";
+      " · " + esc(a.acronym) + " · " + esc(topicOf(a)) + "</div>";
+    var sum = a.summary_ko;
+    if (sum) html += '<p class="popup-sum">' + esc(sum.slice(0, 150)) + (sum.length > 150 ? "…" : "") + "</p>";
+    if (a.standards_ko) html += '<p class="popup-sum" style="color:#475569"><b style="font-weight:700;color:#0F766E">핵심 기준</b> ' + esc(a.standards_ko.slice(0, 90)) + (a.standards_ko.length > 90 ? "…" : "") + "</p>";
+    if (u && u.error_ko && !itemsOf(a).length) html += '<p class="popup-sum" style="color:#9A3412">' + esc(u.error_ko) + " · 원문에서 직접 확인</p>";
     html += '<div class="popup-links"><a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">공식 사이트 ↗</a>' +
       (u && u.url ? '<a href="' + esc(u.url) + '" target="_blank" rel="noopener noreferrer">공지·뉴스 ↗</a>' : "") +
       '<a href="#card-' + esc(a.id) + '" data-goto="' + esc(a.id) + '">카드 보기</a></div>';
@@ -532,7 +710,6 @@
     var placed = [];
     d.agencies.forEach(function (a) {
       if (!a.geo || typeof a.geo.lat !== "number") return;
-      // 같은 도시에 있는 기관이 완전히 겹치지 않도록 아주 작은 간격을 둔다(지도 배율에서는 구분되지 않는 수준).
       var lat = a.geo.lat, lon = a.geo.lon;
       for (var k = 0; k < placed.length; k++) {
         if (Math.abs(placed[k][0] - lat) < 0.2 && Math.abs(placed[k][1] - lon) < 0.2) {
@@ -540,13 +717,10 @@
         }
       }
       placed.push([lat, lon]);
-      var ms = mapState(a);
-      var color = ms === "ok" ? "#15803D" : ms === "changed" ? "#D97706" : ms === "error" ? "#DC2626" : "#94A3B8";
-      var changed = stateOf(a) === "changed";
+      var ps = pinState(a);
       var m = L.circleMarker([lat, lon], {
-        radius: changed ? 8 : 7,
-        color: "#fff", weight: 2, fillColor: color, fillOpacity: 1,
-        opacity: 1
+        radius: ps === "active" ? 8 : 7,
+        color: "#fff", weight: 2, fillColor: pinColor(ps), fillOpacity: 1, opacity: 1
       });
       m.bindPopup(popupHTML(a), { minWidth: 220, maxWidth: 280 });
       m.on("mouseover", function () { this.setStyle({ weight: 3 }); });
@@ -576,10 +750,18 @@
       if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.25));
     });
     window.addEventListener("resize", function () { if (map) map.invalidateSize(); });
+    renderLegendCounts(d);
+  }
+
+  function renderLegendCounts(d) {
+    var counts = { active: 0, quiet: 0, check: 0 };
+    d.agencies.forEach(function (a) { counts[pinState(a)] += 1; });
+    el("lgActive").textContent = counts.active;
+    el("lgQuiet").textContent = counts.quiet;
+    el("lgCheck").textContent = counts.check;
   }
 
   function addBasemap() {
-    // 옅은 회색 지도(키 불필요). 타일이 막히면 표준 지도로 자동 대체한다.
     var gray = L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
       { maxZoom: 7, attribution: "Tiles &copy; Esri" }
@@ -629,14 +811,22 @@
       regions.map(function (r) {
         return '<button class="chip" type="button" data-region="' + esc(r[0]) + '" aria-pressed="' + (state.region === r[0]) + '">' + esc(r[0]) + '<span class="n">' + r[1] + "</span></button>";
       }).join("");
+
+    el("topicChips").innerHTML = '<button class="chip" type="button" data-topic="all" aria-pressed="' + (state.topic === "all") + '">전체 주제</button>' +
+      TOPICS.map(function (t) {
+        var n = rows.filter(function (a) { return topicOf(a) === t; }).length;
+        return '<button class="chip" type="button" data-topic="' + esc(t) + '" aria-pressed="' + (state.topic === t) + '">' + esc(t) + '<span class="n">' + n + "</span></button>";
+      }).join("");
   }
 
   function matches(a) {
     var q = state.q.trim().toLowerCase();
     if (state.status !== "all" && stateOf(a) !== state.status) return false;
     if (state.region !== "all" && a.region !== state.region) return false;
+    if (state.topic !== "all" && topicOf(a) !== state.topic) return false;
     if (!q) return true;
-    return [a.name_ko, a.name_en, a.acronym, a.former_acronym, a.country, a.role, a.field, (a.geo && a.geo.city) || ""]
+    return [a.name_ko, a.name_en, a.acronym, a.former_acronym, a.country, a.role, a.field,
+      (a.geo && a.geo.city) || "", topicOf(a), a.standards_ko || "", (a.keywords || []).join(" ")]
       .join(" ").toLowerCase().indexOf(q) >= 0;
   }
 
@@ -660,8 +850,22 @@
     return "<li><span class=\"d\">" + (d || "—") + "</span><div><div class=\"t\">" + link + "</div>" + sumHTML + "</div></li>";
   }
 
+  function factsHTML(a, full) {
+    var rows = [];
+    if (a.founded) rows.push(["설립", a.founded]);
+    if (a.role) rows.push(["역할", a.role + (a.field ? " · " + a.field : "")]);
+    if (a.accredits_ko) rows.push(["인증 대상", a.accredits_ko]);
+    if (a.cycle_ko) rows.push(["평가 주기", a.cycle_ko]);
+    if (a.standards_ko) rows.push(["핵심 기준", a.standards_ko]);
+    if (full && a.scope_ko) rows.push(["운영 범위", a.scope_ko]);
+    if (!rows.length) return "";
+    return '<dl class="facts">' + rows.map(function (r) {
+      return '<div class="fact"><dt>' + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
+    }).join("") + "</dl>";
+  }
+
   function trendHTML(a, compact) {
-    var u = updatesOf(a);
+    var u = a.updates;
     var items = itemsOf(a);
     var manual = a.manual || [];
     var out = "";
@@ -675,34 +879,31 @@
       out += "</div>";
     }
 
-    if (!u) {
-      out += '<div class="trend-h"><span class="lab page">기관 동향 메모</span></div>';
-      out += '<p class="trend-main">' + esc(a.summary_ko || "공지·뉴스 페이지가 지정되지 않았습니다.") + "</p>";
+    if (!u || (!items.length && !u.url)) {
+      if (a.summary_ko) out += '<p class="trend-main">' + esc(a.summary_ko) + "</p>";
       out += tagsHTML(a);
       return out;
     }
 
     if (u.error_ko && !items.length) {
-      out += '<p class="trend-fail">공지·뉴스 자동 확인 불가 · ' + esc(u.error_ko) + "</p>";
+      out += '<p class="trend-fail">' + esc(u.error_ko) + ' · <a href="' + esc(u.url) + '" target="_blank" rel="noopener noreferrer">원문에서 확인</a></p>';
       if (a.summary_ko) out += '<p class="trend-main" style="margin-top:8px">' + esc(a.summary_ko) + "</p>";
       out += tagsHTML(a);
       return out;
     }
 
-    var label = a.summary_kind === "page" ? "기관 동향 메모" : "최근 동향";
-    out += '<div class="trend-h"><span class="lab' + (a.summary_kind === "page" ? " page" : "") + '">' + label + "</span>" +
+    var label = a.summary_kind === "page" && !items.length ? "기관 동향 메모" : "최근 동향";
+    out += '<div class="trend-h"><span class="lab' + (a.summary_kind === "page" && !items.length ? " page" : "") + '">' + label + "</span>" +
       (u.label ? '<span class="src">' + esc(u.label) + "</span>" : "") + "</div>";
-    if (a.summary_kind !== "item" && a.summary_ko) {
+    if (a.summary_ko && a.summary_kind !== "item") {
       out += '<p class="trend-main">' + esc(a.summary_ko) + "</p>";
     }
     if (items.length) {
-      var show = compact ? items.slice(0, 2) : items.slice(0, 6);
+      var show = compact ? items.slice(0, 3) : items.slice(0, 8);
       out += '<ul class="updates">' + show.map(updateItemHTML).join("") + "</ul>";
-      if (compact && items.length > 2) {
+      if (compact && items.length > 3) {
         out += '<div style="margin-top:8px"><button class="detail" type="button" data-detail="' + esc(a.id) + '">최근 소식 ' + items.length + "건 모두 보기 →</button></div>";
       }
-    } else if (!a.summary_ko) {
-      out += '<p class="trend-main" style="color:#7C8A9C">이번 점검에서 새로 확인된 항목이 없습니다.</p>';
     }
     out += tagsHTML(a);
     return out;
@@ -721,15 +922,15 @@
       ? '<details class="diff"><summary>본문 변경 발췌 보기</summary><div class="body">' + esc(a.excerpt) + "</div></details>"
       : "";
     var watch = (a.watch && a.watch.length) ? '<p class="watch">감시 항목 · ' + a.watch.map(esc).join(" · ") + "</p>" : "";
-    var alt = a.alt_url
-      ? '<a class="alt" href="' + esc(a.alt_url) + '" target="_blank" rel="noopener noreferrer">' + esc(a.alt_label || "관련 페이지") + ' <span aria-hidden="true">↗</span></a>'
-      : "";
+    var links = [];
+    if (a.alt_url) links.push('<a class="alt" href="' + esc(a.alt_url) + '" target="_blank" rel="noopener noreferrer">' + esc(a.alt_label || "관련 페이지") + ' <span aria-hidden="true">↗</span></a>');
     var acronymLine = esc(a.acronym) + (a.former_acronym ? " (구 " + esc(a.former_acronym) + ")" : "");
-    var u = updatesOf(a) || {};
+    var u = a.updates || {};
     return '<article class="' + cls + '" id="card-' + esc(a.id) + '">' +
       '<div class="card-top">' +
         '<span class="country">' + esc(a.country) + "</span>" +
         '<span class="region">' + (a.region !== a.country ? esc(a.region) : "") + "</span>" +
+        '<span class="topic">' + esc(topicOf(a)) + "</span>" +
         '<span class="state ' + st + '">' + stateLabel(a) + "</span>" +
       "</div>" +
       "<h3>" + esc(a.name_ko) + "</h3>" +
@@ -737,6 +938,7 @@
       '<div class="badges"><span class="badge role">' + esc(a.role) + '</span><span class="badge">' + esc(a.field) + "</span>" +
       (a.geo && a.geo.city ? '<span class="badge">' + esc(a.geo.city) + "</span>" : "") + "</div>" +
       '<p class="note">' + esc(a.note_ko) + "</p>" +
+      factsHTML(a, false) +
       '<div class="trend">' + trendHTML(a, true) + "</div>" +
       diff +
       watch +
@@ -748,13 +950,14 @@
           '<a class="visit" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">공식 사이트 ↗</a>' +
         "</div>" +
       "</div>" +
-      (alt ? '<div class="card-alt">' + alt + "</div>" : "") +
+      (links.length ? '<div class="card-alt">' + links.join(" · ") + "</div>" : "") +
     "</article>";
   }
 
   function renderGrid() {
     var rows = visible();
     syncMap();
+    el("resultCount").textContent = rows.length + "개 기관 표시 (전체 " + DATA.agencies.length + "개)";
     if (!rows.length) {
       el("grid").innerHTML = '<div class="empty" style="grid-column:1/-1">조건에 맞는 기관이 없습니다.</div>';
       return;
@@ -763,7 +966,7 @@
   }
 
   function focusCard(id) {
-    state.status = "all"; state.region = "all"; state.q = "";
+    state.status = "all"; state.region = "all"; state.topic = "all"; state.q = "";
     el("q").value = "";
     renderChips(); renderGrid();
     var node = document.getElementById("card-" + id);
@@ -774,19 +977,66 @@
     setTimeout(function () { node.style.boxShadow = ""; }, 2200);
   }
 
+  /* ---------------- export ---------------- */
+  function exportRows() {
+    return visible().map(function (a) {
+      var u = a.updates || {};
+      var last = latestDate(a);
+      return {
+        name: a.name_ko,
+        country: a.country,
+        summary: (summaryText(a) || "").replace(/\s+/g, " ").trim(),
+        date: last || "—",
+        url: (u.url || a.url || "")
+      };
+    });
+  }
+  function markdownTable(rows) {
+    var head = "| 기관명 | 국가 | 최근 동향(한국어) | 기준일 | 원문 URL |\n| --- | --- | --- | --- | --- |";
+    var body = rows.map(function (r) {
+      var s = r.summary.replace(/\|/g, "\\|");
+      return "| " + r.name + " | " + r.country + " | " + s + " | " + r.date + " | " + r.url + " |";
+    }).join("\n");
+    return head + "\n" + body;
+  }
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else { fallbackCopy(text, done); }
+  }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { /* noop */ }
+    document.body.removeChild(ta);
+  }
+  function downloadCsv() {
+    var rows = exportRows();
+    var q = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
+    var lines = [["기관명", "국가", "최근 동향(한국어)", "기준일", "원문 URL"].map(q).join(",")];
+    rows.forEach(function (r) { lines.push([r.name, r.country, r.summary, r.date, r.url].map(q).join(",")); });
+    var blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "기관동향_" + localDate() + ".csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+    toast(rows.length + "개 기관을 CSV로 저장했습니다");
+  }
+
   /* ---------------- detail ---------------- */
   function openDetail(id) {
     var a = DATA.agencies.filter(function (x) { return x.id === id; })[0];
     if (!a) return;
-    var u = updatesOf(a);
-    var meta = [a.acronym, a.country, a.region].filter(Boolean).join(" · ");
+    var u = a.updates;
+    var meta = [a.acronym, a.country, a.region, topicOf(a)].filter(Boolean).join(" · ");
     el("detailTitle").textContent = a.name_ko;
     el("detailMeta").textContent = meta;
     var body = "";
-    body += '<h4>기관 정보</h4><dl class="kv">' +
+    body += "<h4>기관 정보</h4>" + (factsHTML(a, true) || '<p style="margin:0;font-size:13px;color:#334155">' + esc(a.note_ko) + "</p>");
+    body += '<dl class="kv" style="margin-top:10px">' +
       "<dt>영문명</dt><dd>" + esc(a.name_en) + "</dd>" +
       "<dt>소재</dt><dd>" + esc(a.country) + (a.geo && a.geo.city ? " · " + esc(a.geo.city) : "") + "</dd>" +
-      "<dt>역할</dt><dd>" + esc(a.role) + " · " + esc(a.field) + "</dd>" +
       "<dt>감시 항목</dt><dd>" + (a.watch || []).map(esc).join(" · ") + "</dd>" +
       "<dt>점검 상태</dt><dd>" + stateLabel(a) + (a.checked_at ? " · " + fmtTime(a.checked_at) : "") + "</dd>" +
       "</dl>";
@@ -799,7 +1049,7 @@
     if (u) {
       body += "<h4>" + esc(u.label || "공지·뉴스") + "</h4>";
       if (a.summary_ko) body += '<p style="margin:0 0 12px;font-size:13px;color:#334155;line-height:1.7">' + esc(a.summary_ko) + "</p>";
-      if (u.error_ko) body += '<p class="trend-fail" style="margin:0 0 10px">자동 확인 불가 · ' + esc(u.error_ko) + "</p>";
+      if (u.error_ko) body += '<p class="trend-fail" style="margin:0 0 10px">' + esc(u.error_ko) + ' · <a href="' + esc(u.url) + '" target="_blank" rel="noopener noreferrer">원문에서 확인 ↗</a></p>';
       var items = itemsOf(a);
       body += items.length
         ? '<ul class="updates" style="gap:10px">' + items.map(function (i) {
@@ -808,9 +1058,10 @@
             var sum = i.summary_ko && i.summary_src !== "auto"
               ? '<p class="s">' + esc(i.summary_ko) + "</p>"
               : (i.summary_ko ? '<p class="s" style="color:#7C8A9C">원문 발췌 · ' + esc(i.summary_ko) + "</p>" : "");
-            return '<li><span class="d">' + (d || "—") + '</span><div><div class="t">' + link + "</div>" + sum + "</div></li>";
+            var tag = i.topic_tag ? '<span class="tag" style="margin-left:6px">' + esc(i.topic_tag) + "</span>" : "";
+            return '<li><span class="d">' + (d || "—") + '</span><div><div class="t">' + link + tag + "</div>" + sum + "</div></li>";
           }).join("") + "</ul>"
-        : '<p style="margin:0;font-size:12.5px;color:#7C8A9C">수집된 최근 항목이 없습니다. 공지·뉴스 페이지를 직접 확인해 주세요.</p>';
+        : '<p style="margin:0;font-size:12.5px;color:#7C8A9C">이 기관은 별도 공지·뉴스 목록 대신 기준·절차 문서로 동향을 확인할 수 있습니다.</p>';
     }
 
     if ((a.manual || []).length) {
@@ -838,15 +1089,15 @@
     el("mDate").value = localDate();
     el("mTitle").value = "";
     el("mSummary").value = "";
-    el("mUrl").value = (updatesOf(a) && updatesOf(a).url) || a.url;
-    el("mJson").textContent = buildManualJSON(a.id);
-    el("mOpen").href = el("mUrl").value;
-    showModal("manualModal");
+    el("mUrl").value = (a.updates && a.updates.url) || a.url;
+    el("mOpen").href = el("mUrl").value || "#";
     el("manualModal").setAttribute("data-agency", a.id);
+    refreshManual(a.id);
+    showModal("manualModal");
   }
 
-  function buildManualJSON(id) {
-    var payload = {
+  function manualPayload(id) {
+    return {
       agency_id: id,
       entries: [{
         date: el("mDate").value || "",
@@ -857,7 +1108,30 @@
         added_at: localStamp()
       }]
     };
-    return "// data/manual/" + id + ".json 에 추가할 내용\n" + JSON.stringify(payload, null, 2);
+  }
+
+  function refreshManual(id) {
+    var a = DATA.agencies.filter(function (x) { return x.id === id; })[0] || {};
+    var payload = manualPayload(id);
+    var entry = payload.entries[0];
+    el("mJson").textContent = "// data/manual/" + id + ".json 에 추가할 내용\n" + JSON.stringify(payload, null, 2);
+
+    var titleText = "확인 기록: " + (a.acronym || id) + (entry.title ? " · " + entry.title : "");
+    var bodyLines = [
+      "기관: " + (a.name_ko || id) + " (" + (a.acronym || "") + ", " + (a.country || "") + ")",
+      "확인일: " + (entry.date || "미기재"),
+      "",
+      "## 확인 내용",
+      entry.summary_ko || "(요약 미기재)",
+      ""
+    ];
+    if (entry.url) bodyLines.push("원문: " + entry.url, "");
+    bodyLines.push("## 반영용 기록 (data/manual/" + id + ".json)", "```json", JSON.stringify(payload, null, 2), "```", "");
+    bodyLines.push("_이 기록은 대시보드의 ‘확인 내용 반영’에서 작성되었습니다._");
+
+    var base = "https://github.com/" + REPO + "/issues/new?labels=manual-update";
+    el("mIssue").href = base + "&title=" + encodeURIComponent(titleText.slice(0, 120)) + "&body=" + encodeURIComponent(bodyLines.join("\n"));
+    if (entry.url) el("mOpen").href = entry.url;
   }
 
   /* ---------------- changes ---------------- */
@@ -885,27 +1159,21 @@
   function renderLimits(d) {
     var blocked = d.agencies.filter(function (a) { return a.blocked; });
     var failed = d.agencies.filter(function (a) { return a.state !== "ok" && !a.blocked; });
-    var newsFail = d.agencies.filter(function (a) { var u = updatesOf(a); return u && u.error_ko; });
     var manual = d.agencies.filter(function (a) { return (a.manual || []).length; });
     var bits = [];
-    bits.push("<b>점검 방식의 한계</b>");
+    bits.push("<b>이번 점검의 확인 범위</b>");
     bits.push("<ul>");
-    bits.push("<li>일부 기관은 자동 접속에 보안 검증을 요구합니다. 본문을 받지 못하면 ‘확인 불가’로 표시되며, 링크된 공식 사이트에서 직접 확인해야 합니다.</li>");
-    bits.push("<li>해외 접속을 차단하거나 주소가 변경된 기관은 자동 점검 대상에서 제외될 수 있습니다.</li>");
-    bits.push("<li>변경 ‘감지’와 한국어 요약은 담당자 확인을 돕는 신호입니다. 인증 기준 변경 여부의 최종 판정은 사람이 합니다.</li>");
-    bits.push("<li>새로 올라온 항목의 자동 요약이 없을 때는 원문 발췌로 표시합니다.</li>");
+    bits.push("<li>기관 홈페이지·공지·뉴스 목록에서 확인된 항목만 표시합니다. 항목이 없는 기관은 인증 기준·절차 문서로 동향을 확인합니다.</li>");
+    bits.push("<li>‘변경’ 표시와 한국어 요약은 담당자 확인을 돕는 신호이며, 인증 기준 변경 여부의 최종 판정은 사람이 합니다.</li>");
+    bits.push("<li>요약이 제공되지 않은 항목은 원문 발췌로 표시합니다.</li>");
     bits.push("</ul>");
-    if (blocked.length) {
-      bits.push('<div style="margin-top:12px"><b>접속이 제한된 기관(' + blocked.length + ")</b> · " +
-        blocked.map(function (a) { return esc(a.acronym); }).join(", ") + " — 공식 사이트에서 직접 확인해 주세요.</div>");
-    }
-    if (newsFail.length) {
-      bits.push('<div style="margin-top:6px"><b>공지·뉴스 자동 확인이 어려운 기관(' + newsFail.length + ")</b> · " +
-        newsFail.map(function (a) { return esc(a.acronym); }).join(", ") + " — 카드의 ‘확인 내용 반영’으로 직접 확인한 내용을 남길 수 있습니다.</div>");
-    }
     if (failed.length) {
       bits.push('<div style="margin-top:6px"><b>이번 점검에서 응답을 받지 못한 기관(' + failed.length + ")</b> · " +
-        failed.map(function (a) { return esc(a.acronym); }).join(", ") + " — 접속 시간 초과 또는 주소 변경 여부를 확인 중입니다.</div>");
+        failed.map(function (a) { return esc(a.acronym); }).join(", ") + " — 링크를 열어 직접 확인해 주세요.</div>");
+    }
+    if (blocked.length) {
+      bits.push('<div style="margin-top:6px"><b>접속이 제한된 기관(' + blocked.length + ")</b> · " +
+        blocked.map(function (a) { return esc(a.acronym); }).join(", ") + " — 기관이 자동 접속을 제한하고 있어 공식 사이트에서 직접 확인해 주세요.</div>");
     }
     if (manual.length) {
       bits.push('<div style="margin-top:6px"><b>담당자 확인 기록이 있는 기관(' + manual.length + ")</b> · " +
@@ -937,6 +1205,10 @@
       if (s) { state.status = s.getAttribute("data-state"); renderChips(); renderGrid(); return; }
       var r = e.target.closest("[data-region]");
       if (r) { state.region = r.getAttribute("data-region"); renderChips(); renderGrid(); return; }
+      var t = e.target.closest("[data-topic]");
+      if (t) { state.topic = t.getAttribute("data-topic"); renderChips(); renderGrid(); return; }
+      var g = e.target.closest("[data-goto]");
+      if (g) { e.preventDefault(); focusCard(g.getAttribute("data-goto")); return; }
       var d = e.target.closest("[data-detail]");
       if (d) { openDetail(d.getAttribute("data-detail")); return; }
       var mu = e.target.closest("[data-manual]");
@@ -946,27 +1218,21 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideModals(); });
     ["mDate", "mTitle", "mSummary", "mUrl"].forEach(function (id) {
       el(id).addEventListener("input", function () {
-        var modal = el("manualModal");
-        el("mJson").textContent = buildManualJSON(modal.getAttribute("data-agency") || "");
-        if (id === "mUrl") el("mOpen").href = el("mUrl").value || "#";
+        refreshManual(el("manualModal").getAttribute("data-agency") || "");
       });
     });
     el("mCopy").addEventListener("click", function () {
-      var text = el("mJson").textContent;
-      var done = function () {
-        var b = el("mCopy"); var old = b.textContent;
-        b.textContent = "복사됨"; setTimeout(function () { b.textContent = old; }, 1600);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
-      } else { fallbackCopy(text, done); }
+      copyText(el("mJson").textContent, function () { toast("기록을 복사했습니다"); });
     });
-  }
-  function fallbackCopy(text, done) {
-    var ta = document.createElement("textarea");
-    ta.value = text; document.body.appendChild(ta); ta.select();
-    try { document.execCommand("copy"); done(); } catch (e) { /* noop */ }
-    document.body.removeChild(ta);
+    el("timelineMore").addEventListener("click", function () {
+      state.timelineAll = !state.timelineAll;
+      renderTimeline();
+    });
+    el("copyMd").addEventListener("click", function () {
+      var rows = exportRows();
+      copyText(markdownTable(rows), function () { toast(rows.length + "개 기관 표를 복사했습니다"); });
+    });
+    el("downloadCsv").addEventListener("click", downloadCsv);
   }
 
   /* ---------------- boot ---------------- */
@@ -983,6 +1249,7 @@
       }).join("");
     }
     renderStats(d);
+    renderTimeline();
     buildMap(d);
     renderChips();
     renderGrid();

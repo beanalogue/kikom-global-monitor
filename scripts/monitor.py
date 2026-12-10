@@ -479,14 +479,47 @@ def diff_excerpt(old: str, new: str) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# Gemini 요약 (선택)
+# AI 요약 (Gemma 우선, Gemini 소형 모델 폴백)
 # --------------------------------------------------------------------------- #
 DEFAULT_MODELS = (
+    "gemma-3-27b-it",
+    "gemma-3-12b-it",
     "gemini-3.5-flash-lite",
-    "gemini-3-flash-lite",
     "gemini-2.5-flash-lite",
     "gemini-2.0-flash-lite",
 )
+
+TOPIC_TAGS = ("인증기준·편람", "면허·규제", "학술·국제회의", "일반·기타")
+
+# API 키가 없을 때도 항목별 주제를 붙일 수 있게 하는 단어 규칙.
+TOPIC_RULES = (
+    ("인증기준·편람", (
+        "accredit", "standard", "criteria", "criterion", "benchmark", "quality code",
+        "site visit", "self-study", "self study", "evaluation", "review", "recognition",
+        "인증", "기준", "편람", "평가", "자체평가", "질보증",
+    )),
+    ("면허·규제", (
+        "licens", "regist", "regulation", "statutory", "discipline", "disciplinary", "penalt",
+        "complaint", "scope of practice", "code of conduct", "renewal", "fee",
+        "면허", "등록", "규제", "징계", "처분", "법정", "신고",
+    )),
+    ("학술·국제회의", (
+        "conference", "congress", "forum", "symposium", "seminar", "webinar", "workshop",
+        "research", "journal", "call for abstract", "summit", "iso/tc", "who",
+        "학술", "학회", "총회", "포럼", "심포지엄", "연구", "논문",
+    )),
+)
+
+
+def topic_from_text(*parts: str) -> str:
+    """제목·발췌에서 주제 태그를 정한다(규칙 기반, 확신이 없으면 일반·기타)."""
+    text = " ".join(p or "" for p in parts).lower()
+    best, best_hits = "일반·기타", 0
+    for tag, needles in TOPIC_RULES:
+        hits = sum(1 for n in needles if n in text)
+        if hits > best_hits:
+            best, best_hits = tag, hits
+    return best
 
 
 def gemini(prompt: str, api_key: str, models: list[str], max_tokens: int = 400) -> tuple[str | None, str | None]:
@@ -495,6 +528,7 @@ def gemini(prompt: str, api_key: str, models: list[str], max_tokens: int = 400) 
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.2, "maxOutputTokens": max_tokens},
     }
+    resp = None
     for model in models:
         try:
             resp = requests.post(
@@ -512,9 +546,9 @@ def gemini(prompt: str, api_key: str, models: list[str], max_tokens: int = 400) 
                     if text:
                         return text, model
             else:
-                print(f"  gemini {model}: HTTP {resp.status_code}", file=sys.stderr)
+                print(f"  {model}: HTTP {resp.status_code}", file=sys.stderr)
         except Exception as exc:  # noqa: BLE001
-            print(f"  gemini {model}: {type(exc).__name__}: {exc}", file=sys.stderr)
+            print(f"  {model}: {type(exc).__name__}: {exc}", file=sys.stderr)
     return None, None
 
 
@@ -610,6 +644,16 @@ def check_one(agency: dict, now_iso: str, prev_row: dict | None,
         }
     else:
         result = fetch(target_url)
+        # 기본 주소가 서버 오류로 막힌 경우 대체 주소(대개 영문·서브 페이지)를 이어서 시도한다.
+        if not _usable(result):
+            for alt in agency.get("fetch_urls") or []:
+                if alt == target_url:
+                    continue
+                alternative = fetch(alt)
+                if _usable(alternative):
+                    result = alternative
+                    target_url = alt
+                    break
     status = result["status"]
     ok = _usable(result)
     row = {
@@ -633,6 +677,12 @@ def check_one(agency: dict, now_iso: str, prev_row: dict | None,
         "watch": agency.get("watch", []),
         "geo": agency.get("geo"),
         "manual_hint_ko": agency.get("manual_hint_ko"),
+        "founded": agency.get("founded"),
+        "accredits_ko": agency.get("accredits_ko"),
+        "cycle_ko": agency.get("cycle_ko"),
+        "standards_ko": agency.get("standards_ko"),
+        "scope_ko": agency.get("scope_ko"),
+        "topic_tag": agency.get("topic_tag"),
         "checked_at": now_iso,
         "http_status": status,
         "final_url": result["final_url"],
@@ -741,18 +791,58 @@ def check_one(agency: dict, now_iso: str, prev_row: dict | None,
 # --------------------------------------------------------------------------- #
 # 공지·뉴스 수집
 # --------------------------------------------------------------------------- #
-def summarize_update(agency: dict, item: dict, api_key: str, models: list[str]) -> tuple[str | None, str | None]:
+def summarize_update(agency: dict, item: dict, api_key: str, models: list[str]) -> tuple[str | None, str | None, str | None]:
+    """공지·뉴스 한 건의 한국어 1~2문장 요약과 주제 태그를 만든다."""
     prompt = (
         "너는 전통·보완대체의학 교육 평가인증기관의 해외 동향을 정리하는 연구 보조원이다.\n"
         f"기관: {agency['name_ko']} ({agency['acronym']}, {agency['country']})\n"
         f"자료 제목: {item.get('title')}\n"
         f"게시일: {item.get('date') or '미상'}\n"
         f"본문 발췌: {(item.get('snippet') or '')[:700]}\n\n"
-        "요구사항: 한국어 1~2문장, 합쳐서 120자 이내. '- ' 없이 문장만. "
-        "확인된 사실만 쓰고 추측하거나 없는 내용을 만들지 말 것. "
-        "교육·인증 기준과 관련된 내용이면 그 점을 짚어 줄 것."
+        "다음 형식의 JSON 하나만 출력하라. 다른 글·설명은 쓰지 말 것.\n"
+        '{"summary_ko": "한국어 1~2문장(합쳐서 120자 이내)", "topic_tag": "' + "|".join(TOPIC_TAGS) + '"' + "}\n"
+        "- 확인된 사실만 쓰고 추측하거나 없는 내용을 만들지 말 것\n"
+        "- 교육·인증 기준, 면허·등록 규제와 관련된 내용이면 그 점을 짚을 것\n"
+        "- topic_tag 는 반드시 지정된 네 가지 중 하나"
     )
-    return gemini(prompt, api_key, models, max_tokens=220)
+    text, model = gemini(prompt, api_key, models, max_tokens=260)
+    if not text:
+        return None, None, None
+    summary, tag = _parse_summary_json(text)
+    if not summary:
+        summary = _clean_one_line(text)
+    return summary or None, tag, model
+
+
+def _clean_one_line(text: str) -> str:
+    text = re.sub(r"```[a-z]*", "", text or "").strip()
+    text = re.sub(r"^[\s\-*•]+", "", text)
+    text = re.sub(r"\s+", " ", text)
+    return text[:240].strip()
+
+
+def _parse_summary_json(text: str) -> tuple[str | None, str | None]:
+    """모델 응답에서 JSON 을 골라낸다(코드 불록·군더더기 허용)."""
+    raw = (text or "").strip()
+    raw = re.sub(r"```(?:json)?", "", raw).replace("```", "")
+    candidates = []
+    start, end = raw.find("{"), raw.rfind("}")
+    if 0 <= start < end:
+        candidates.append(raw[start:end + 1])
+    candidates.append(raw)
+    for candidate in candidates:
+        try:
+            data = json.loads(candidate)
+        except Exception:  # noqa: BLE001
+            continue
+        if not isinstance(data, dict):
+            continue
+        summary = _clean_one_line(str(data.get("summary_ko") or data.get("summary") or ""))
+        tag = str(data.get("topic_tag") or data.get("topic") or "").strip()
+        tag = next((t for t in TOPIC_TAGS if t in tag), None)
+        if summary or tag:
+            return summary or None, tag
+    return None, None
 
 
 def check_news(agency: dict, now_iso: str, prev_row: dict | None, prefetched: dict | None,
@@ -790,6 +880,9 @@ def check_news(agency: dict, now_iso: str, prev_row: dict | None, prefetched: di
         return out
 
     items, how = newsfeed.extract(result["body"], result["final_url"], cfg, agency["name_ko"])
+    if items and (cfg.get("order") or "").lower() == "asc":
+        # 오래된 글이 위에 오는 게시판(인도 NCISM 등)은 뒤에서 최신 항목을 고른다.
+        items = list(reversed(items))
     out["method"] = how
     out["hash"] = sha(newsfeed.page_signature(result["body"]))
 
@@ -811,10 +904,12 @@ def check_news(agency: dict, now_iso: str, prev_row: dict | None, prefetched: di
                 break
             if item.get("summary_ko") or item.get("summary_src") == "gemini-miss":
                 continue
-            text, _model = summarize_update(agency, item, api_key, models)
+            text, tag, _model = summarize_update(agency, item, api_key, models)
             if text:
                 item["summary_ko"] = text
-                item["summary_src"] = "gemini"
+                item["summary_src"] = "gemma"
+                if tag:
+                    item["topic_tag"] = tag
                 budget -= 1
             else:
                 item["summary_src"] = "gemini-miss"
@@ -824,14 +919,33 @@ def check_news(agency: dict, now_iso: str, prev_row: dict | None, prefetched: di
             item["url"] = cfg["url"]
         if not item.get("summary_ko"):
             excerpt = newsfeed.fallback_summary(item)
+            # 발췌가 제목과 같은 글자면 카드에서 두 번 읽히므로 생략한다.
+            if excerpt and re.sub(r"\W+", "", excerpt.lower())[:70] == re.sub(r"\W+", "", (item.get("title") or "").lower())[:70]:
+                excerpt = ""
             item["summary_ko"] = excerpt
             item["summary_src"] = "auto" if excerpt else ""
+        if not item.get("topic_tag"):
+            item["topic_tag"] = topic_from_text(item.get("title"), item.get("summary_ko"))
         item.pop("snippet_full", None)
 
     out["items"] = items
     out["fresh"] = fresh
     return out
 
+
+def resolve_topic(agency: dict, items: list[dict]) -> str:
+    """기관의 주제 태그: 카타로그 지정값 우선, 없으면 최근 항목의 다수 태그."""
+    fixed = (agency.get("topic_tag") or "").strip()
+    if fixed in TOPIC_TAGS:
+        return fixed
+    counts: dict[str, int] = {}
+    for item in items or []:
+        tag = item.get("topic_tag")
+        if tag in TOPIC_TAGS:
+            counts[tag] = counts.get(tag, 0) + 1
+    if counts:
+        return max(counts.items(), key=lambda kv: kv[1])[0]
+    return topic_from_text(agency.get("name_ko"), agency.get("role"), agency.get("note_ko"))
 
 def pick_summary(row: dict, curated: dict | None) -> tuple[str | None, str | None]:
     """대표 요약과 그 출처(kind)를 고른다: manual > item > page."""
@@ -840,7 +954,7 @@ def pick_summary(row: dict, curated: dict | None) -> tuple[str | None, str | Non
         return manual[0]["summary_ko"], "manual"
     items = ((row.get("updates") or {}).get("items")) or []
     for item in items:
-        if item.get("summary_src") in ("curated", "gemini", "cached") and item.get("summary_ko"):
+        if item.get("summary_src") in ("curated", "gemini", "gemma", "cached") and item.get("summary_ko"):
             return item["summary_ko"], "item"
     if curated and curated.get("page_summary"):
         return curated["page_summary"], "page"
@@ -898,12 +1012,17 @@ def rebuild() -> int:
         agency = agencies.get(row["id"])
         if not agency:
             continue
+        # 카타로그의 기관 정보(설립·인증 대상·주기·기준)를 지난 점검 결과에도 반영한다.
+        for key in ("founded", "accredits_ko", "cycle_ko", "standards_ko", "scope_ko"):
+            if agency.get(key):
+                row[key] = agency[key]
         row["manual"] = newsfeed.load_manual(MANUAL_DIR / f"{row['id']}.json")
         curated = curated_all.get(row["id"])
         items = ((row.get("updates") or {}).get("items")) or []
         newsfeed.apply_curated(items, curated)
         row["keywords"] = newsfeed.keywords_for(items, curated, agency.get("watch", []))
         row["summary_ko"], row["summary_kind"] = pick_summary(row, curated)
+        row["topic_tag"] = resolve_topic(agency, items)
     data["summary"]["manual"] = sum(len(r.get("manual") or []) for r in data["agencies"])
     data["summary"]["summaries"] = sum(1 for r in data["agencies"] if r.get("summary_ko"))
     STATUS_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -1006,6 +1125,7 @@ def main() -> int:
         items = (news or {}).get("items") or []
         row["keywords"] = newsfeed.keywords_for(items, curated_all.get(row["id"]), agency.get("watch", []))
         row["summary_ko"], row["summary_kind"] = pick_summary(row, curated_all.get(row["id"]))
+        row["topic_tag"] = resolve_topic(agency, items)
 
     news_ok = sum(1 for r in rows if (r.get("updates") or {}).get("state") == "ok")
     fresh_pairs = [(r, i) for r in rows for i in ((r.get("updates") or {}).get("fresh") or [])]

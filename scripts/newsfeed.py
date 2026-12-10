@@ -12,7 +12,9 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import date, timedelta
 from pathlib import Path
+from typing import Optional
 from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
@@ -34,7 +36,12 @@ DATE_PATTERNS = (
     (re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})\b"), "dMy"),
     (re.compile(r"\b([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})\b"), "Mdy"),
     (re.compile(r"(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일"), "ymd"),
+    (re.compile(r"(\d{1,2})\s*월\s*(\d{1,2})\s*일"), "md"),
 )
+
+# 연도 없이 월·일만 적는 게시판("07-05", "07.05")용. 제목의 숫자와 섞이지 않도록
+# 날짜 형태의 짧은 문자열에서만 읽는다.
+SHORT_DATE = re.compile(r"^\s*(\d{1,2})[-./](\d{1,2})\s*$")
 
 LEAD_NOISE = re.compile(
     r"(?i)^(read more( about)?|more|learn more|view|blog|news|notice|notices|press release"
@@ -58,7 +65,16 @@ def _clean(text: str) -> str:
     return text.strip()
 
 
-def parse_date(text: str) -> str | None:
+def _infer_year(month: int, day: int, today: date | None = None) -> int:
+    """월·일만 있을 때 연도를 정한다. 오늘보다 한 달 이상 앞선 날짜는 지난해로 본다."""
+    today = today or date.today()
+    guess = date(today.year, month, day)
+    if guess > today + timedelta(days=31):
+        return today.year - 1
+    return today.year
+
+
+def parse_date(text: str, today: date | None = None) -> str | None:
     """여러 표기의 날짜를 YYYY-MM-DD 로 정규화한다(벵골어·태국어 숫자 포함)."""
     if not text:
         return None
@@ -76,6 +92,9 @@ def parse_date(text: str) -> str | None:
             elif kind == "dMy":
                 mo = MONTHS.get(g[1][:3].lower()) or MONTHS.get(g[1].lower())
                 d, y = int(g[0]), int(g[2])
+            elif kind == "md":
+                mo, d = int(g[0]), int(g[1])
+                y = _infer_year(mo, d, today) if (1 <= mo <= 12 and 1 <= d <= 31) else 0
             else:
                 mo = MONTHS.get(g[0][:3].lower()) or MONTHS.get(g[0].lower())
                 d, y = int(g[1]), int(g[2])
@@ -85,6 +104,17 @@ def parse_date(text: str) -> str | None:
         except Exception:  # noqa: BLE001
             continue
     return None
+
+
+def parse_short_date(text: str, today: date | None = None) -> str | None:
+    """'07-05' 처럼 월·일만 적힌 게시 날짜."""
+    m = SHORT_DATE.match(text or "")
+    if not m:
+        return None
+    mo, day = int(m.group(1)), int(m.group(2))
+    if not (1 <= mo <= 12 and 1 <= day <= 31):
+        return None
+    return f"{_infer_year(mo, day, today):04d}-{mo:02d}-{day:02d}"
 
 
 def clean_title(text: str) -> str:
@@ -126,12 +156,17 @@ def _strip_shell(soup: BeautifulSoup) -> None:
     """스크립트·메뉴 등 화면 틀을 걷어낸다.
 
     일부 사이트는 본문 전체를 <header> 로 감싸므로, 전체 글자의 1/4 미만인
-    머리말·바닥글만 지운다.
+    머리말·바닥글만 지운다. 게시판 목록 자체를 <nav> 로 감싸는 사이트도 있어
+    긴 제목 링크가 여러 개 들어 있는 <nav> 는 본문으로 보고 남긴다.
     """
     total = len(soup.get_text(" "))
-    for tag in soup(["script", "style", "noscript", "template", "svg", "iframe",
-                     "nav", "form", "aside"]):
+    for tag in soup(["script", "style", "noscript", "template", "svg", "iframe", "form", "aside"]):
         tag.decompose()
+    for tag in soup.find_all("nav"):
+        substantial = [a for a in tag.find_all("a", href=True)
+                       if len(_clean(a.get_text(" "))) >= 18]
+        if len(substantial) < 4:
+            tag.decompose()
     for tag in soup.find_all(["header", "footer"]):
         if total and len(tag.get_text(" ")) < total * 0.25:
             tag.decompose()
@@ -151,6 +186,7 @@ def _best_link(node):
 
 
 def _normalize_items(items, base, exclude, min_title=12):
+    """제목·링크·날짜를 정리하고 중복을 제거한다."""
     out, seen_url, seen_title = [], set(), set()
     for it in items:
         title = clean_title(it.get("title", ""))
@@ -211,6 +247,18 @@ def feed_items(body: bytes, base: str, exclude: str | None = None) -> list[dict]
     return _normalize_items(items, base, exclude)
 
 
+def _context_date(ctx: str, today: date | None = None) -> str | None:
+    """목록 한 줄의 글자에서 게시 날짜를 찾는다(월·일만 적은 게시판 포함)."""
+    found = parse_date(ctx, today)
+    if found:
+        return found
+    for token in reversed(re.findall(r"(?<!\d)\d{1,2}[-./]\d{1,2}(?!\d)", ctx or "")):
+        found = parse_short_date(token, today)
+        if found:
+            return found
+    return None
+
+
 def selector_items(body: bytes, base: str, selector: str, exclude: str | None = None) -> list[dict]:
     soup = BeautifulSoup(body, "html.parser")
     _strip_shell(soup)
@@ -232,7 +280,7 @@ def selector_items(body: bytes, base: str, selector: str, exclude: str | None = 
             title = a.get_text(" ")
             href = urljoin(base, a["href"])
         ctx = _clean(el.get_text(" "))
-        items.append({"title": title, "url": href, "date": parse_date(ctx), "snippet": ctx[:300]})
+        items.append({"title": title, "url": href, "date": _context_date(ctx), "snippet": ctx[:300]})
     return _normalize_items(items, base, exclude)
 
 
@@ -242,31 +290,43 @@ def grouped_items(body: bytes, base: str, exclude: str | None = None) -> list[di
     _strip_shell(soup)
     best: list[dict] = []
     best_score = 0.0
-    for parent in soup.find_all(["ul", "ol", "div", "section", "table", "tbody"]):
+    for parent in soup.find_all(["ul", "ol", "div", "section", "nav", "table", "tbody", "dl"]):
         kids = parent.find_all(recursive=False)
-        if not (3 <= len(kids) <= 60):
+        # 게시판마다 <li>·<div> 뿐 아니라 <a> 를 바로 나열하기도 한다.
+        if kids and all(kid.name == "a" and kid.get("href") for kid in kids):
+            members_iter = [kids]
+        else:
+            buckets: dict[tuple, list] = {}
+            for kid in kids:
+                sig = (kid.name, tuple(sorted(kid.get("class") or [])))
+                buckets.setdefault(sig, []).append(kid)
+            members_iter = [m for m in buckets.values() if len(m) >= 3]
+        if not any(3 <= len(m) <= 60 for m in members_iter):
             continue
-        buckets: dict[tuple, list] = {}
-        for kid in kids:
-            sig = (kid.name, tuple(sorted(kid.get("class") or [])))
-            buckets.setdefault(sig, []).append(kid)
-        for members in buckets.values():
-            if len(members) < 3:
+        for members in members_iter:
+            if not (3 <= len(members) <= 60):
                 continue
             items = []
             for member in members:
-                a = _best_link(member)
+                if member.name == "a":
+                    a = member
+                else:
+                    a = _best_link(member)
                 if a is None:
                     items = []
                     break
-                href = urljoin(base, a["href"])
-                if not href.startswith("http") or not _same_site(href, base):
-                    items = []
-                    break
+                raw = (a.get("href") or "").strip()
+                if raw in ("", "#") or raw.lower().startswith("javascript"):
+                    href = ""
+                else:
+                    href = urljoin(base, raw)
+                    if not href.startswith("http") or not _same_site(href, base):
+                        items = []
+                        break
                 ctx = _clean(member.get_text(" "))
                 items.append({
                     "title": a.get_text(" "), "url": href,
-                    "date": parse_date(ctx), "snippet": ctx[:300],
+                    "date": _context_date(ctx), "snippet": ctx[:300],
                 })
             if len(items) < 3:
                 continue
@@ -291,7 +351,7 @@ def heading_items(body: bytes, base: str, exclude: str | None = None) -> list[di
         link = heading.find("a", href=True) or heading.find_parent("a", href=True)
         href = urljoin(base, link["href"]) if link else ""
         ctx = _clean(heading.parent.get_text(" "))[:300] if heading.parent else ""
-        items.append({"title": title, "url": href, "date": parse_date(ctx) or parse_date(title),
+        items.append({"title": title, "url": href, "date": _context_date(ctx) or parse_date(title),
                       "snippet": ctx})
     return _normalize_items(items, base, exclude)
 
@@ -409,11 +469,14 @@ def _strip_leading_noise(text: str) -> str:
 def fallback_summary(item: dict) -> str:
     """AI 요약이 없을 때: 원문 첫 문장을 짧게 정리한다."""
     text = _strip_leading_noise(item.get("snippet") or "")
+    text = re.sub(r"\s+", " ", text).strip()
+    # 목록이 함께 보여 주는 작성자·게시일 꼬리("관리자 07-05")를 떼어 낸다.
+    text = re.sub(r"\s*(관리자|admin|administrator|staff)\s+\d{1,2}[-./]\d{1,2}\s*$", "", text, flags=re.I)
     if text:
         sentence = re.split(r"(?<=[.!?。])\s", text)[0]
         if len(sentence) > 160:
             sentence = sentence[:157].rstrip() + "…"
-        return sentence
+        return sentence.strip()
     return ""
 
 

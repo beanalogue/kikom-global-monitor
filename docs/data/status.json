@@ -74,7 +74,7 @@
    "last_changed_at": null,
    "change_count": 0,
    "content_chars": 0,
-   "summary_ko": "한의학교육 평가인증 기준(KAS2022)과 편람, 평가인증 설명회, 사업계획 관련 공지가 게시되는 기관입니다. 홈페이지가 일시적으로 응답하지 않아 자동 확인이 되지 않으면 직접 열어 확인해 주세요.",
+   "summary_ko": "한의학교육 평가인증 기준(KAS2022)과 편람, 평가인증 설명회, 사업계획 관련 공지가 게시되는 기관입니다.",
    "summary_model": null,
    "excerpt": "",
    "baseline": false,
@@ -98,7 +98,13 @@
     "설명회",
     "사업계획"
    ],
-   "summary_kind": "page"
+   "summary_kind": "page",
+   "founded": "2004",
+   "accredits_ko": "한의과대학·한의학전문대학원의 한의학교육 과정",
+   "cycle_ko": "인증 판정 후 2년 뒤 모니터링 평가, 인증유예 시 1년 이내 재평가",
+   "standards_ko": "KAS2022(한의학교육 평가인증 기준)와 평가인증 편람",
+   "scope_ko": "제2주기 평가인증 체계(2017년~), 운영체계·교육·교수·학생·시설·성과 6개 영역",
+   "topic_tag": "인증기준·편람"
   },
   {
    "id": "jlom",
@@ -223,7 +229,12 @@
     "WHO",
     "총회"
    ],
-   "summary_kind": "item"
+   "summary_kind": "item",
+   "founded": "2005",
+   "accredits_ko": "평가인증기관은 아니며 일본 전통의학계 공동 대응 창구",
+   "standards_ko": "ISO/TC 249, WHO ICD-11 전통의학 표준화 대응",
+   "scope_ko": "일본 전통의학 관련 4개 학회와 2개 WHO 협력센터 연락체",
+   "topic_tag": "학술·국제회의"
   },
   {
    "id": "ayush",
@@ -275,7 +286,7 @@
    "last_changed_at": null,
    "change_count": 0,
    "content_chars": 10361,
-   "summary_ko": "인도 전통의학(아유르베다·요가·우나니·시다)의 교육·연구·규제 정책과 산하 위원회 공고를 게시합니다. 화면이 스크립트로 구성되어 자동 수집이 일부 제한됩니다.",
+   "summary_ko": "인도 전통의학(아유르베다·요가·우나니·시다)의 교육·연구·규제 정책과 산하 위원회 공고를 게시하는 부처입니다. 새 공고는 홈페이지 'What's New' 목록에 올라옵니다.",
    "summary_model": null,
    "excerpt": "",
    "baseline": false,
@@ -287,7 +298,12 @@
     "규제",
     "공고"
    ],
-   "summary_kind": "page"
+   "summary_kind": "page",
+   "founded": "2014",
+   "accredits_ko": "아유르베다·요가·우나니·시다·동종요법 교육기관(산하 NCISM·NCH 경유)",
+   "standards_ko": "NCISM Act 2020에 따른 교육·규제, 산하 위원회 고시",
+   "scope_ko": "전통의학 교육·연구·규제 정책 총괄 부처",
+   "topic_tag": "면허·규제"
   },
   {
    "id": "dghs",
@@ -338,7 +354,7 @@
    "last_changed_at": null,
    "change_count": 0,
    "content_chars": 10799,
-   "summary_ko": "보건서비스총국은 덴푸열·홍역 등 감염병 대응 보도자료를 거의 매일 게시합니다. 전통의학 교육 인증과 직접 관련된 공지는 드물어, 인증 관련 변화는 별도 확인이 필요합니다.",
+   "summary_ko": "홍역 관련 보도자료를 2026년 12월 3일자로 게시했습니다. 방글라데시 보건서비스총국의 감염병 대응 소식입니다.",
    "summary_model": null,
    "excerpt": "",
    "baseline": false,
@@ -357,8 +373,8 @@
       "url": "https://dghs.gov.bd/pages/press-releases/6b11429d3d4bbba323ed90ea",
       "date": "2026-12-03",
       "snippet": "হাম প্রেস রিলিজ (০৩/১২/২০২৬)",
-      "summary_ko": "হাম প্রেস রিলিজ (০৩/১২/২০২৬)",
-      "summary_src": "auto"
+      "summary_ko": "홍역 관련 보도자료를 2026년 12월 3일자로 게시했습니다. 방글라데시 보건서비스총국의 감염병 대응 소식입니다.",
+      "summary_src": "curated"
      }
     ],
     "fresh": [],
@@ -370,7 +386,10 @@
     "감염병 대응",
     "보건정책"
    ],
-   "summary_kind": "page"
+   "summary_kind": "item",
+   "accredits_ko": "전통의학 교육 인증은 별도 위원회 소관, 총국은 보건서비스 총괄",
+   "standards_ko": "보건부 고시·법령",
+   "topic_tag": "일반·기타"
   },
   {
    "id": "thaimed",
@@ -421,7 +440,7 @@
    "last_changed_at": null,
    "change_count": 0,
    "content_chars": 0,
-   "summary_ko": "태국 전통의학 의료인의 면허 등록과 교육과정 인증을 담당하는 법정 위원회입니다. 해외 네트워크 접속이 차단되어 자동 확인이 되지 않으므로 공지·인증기준을 직접 열어 확인해 주세요.",
+   "summary_ko": "태국 전통의학 의료인의 면허 등록과 교육과정 인증을 담당하는 법정 위원회입니다.",
    "summary_model": null,
    "excerpt": "",
    "baseline": false,
@@ -444,7 +463,10 @@
     "인증기준",
     "공지"
    ],
-   "summary_kind": "page"
+   "summary_kind": "page",
+   "accredits_ko": "태국 전통의학 의료인의 면허 등록과 교육과정 인증",
+   "standards_ko": "면허 등록 기준·교육과정 인증 기준",
+   "topic_tag": "면허·규제"
   },
   {
    "id": "tcmpb",
@@ -569,7 +591,11 @@
     "징계 결정",
     "등록기준"
    ],
-   "summary_kind": "item"
+   "summary_kind": "item",
+   "accredits_ko": "전통중의학(TCM) 의료인의 등록·면허",
+   "cycle_ko": "등록 갱신·임상역량평가(CE) 요건 운영",
+   "standards_ko": "등록 기준과 임상 권고(예: 2027년 1월 시행 침술 치료방법 권고)",
+   "topic_tag": "면허·규제"
   },
   {
    "id": "nccaom",
@@ -693,7 +719,11 @@
     "시험",
     "기관 개편"
    ],
-   "summary_kind": "item"
+   "summary_kind": "item",
+   "accredits_ko": "침구·약초의학 실무자의 국가 자격 인증",
+   "standards_ko": "국가 자격 인증 시험·재인증(recertification) 기준",
+   "scope_ko": "2026년 1월 NCCAOM에서 NCBAHM으로 기관명·체계 개편",
+   "topic_tag": "면허·규제"
   },
   {
    "id": "acatm",
@@ -743,7 +773,7 @@
    "last_changed_at": null,
    "change_count": 0,
    "content_chars": 2336,
-   "summary_ko": "인증 절차·기준 문서와 국제 인증기관 목록을 제공하며, 별도 뉴스 게시판은 운영하지 않습니다. 인증 관련 변경은 인증 절차·기준 페이지를 직접 확인해 주세요.",
+   "summary_ko": "미국 대체·전통의학 교육 프로그램을 인증하는 민간 위원회로, 인증 절차·기준 문서와 국제 인증기관 디렉터리를 제공합니다.",
    "summary_model": null,
    "excerpt": "",
    "baseline": false,
@@ -754,7 +784,10 @@
     "국제 기관",
     "회비"
    ],
-   "summary_kind": "page"
+   "summary_kind": "page",
+   "accredits_ko": "미국 대체·전통의학 교육 프로그램(기관·전문가 인증)",
+   "standards_ko": "ACATM 인증 절차·기준 문서와 국제 인증기관 디렉터리",
+   "topic_tag": "인증기준·편람"
   },
   {
    "id": "acahm",
@@ -878,7 +911,11 @@
     "연차보고서",
     "비용조사"
    ],
-   "summary_kind": "item"
+   "summary_kind": "item",
+   "accredits_ko": "침술·한약(동아시아의학) 교육 프로그램",
+   "cycle_ko": "기준 개정 시 공개 의견 수렴, 연차보고서·프로그램 비용조사 공개",
+   "standards_ko": "Comprehensive Standards and Criteria(포괄 기준·준거)",
+   "topic_tag": "인증기준·편람"
   },
   {
    "id": "cnme",
@@ -1002,7 +1039,10 @@
     "공개 세션",
     "사무국장"
    ],
-   "summary_kind": "item"
+   "summary_kind": "item",
+   "accredits_ko": "자연의학 박사(ND) 교육 프로그램",
+   "standards_ko": "CNME 인증 기준(Doctor of Naturopathic Medicine 프로그램)",
+   "topic_tag": "인증기준·편람"
   },
   {
    "id": "nama",
@@ -1102,7 +1142,10 @@
     "직업 윤리",
     "협회 운영"
    ],
-   "summary_kind": "item"
+   "summary_kind": "item",
+   "accredits_ko": "아유르베다 교육·자격 기준 제시(전문직 협회)",
+   "standards_ko": "협회 교육·직업윤리 기준, 연례 학술대회",
+   "topic_tag": "학술·국제회의"
   },
   {
    "id": "baab",
@@ -1185,7 +1228,10 @@
     "교육 기준",
     "인증"
    ],
-   "summary_kind": "item"
+   "summary_kind": "item",
+   "accredits_ko": "영국 침술 학위과정",
+   "standards_ko": "BAAB 인증 기준 문서",
+   "topic_tag": "인증기준·편람"
   },
   {
    "id": "bacc",
@@ -1309,7 +1355,10 @@
     "안전",
     "전문직 기준"
    ],
-   "summary_kind": "item"
+   "summary_kind": "item",
+   "accredits_ko": "침술사 회원 등록·인정",
+   "standards_ko": "회원 등록·윤리·교육 기준",
+   "topic_tag": "면허·규제"
   },
   {
    "id": "tcmab",
@@ -1432,7 +1481,10 @@
     "인증과정",
     "ATCM"
    ],
-   "summary_kind": "item"
+   "summary_kind": "item",
+   "accredits_ko": "영국 중의학(TCM) 교육과정",
+   "standards_ko": "TCMAB 인증 기준(ATCM 산하)",
+   "topic_tag": "인증기준·편람"
   },
   {
    "id": "ehtpa",
@@ -1484,7 +1536,7 @@
    "last_changed_at": null,
    "change_count": 0,
    "content_chars": 0,
-   "summary_ko": "유럽 약초·전통의학 실무자 단체들의 연합으로, 교육·규제 기준 조정 소식을 게시합니다. 보안 검증으로 자동 접속이 막혀 직접 확인이 필요합니다.",
+   "summary_ko": "유럽 약초·전통의학 실무자 단체들의 연합으로, 회원단체의 교육·규제 기준을 조정합니다.",
    "summary_model": null,
    "excerpt": "",
    "baseline": false,
@@ -1507,7 +1559,10 @@
     "규제",
     "유럽"
    ],
-   "summary_kind": "page"
+   "summary_kind": "page",
+   "accredits_ko": "유럽 약초·전통의학 교육과정(회원단체 경유)",
+   "standards_ko": "교육·규제 기준 조정, 회원단체 기준 문서",
+   "topic_tag": "인증기준·편람"
   },
   {
    "id": "etcma",
@@ -1557,7 +1612,7 @@
    "last_changed_at": null,
    "change_count": 0,
    "content_chars": 0,
-   "summary_ko": "유럽 각국 중의학 협회의 연합체로, 교육·안전 기준 공유 소식을 게시합니다. 브라우저 보안 검증으로 자동 접속이 막혀 직접 확인이 필요합니다.",
+   "summary_ko": "유럽 각국 중의학 협회의 연합체로, 교육·안전 기준을 공유합니다.",
    "summary_model": null,
    "excerpt": "",
    "baseline": false,
@@ -1580,7 +1635,10 @@
     "안전 기준",
     "유럽"
    ],
-   "summary_kind": "page"
+   "summary_kind": "page",
+   "accredits_ko": "유럽 각국 중의학 협회(회원단체) 기준 공유",
+   "standards_ko": "교육·안전 기준 공유",
+   "topic_tag": "면허·규제"
   },
   {
    "id": "fht",
@@ -1703,7 +1761,10 @@
     "회원 소식",
     "학술행사"
    ],
-   "summary_kind": "item"
+   "summary_kind": "item",
+   "accredits_ko": "보완요법 교육과정과 회원 자격",
+   "standards_ko": "인정 요법 목록·회원 기준",
+   "topic_tag": "인증기준·편람"
   },
   {
    "id": "epasa",
@@ -1786,7 +1847,11 @@
     "판례",
     "남아공"
    ],
-   "summary_kind": "item"
+   "summary_kind": "item",
+   "founded": "1987",
+   "accredits_ko": "민족의학(에스노메디신) 실무자 등록·교육기관 인증",
+   "standards_ko": "실무자 등록 기준·교육기관 인증",
+   "topic_tag": "면허·규제"
   },
   {
    "id": "tmpc",
@@ -1837,7 +1902,7 @@
    "last_changed_at": null,
    "change_count": 0,
    "content_chars": 0,
-   "summary_ko": "가나 전통·대체의학 실무자를 등록·규제하는 법정 위원회입니다. 가나 현지 네트워크가 아니면 접속이 차단되어 직접 확인이 필요합니다.",
+   "summary_ko": "가나 전통·대체의학 실무자를 등록·규제하는 법정 위원회입니다.",
    "summary_model": null,
    "excerpt": "",
    "baseline": false,
@@ -1860,7 +1925,10 @@
     "규제",
     "공지"
    ],
-   "summary_kind": "page"
+   "summary_kind": "page",
+   "accredits_ko": "가나 전통·대체의학 실무자 등록",
+   "standards_ko": "법정 위원회 등록·규제 기준",
+   "topic_tag": "면허·규제"
   },
   {
    "id": "atms",
@@ -1984,7 +2052,10 @@
     "어워드",
     "교육 보조금"
    ],
-   "summary_kind": "item"
+   "summary_kind": "item",
+   "accredits_ko": "요법별 교육·회원 기준 운영",
+   "standards_ko": "회원 교육 기준·보험·전문성 요건",
+   "topic_tag": "면허·규제"
   },
   {
    "id": "nzamh",
@@ -2067,7 +2138,10 @@
     "규제 대응",
     "약초학"
    ],
-   "summary_kind": "item"
+   "summary_kind": "item",
+   "accredits_ko": "의료약초학자 회원 자격",
+   "standards_ko": "교육·임상 기준",
+   "topic_tag": "면허·규제"
   },
   {
    "id": "inqaahe",
@@ -2120,7 +2194,7 @@
    "last_changed_at": null,
    "change_count": 0,
    "content_chars": 2362,
-   "summary_ko": "고등교육 질보증 기관의 국제 네트워크로, 뉴스·간행물·행사 소식을 게시합니다. 목록이 스크립트로 표시되어 자동 수집이 제한적입니다.",
+   "summary_ko": "고등교육 질보증 기관의 국제 네트워크로, 뉴스·간행물·행사 소식과 ISG 정합성 검토 결과를 게시합니다.",
    "summary_model": null,
    "excerpt": "",
    "baseline": false,
@@ -2143,7 +2217,11 @@
     "국제 네트워크",
     "행사"
    ],
-   "summary_kind": "page"
+   "summary_kind": "page",
+   "accredits_ko": "고등교육 질보증 기관(회원 300+ 기관)",
+   "standards_ko": "ISG(International Standards and Guidelines) 정합성 검토",
+   "scope_ko": "질보증 기관 국제 네트워크, ISG Alignment·역량강화 사업",
+   "topic_tag": "인증기준·편람"
   },
   {
    "id": "chea",
@@ -2266,7 +2344,10 @@
     "인정(recognition)",
     "정책 성명"
    ],
-   "summary_kind": "item"
+   "summary_kind": "item",
+   "accredits_ko": "미국 고등교육 인증기관 조정·국제 품질보증(CIQG)",
+   "standards_ko": "연방 인정(recognition) 기준, CIQG 국제 품질보증 원칙",
+   "topic_tag": "인증기준·편람"
   },
   {
    "id": "apqn",
@@ -2318,7 +2399,7 @@
    "last_changed_at": null,
    "change_count": 0,
    "content_chars": 2904,
-   "summary_ko": "아시아·태평양 지역 고등교육 질보증 기관 네트워크로, 소식과 행사 안내를 게시합니다. 자동 접속이 제한될 수 있어 직접 확인이 필요합니다.",
+   "summary_ko": "아시아·태평양 지역 고등교육 질보증 기관 네트워크로, 소식과 행사 안내를 게시합니다.",
    "summary_model": null,
    "excerpt": "",
    "baseline": false,
@@ -2341,7 +2422,10 @@
     "행사",
     "소식"
    ],
-   "summary_kind": "page"
+   "summary_kind": "page",
+   "accredits_ko": "아시아·태평양 지역 질보증 기관 네트워크",
+   "standards_ko": "역내 질보증 기준·역량강화 사업",
+   "topic_tag": "인증기준·편람"
   },
   {
    "id": "qaa",
@@ -2466,7 +2550,10 @@
     "자문단",
     "고등교육"
    ],
-   "summary_kind": "item"
+   "summary_kind": "item",
+   "accredits_ko": "영국 고등·제3기 교육기관의 질보증",
+   "standards_ko": "UK Quality Code for Higher Education",
+   "topic_tag": "인증기준·편람"
   },
   {
    "id": "enqa",
@@ -2591,7 +2678,11 @@
     "EQAF",
     "국제 전문가"
    ],
-   "summary_kind": "item"
+   "summary_kind": "item",
+   "accredits_ko": "유럽 고등교육 질보증 기관(회원)",
+   "standards_ko": "ESG(Standards and Guidelines for Quality Assurance in the EHEA)",
+   "scope_ko": "ESG 개정(2027) 작업과 EQAF 등 유럽 질보증 협력",
+   "topic_tag": "인증기준·편람"
   },
   {
    "id": "wfme",
@@ -2715,7 +2806,10 @@
     "WHO 협력",
     "임원 선출"
    ],
-   "summary_kind": "item"
+   "summary_kind": "item",
+   "accredits_ko": "의학교육 인증기관 승인(recognition)",
+   "standards_ko": "WFME Global Standards for medical education",
+   "topic_tag": "인증기준·편람"
   },
   {
    "id": "who-tcm",
@@ -2831,7 +2925,11 @@
     "전통의학 보고서",
     "WHO"
    ],
-   "summary_kind": "item"
+   "summary_kind": "item",
+   "accredits_ko": "평가인증기관은 아니며 국제 기준·통계 출처",
+   "standards_ko": "WHO 전통의학 전략, 2025–2034 T&CM 글로벌 연구 의제",
+   "scope_ko": "전통·보완·통합의학 주제 페이지와 간행물",
+   "topic_tag": "학술·국제회의"
   },
   {
    "id": "ncism",
@@ -2882,7 +2980,7 @@
    "last_changed_at": null,
    "change_count": 0,
    "content_chars": 36351,
-   "summary_ko": "인도 아유르베다·시다·우나니 교육기관의 인증을 담당하는 국가위원회로, 회람(circular)과 공지를 게시합니다. 화면이 스크립트로 구성되어 자동 수집이 일부 제한됩니다.",
+   "summary_ko": "인도 아유르베다·시다·우나니·소와릭파 교육기관의 인증을 담당하는 국가위원회로, 회람(circular)과 공지를 게시합니다.",
    "summary_model": null,
    "excerpt": "",
    "baseline": false,
@@ -2905,7 +3003,11 @@
     "인증",
     "시험"
    ],
-   "summary_kind": "page"
+   "summary_kind": "page",
+   "accredits_ko": "아유르베다·시다·우나니·소와릭파 교육기관",
+   "standards_ko": "NCISM Act 2020과 최소 필수 기준(MES 2022)",
+   "scope_ko": "회람(circular)·공지로 인정·심사·교원 기준을 고시",
+   "topic_tag": "면허·규제"
   },
   {
    "id": "cmba",
@@ -2956,7 +3058,7 @@
    "last_changed_at": null,
    "change_count": 0,
    "content_chars": 10003,
-   "summary_ko": "호주 중의학·침술 의료인의 등록과 인증 교육과정을 관장하는 국가위원회(Ahpra 산하)로, 뉴스·공지를 게시합니다. 화면이 스크립트로 구성되어 자동 수집이 일부 제한됩니다.",
+   "summary_ko": "호주 중의학·침술 의료인의 등록과 인증 교육과정을 관장하는 국가위원회(Ahpra 산하)로, 뉴스·공지를 게시합니다.",
    "summary_model": null,
    "excerpt": "",
    "baseline": false,
@@ -2979,7 +3081,10 @@
     "인증 교육과정",
     "공지"
    ],
-   "summary_kind": "page"
+   "summary_kind": "page",
+   "accredits_ko": "중의학·침술 의료인 등록과 인증 교육과정",
+   "standards_ko": "등록 기준·인증 교육과정 기준(Ahpra 국가위원회 체계)",
+   "topic_tag": "면허·규제"
   }
  ]
 }
