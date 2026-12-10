@@ -185,7 +185,10 @@ def _normalize_items(items, base, exclude, min_title=12):
 
 
 def feed_items(body: bytes, base: str, exclude: str | None = None) -> list[dict]:
-    soup = BeautifulSoup(body, "xml")
+    try:
+        soup = BeautifulSoup(body, "xml")
+    except Exception:  # noqa: BLE001 - XML 파서가 없는 환경에서는 기본 파서로 읽는다
+        soup = BeautifulSoup(body, "html.parser")
     entries = soup.find_all("item") or soup.find_all("entry")
     items = []
     for entry in entries:
