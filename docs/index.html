@@ -20,7 +20,8 @@
   }
   *{box-sizing:border-box}
   [hidden]{display:none !important}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%; scroll-padding-top:calc(var(--top-h, 72px) + 12px); scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
@@ -31,8 +32,7 @@
   code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.86em}
 
   /* header */
-  .top{background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:30}
-  .top-in{display:flex; align-items:center; gap:14px; padding:14px 0; flex-wrap:wrap}
+  .top{background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:30}  .top-in{display:flex; align-items:center; gap:14px; padding:14px 0; flex-wrap:wrap}
   .mark{
     width:38px; height:38px; border-radius:11px; flex:none;
     background:linear-gradient(135deg,var(--teal) 0%,#1B4332 100%);
@@ -178,7 +178,12 @@
   .new-banner .btn{background:#fff; white-space:nowrap}
 
   /* 보기 탭 */
-  .viewtabs{display:flex; gap:4px; margin:22px 0 0; border-bottom:1px solid var(--line); flex-wrap:wrap}
+  /* 고정 헤더(.top) 바로 아래에 붙어 있어야 스크롤 중에도 탭이 가려지지 않고 눌린다. */
+  .viewtabs{
+    display:flex; gap:4px; margin:14px 0 0; border-bottom:1px solid var(--line); flex-wrap:wrap;
+    position:sticky; top:var(--top-h, 72px); z-index:20; background:var(--bg);
+    padding-top:4px;
+  }
   .vtab{
     border:1px solid transparent; border-bottom:2px solid transparent; background:none; font:inherit;
     font-size:13px; font-weight:700; color:var(--muted); padding:9px 14px; border-radius:10px 10px 0 0; cursor:pointer;
@@ -186,6 +191,18 @@
   .vtab:hover{color:var(--ink); background:#F1F5F9}
   .vtab[aria-pressed="true"]{color:var(--teal-dark); border-bottom-color:var(--teal); background:#fff}
   .vtab .n{font-size:11px; font-weight:700; color:var(--muted); margin-left:5px}
+
+  /* 빠른 필터 프리셋 */
+  .presets{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin:14px 0 2px}
+  .presets .lab{font-size:11.5px; font-weight:700; color:var(--muted); letter-spacing:.02em; margin-right:2px}
+  .preset{
+    border:1px solid var(--line); background:#fff; color:#334155; font:inherit; font-size:12.5px; font-weight:650;
+    padding:6px 11px; border-radius:999px; cursor:pointer; display:inline-flex; align-items:center; gap:5px;
+    transition:.15s;
+  }
+  .preset:hover{border-color:#CBD5E1; background:#F8FAFC}
+  .preset[aria-pressed="true"]{background:var(--teal); border-color:var(--teal); color:#fff}
+  .preset .n{font-size:10.5px; font-weight:700; opacity:.75}
 
   /* 평가인증 기준 비교표 */
   .cmp-tools{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:12px 0 10px}
@@ -209,6 +226,24 @@
   .cmp-table .c-country{white-space:nowrap}
   .cmp-table .empty-cell{color:#94A3B8}
   .cmp-table .new-dot{display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--green); margin-right:6px; vertical-align:middle}
+  /* 한평원(IKMEE) 기준선 행 */
+  .cmp-table tbody tr.baseline{background:var(--teal-50); box-shadow:inset 3px 0 0 var(--teal)}
+  .cmp-table tbody tr.baseline td{color:#134E4A}
+  .cmp-table tbody tr.baseline .c-name{color:var(--teal-dark)}
+  .cmp-badge{
+    display:inline-block; font-size:10px; font-weight:800; letter-spacing:.02em; color:#fff; background:var(--teal);
+    border-radius:999px; padding:2px 7px; margin-right:6px; vertical-align:middle;
+  }
+  .cmp-name{background:none; border:0; padding:0; font:inherit; font-weight:700; color:inherit; text-align:left; cursor:pointer; text-decoration:underline; text-decoration-color:#99F6E4; text-underline-offset:3px}
+  .cmp-name:hover{color:var(--teal-dark); text-decoration-color:var(--teal)}
+  .cmp-table tbody tr:hover .cmp-name{color:var(--teal-dark)}
+  /* 비영어권 제목: 한국어 제목을 먼저, 원문제목은 작게 */
+  .t-ko{font-weight:650}
+  .t-orig{display:block; font-size:11.3px; line-height:1.45; color:#7C8A9C; margin-top:2px; word-break:break-word}
+  .updates .t-orig{margin-top:3px}
+  /* 비교표에서 카드로 이동했을 때 잠깐 강조 */
+  .card.focus{box-shadow:0 0 0 3px rgba(15,118,110,.38), 0 14px 32px -14px rgba(15,23,42,.3); border-color:var(--teal)}
+
   @media (max-width:760px){
     .new-banner{gap:8px 12px}
     .new-banner .nb-list{flex-basis:100%; order:3}
@@ -368,6 +403,37 @@
     .t-head,.t-more{padding-left:14px; padding-right:14px}
     .fact{grid-template-columns:56px minmax(0,1fr); font-size:11.8px}
   }
+  /* 인쇄·PDF(회의 배포용) */
+  .print-only{display:none}
+  @media print{
+    @page{ size:A4; margin:12mm 11mm }
+    html,body{background:#fff !important; color:#0F172A; font-size:10pt}
+    .top{position:static; border-bottom:1px solid #CBD5E1}
+    .top-right,.viewtabs,.presets,.controls,.filter-row,.export-row,.map-block,
+    .new-banner,#timelineBlock,#grid,#cmpSection,.block,.digest,.t-more,.btn,.detail,.visit,
+    #detailModal,#manualModal,.toast,footer,.limits,.method{display:none !important}
+    .wrap{max-width:none; padding:0}
+    .hero{padding:0 0 6pt}
+    .hero h1{font-size:16pt; line-height:1.3; margin:0 0 4pt}
+    .hero .lede{font-size:9pt; color:#334155}
+    .stats{grid-template-columns:repeat(4,1fr); gap:6pt; margin:8pt 0}
+    .stat{border:1px solid #CBD5E1; box-shadow:none; padding:6pt 8pt}
+    .stat .v{font-size:16pt}
+    .grid,#cmpSection,.changelog{display:none !important}
+    .print-only{display:block !important}
+    .print-only h2{font-size:12pt; margin:10pt 0 4pt; padding-bottom:2pt; border-bottom:1.5px solid var(--teal)}
+    .print-table{width:100%; border-collapse:collapse; font-size:8.2pt; margin:0 0 8pt}
+    .print-table th{background:#F1F5F9; text-align:left; padding:3pt 4pt; border:1px solid #CBD5E1; font-size:7.8pt}
+    .print-table td{padding:3pt 4pt; border:1px solid #E2E8F0; vertical-align:top; line-height:1.35}
+    .print-table tr.baseline td{background:#F0FDFA; font-weight:600}
+    .print-table tr{break-inside:avoid}
+    .print-list{margin:0; padding-left:12pt; font-size:8.6pt; line-height:1.5}
+    .print-list li{margin:0 0 2.5pt}
+    .print-note{font-size:7.6pt; color:#64748B; margin-top:4pt}
+    .print-only{break-inside:auto}
+    .print-only h2{break-after:avoid}
+    .print-only .print-note{break-before:avoid}
+  }
 </style>
 </head>
 <body>
@@ -447,6 +513,17 @@
     </div>
   </section>
 
+  <div class="presets" id="presets" role="group" aria-label="빠른 필터">
+    <span class="lab">빠른 필터</span>
+    <button class="preset" type="button" data-preset="all" aria-pressed="true">전체</button>
+    <button class="preset" type="button" data-preset="week" aria-pressed="false">이번 주 신규만<span class="n" id="pvWeek"></span></button>
+    <button class="preset" type="button" data-preset="check" aria-pressed="false">직접 확인 필요만<span class="n" id="pvCheck"></span></button>
+    <button class="preset" type="button" data-preset="asia" aria-pressed="false">아시아<span class="n" id="pvAsia"></span></button>
+    <button class="preset" type="button" data-preset="europe" aria-pressed="false">유럽<span class="n" id="pvEurope"></span></button>
+    <button class="preset" type="button" data-preset="americas" aria-pressed="false">북미<span class="n" id="pvAmericas"></span></button>
+    <button class="preset" type="button" data-preset="cycle" aria-pressed="false">평가주기 5년 이하<span class="n" id="pvCycle"></span></button>
+  </div>
+
   <div class="controls">
     <div class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
@@ -522,6 +599,9 @@
     </div>
     <div class="limits" id="limits"></div>
   </section>
+
+  <!-- 인쇄·PDF 전용 요약(화면에서는 숨김) -->
+  <section class="print-only" id="printView" aria-label="인쇄용 요약"></section>
 </main>
 
 <footer>
@@ -603,9 +683,10 @@
   var TIMELINE_PAGE = 8;
 
   var state = { status: "all", region: "all", topic: "all", q: "", timelineAll: false,
-                view: "cards", cmpOnly: false, cmpSort: { key: "fill", dir: "desc" } };
+                view: "cards", cmpOnly: false, cmpSort: { key: "fill", dir: "desc" }, maxCycle: 0 };
   var DATA = null;
   var map = null, layer = null, markers = {};
+  var BASELINE_ID = "ikmee";   // 한평원(IKMEE) — 국제 비교의 기준선으로 고정
 
   var REGION_ORDER = ["아시아", "아메리카", "유럽", "아프리카", "오세아니아", "국제"];
 
@@ -683,6 +764,39 @@
     }).length;
   }
 
+  // 평가 주기에서 가장 짧은 주기를 햇수로 읽는다("4~6년" → 4, "5년 주기" → 5, "2년 뒤 모니터링" → 2).
+  function cycleYears(a) {
+    var text = a && a.cycle_ko ? String(a.cycle_ko) : "";
+    if (!text) return null;
+    var m = text.match(/(\d{1,2})\s*(?:~|-|∼|–)?\s*(?:\d{1,2})?\s*년/);
+    if (!m) return null;
+    var years = parseInt(m[1], 10);
+    return isNaN(years) ? null : years;
+  }
+
+  // 비영어권 제목: 한국어 제목을 먼저, 원문제목은 작게 아래에
+  function titleHTML(item) {
+    var ko = item && item.title_ko ? String(item.title_ko).trim() : "";
+    var orig = item && item.title ? String(item.title) : "";
+    if (!ko || ko === orig) return esc(orig);
+    return '<span class="t-ko">' + esc(ko) + '</span><span class="t-orig">' + esc(orig) + "</span>";
+  }
+
+  // 고정 헤더·보기탭에 가리지 않게 목표 위치로 스크롤
+  function stickyOffset() {
+    var h = document.querySelector(".top"), t = document.querySelector(".viewtabs");
+    return (h ? h.getBoundingClientRect().height : 0) + (t ? t.getBoundingClientRect().height : 0) + 10;
+  }
+  function scrollToEl(node, block) {
+    if (!node) return;
+    var y = node.getBoundingClientRect().top + window.pageYOffset - (block === "center" ? 0 : stickyOffset());
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+  }
+  function measureHeader() {
+    var h = document.querySelector(".top");
+    if (h) document.documentElement.style.setProperty("--top-h", Math.round(h.getBoundingClientRect().height) + "px");
+  }
+
   function latestDate(a) {
     var best = "";
     itemsOf(a).forEach(function (i) { if (i.date && i.date > best) best = i.date; });
@@ -739,7 +853,7 @@
       var u = a.updates || {};
       itemsOf(a).forEach(function (i) {
         out.push({
-          agency: a, date: i.date || "", title: i.title || "", summary: i.summary_ko || "",
+          agency: a, date: i.date || "", title: i.title || "", title_ko: i.title_ko || "", summary: i.summary_ko || "",
           tag: i.topic_tag || topicOf(a), url: i.url || u.url || a.url, kind: "news"
         });
       });
@@ -771,9 +885,12 @@
     el("timelineList").innerHTML = shown.map(function (e) {
       var d = daysAgo(e.date);
       var isNew = d !== null && d <= 14;
-      var titleHTML = e.url
-        ? '<a href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">' + esc(e.title) + ' <span aria-hidden="true">↗</span></a>'
+      var tTitle = e.title_ko
+        ? '<span class="t-ko">' + esc(e.title_ko) + '</span><span class="t-orig">' + esc(e.title) + "</span>"
         : esc(e.title);
+      var titleLine = e.url
+        ? '<a href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">' + tTitle + ' <span aria-hidden="true">↗</span></a>'
+        : tTitle;
       var dateHTML = e.date
         ? '<b>' + esc(e.date.slice(5, 7)) + "." + esc(e.date.slice(8, 10)) + '</b>' + esc(e.date.slice(0, 4))
         : "날짜<br>미상";
@@ -785,7 +902,7 @@
           (e.kind === "manual" ? '<span class="t-tag" style="background:#ECFDF5;border-color:#A7F3D0;color:#065F46">담당자 확인</span>' : "") +
           (isNew ? '<span class="t-new">NEW</span>' : "") +
         '</div>' +
-        '<p class="t-title">' + titleHTML + '</p>' +
+        '<p class="t-title">' + titleLine + '</p>' +
         (e.summary ? '<p class="t-sum">' + esc(e.summary) + '</p>' : "") +
         '</div></li>';
     }).join("");
@@ -946,12 +1063,55 @@
       }).join("");
   }
 
+  /* ---------------- 빠른 필터 프리셋 ---------------- */
+  function presetCounts() {
+    return {
+      week: DATA.agencies.filter(isNew).length,
+      check: DATA.agencies.filter(function (a) { return stateOf(a) === "error"; }).length,
+      asia: DATA.agencies.filter(function (a) { return a.region === "아시아"; }).length,
+      europe: DATA.agencies.filter(function (a) { return a.region === "유럽"; }).length,
+      americas: DATA.agencies.filter(function (a) { return a.region === "아메리카"; }).length,
+      cycle: DATA.agencies.filter(function (a) { var y = cycleYears(a); return y !== null && y <= 5; }).length
+    };
+  }
+  function activePreset() {
+    if (state.maxCycle === 5) return "cycle";
+    if (state.q || state.topic !== "all") return "";
+    if (state.region === "all") {
+      if (state.status === "new") return "week";
+      if (state.status === "error") return "check";
+      if (state.status === "all") return "all";
+      return "";
+    }
+    if (state.status !== "all") return "";
+    if (state.region === "아시아") return "asia";
+    if (state.region === "유럽") return "europe";
+    if (state.region === "아메리카") return "americas";
+    return "";
+  }
+  function renderPresets() {
+    if (!el("presets")) return;
+    var c = presetCounts();
+    [["pvWeek", c.week], ["pvCheck", c.check], ["pvAsia", c.asia],
+     ["pvEurope", c.europe], ["pvAmericas", c.americas], ["pvCycle", c.cycle]].forEach(function (p) {
+      if (el(p[0])) el(p[0]).textContent = p[1];
+    });
+    var cur = activePreset();
+    document.querySelectorAll("[data-preset]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-preset") === cur));
+    });
+  }
+
   function matches(a) {
     var q = state.q.trim().toLowerCase();
     if (state.status === "new" && !isNew(a)) return false;
     if (state.status !== "all" && state.status !== "new" && stateOf(a) !== state.status) return false;
     if (state.region !== "all" && a.region !== state.region) return false;
     if (state.topic !== "all" && topicOf(a) !== state.topic) return false;
+    if (state.maxCycle) {
+      var years = cycleYears(a);
+      if (years === null || years > state.maxCycle) return false;
+    }
     if (!q) return true;
     return [a.name_ko, a.name_en, a.acronym, a.former_acronym, a.country, a.role, a.field,
       (a.geo && a.geo.city) || "", topicOf(a), a.standards_ko || "", (a.keywords || []).join(" ")]
@@ -1027,6 +1187,11 @@
       if (vx && !vy) return -1;
       return (vx < vy ? -1 : vx > vy ? 1 : 0) * dir;
     });
+    // 한평원(IKMEE)은 정렬과 상관없이 맨 위에 기준선으로 고정한다.
+    var baseline = rows.filter(function (a) { return a.id === BASELINE_ID; });
+    if (baseline.length) {
+      rows = baseline.concat(rows.filter(function (a) { return a.id !== BASELINE_ID; }));
+    }
     return rows;
   }
 
@@ -1036,7 +1201,8 @@
     var rows = cmpRows();
     var cycleN = DATA.agencies.filter(function (a) { return a.cycle_ko; }).length;
     var foundedN = DATA.agencies.filter(function (a) { return a.founded; }).length;
-    el("cmpCaption").textContent = rows.length + "개 기관 · 행을 누르면 기관 상세가 열립니다. 위 검색·필터가 표에도 적용됩니다. " +
+    el("cmpCaption").textContent = rows.length + "개 기관 · 기관명을 누르면 기관 카드로 이동합니다. 위 검색·필터가 표에도 적용됩니다. " +
+      "한국한의학교육평가원(IKMEE)을 기준선으로 맨 위에 고정했습니다. " +
       "평가 주기·설립연도는 기관이 공개한 경우에만 표기합니다(주기 " + cycleN + "곳 · 설립 " + foundedN + "곳).";
     document.querySelectorAll(".cmp-table th button").forEach(function (b) {
       var arrow = b.querySelector(".arrow");
@@ -1044,10 +1210,13 @@
         ? (state.cmpSort.dir === "asc" ? "▲" : "▼") : "";
     });
     body.innerHTML = rows.map(function (a) {
+      var base = a.id === BASELINE_ID;
       var cells = CMP_COLS.map(function (c) {
         if (c.key === "name") {
-          return '<td class="c-name">' + (isNew(a) ? '<span class="new-dot" title="이번 주 신규 변동"></span>' : "") +
-            esc(a.name_ko) + "<small>" + esc(a.acronym) + (a.name_en ? " · " + esc(a.name_en) : "") + "</small></td>";
+          return '<td class="c-name">' +
+            (base ? '<span class="cmp-badge">기준선</span>' : (isNew(a) ? '<span class="new-dot" title="이번 주 신규 변동"></span>' : "")) +
+            '<button class="cmp-name" type="button" data-goto="' + esc(a.id) + '" title="기관 카드에서 보기">' + esc(a.name_ko) + "</button>" +
+            "<small>" + esc(a.acronym) + (a.name_en ? " · " + esc(a.name_en) : "") + "</small></td>";
         }
         if (c.key === "country") {
           return '<td class="c-country" data-label="' + c.label + '">' + esc(a.country || "—") + "</td>";
@@ -1055,7 +1224,7 @@
         var v = a[c.key] || "";
         return '<td data-label="' + c.label + '"' + (v ? "" : ' class="empty-cell"') + ">" + (v ? esc(v) : "—") + "</td>";
       }).join("");
-      return '<tr tabindex="0" data-detail="' + esc(a.id) + '">' + cells + "</tr>";
+      return '<tr tabindex="0" data-detail="' + esc(a.id) + '"' + (base ? ' class="baseline"' : "") + ">" + cells + "</tr>";
     }).join("") || '<tr><td colspan="6" class="empty-cell">조건에 맞는 기관이 없습니다.</td></tr>';
   }
 
@@ -1064,12 +1233,21 @@
     el("grid").hidden = !cards;
     el("cmpSection").hidden = cards;
     if (el("exportRow")) el("exportRow").hidden = !cards;
+    // 카드 보기의 지도·타임라인은 비교표 보기에서 자리를 비운다(표가 바로 보이도록).
+    if (el("timelineBlock")) el("timelineBlock").hidden = !cards;
+    var mapBlock = document.querySelector(".map-block");
+    if (mapBlock) mapBlock.hidden = !cards;
     document.querySelectorAll(".vtab").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === state.view));
     });
     if (el("vtCards")) el("vtCards").textContent = DATA.agencies.length;
     if (el("vtTable")) el("vtTable").textContent = DATA.agencies.filter(hasFacts).length;
-    if (!cards) renderCmp();
+    if (!cards) {
+      renderCmp();
+      // 표가 화면 밖(지도·타임라인 아래)에 숨어 '눌러도 아무 일이 없는' 것처럼 보이지 않도록
+      // 필터 줄부터 보이게 하고 표를 곷바로 아래에 둔다.
+      scrollToEl(el("presets") || el("cmpSection"));
+    }
   }
 
   function cmpExportRows() {
@@ -1095,7 +1273,7 @@
     var d = fmtDay(item.date);
     var src = item.summary_src;
     var sum = item.summary_ko || "";
-    var title = esc(item.title);
+    var title = titleHTML(item);
     var link = item.url ? '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + title + ' <span aria-hidden="true">↗</span></a>' : title;
     var sumHTML = "";
     if (sum && src !== "auto") sumHTML = '<p class="s">' + esc(sum) + "</p>";
@@ -1219,16 +1397,50 @@
   }
 
   function focusCard(id) {
-    state.status = "all"; state.region = "all"; state.topic = "all"; state.q = "";
+    state.status = "all"; state.region = "all"; state.topic = "all"; state.q = ""; state.maxCycle = 0;
     el("q").value = "";
     state.view = "cards";
-    renderChips(); renderGrid(); renderView();
+    renderChips(); renderPresets(); renderGrid(); renderView();
     var node = document.getElementById("card-" + id);
     if (!node) return;
-    node.scrollIntoView({ behavior: "smooth", block: "center" });
-    node.style.transition = "box-shadow .3s";
-    node.style.boxShadow = "0 0 0 3px rgba(15,118,110,.35), 0 12px 30px -12px rgba(15,23,42,.25)";
-    setTimeout(function () { node.style.boxShadow = ""; }, 2200);
+    node.classList.add("focus");
+    var y = node.getBoundingClientRect().top + window.pageYOffset - stickyOffset() - 6;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    setTimeout(function () { node.classList.remove("focus"); }, 2600);
+  }
+
+  /* ---------------- 인쇄·PDF용 요약 ---------------- */
+  function printRows() {
+    var base = DATA.agencies.filter(function (a) { return a.id === BASELINE_ID; });
+    var others = DATA.agencies.filter(function (a) {
+      return a.id !== BASELINE_ID && hasFacts(a) && (a.id === "ikmee" || a.cycle_ko || a.accredits_ko);
+    }).sort(function (x, y) { return fillScore(y) - fillScore(x); }).slice(0, 9);
+    return base.concat(others);
+  }
+  function renderPrint() {
+    var box = el("printView");
+    if (!box || !DATA) return;
+    var s = DATA.summary || {};
+    var check = DATA.agencies.filter(function (a) { return pinState(a) === "check"; });
+    var head = '<h2>국제 평가인증기관 동향 요약</h2>' +
+      '<p class="print-note">점검 ' + esc(fmtTime(DATA.generated_at)) + " (KST) · 대상 " +
+      (s.total || DATA.agencies.length) + "개 기관 · 정상 확인 " + (s.ok || 0) + " · 새 소식 " +
+      (s.new_items || 0) + " · 직접 확인 필요 " + check.length +
+      (check.length ? " (" + check.map(function (a) { return esc(a.acronym); }).join(", ") + ")" : "") +
+      " · 아래 표는 한평원(IKMEE)을 기준선으로 공개 정보가 많은 10개 기관을 실었고, 전체 목록은 화면 비교표에 있습니다.</p>";
+    var table = '<table class="print-table"><thead><tr><th>기관명</th><th>국가</th><th>인증 대상</th><th>평가 주기</th><th>핵심 기준</th><th>설립</th></tr></thead><tbody>' +
+      printRows().map(function (a) {
+        return "<tr" + (a.id === BASELINE_ID ? ' class="baseline"' : "") + "><td>" + esc(a.name_ko) + " (" + esc(a.acronym) +
+          ")</td><td>" + esc(a.country || "—") + "</td><td>" + esc(a.accredits_ko || "—") + "</td><td>" +
+          esc(a.cycle_ko || "—") + "</td><td>" + esc(a.standards_ko || "—") + "</td><td>" + esc(a.founded || "—") + "</td></tr>";
+      }).join("") + "</tbody></table>";
+    var trends = timelineEntries().filter(function (e) { return e.title; }).slice(0, 5);
+    var list = '<h2>최근 주요 동향</h2><ul class="print-list">' + trends.map(function (e) {
+      var t = e.title_ko || e.title;
+      return "<li><b>" + esc(e.date || "—") + "</b> · " + esc(e.agency.acronym) + " — " + esc(String(t).slice(0, 110)) + "</li>";
+    }).join("") + "</ul>";
+    box.innerHTML = head +
+      '<h2>평가인증 기준 비교 (한평원 IKMEE 기준선)</h2>' + table + list;
   }
 
   /* ---------------- export ---------------- */
@@ -1308,7 +1520,7 @@
       body += items.length
         ? '<ul class="updates" style="gap:10px">' + items.map(function (i) {
             var d = fmtDay(i.date);
-            var link = i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer">' + esc(i.title) + " ↗</a>" : esc(i.title);
+            var link = i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer">' + titleHTML(i) + " ↗</a>" : titleHTML(i);
             var sum = i.summary_ko && i.summary_src !== "auto"
               ? '<p class="s">' + esc(i.summary_ko) + "</p>"
               : (i.summary_ko ? '<p class="s" style="color:#7C8A9C">원문 발췌 · ' + esc(i.summary_ko) + "</p>" : "");
@@ -1475,14 +1687,44 @@
       toast(rows.length + "개 기관 비교표를 CSV로 저장했습니다");
     });
     document.addEventListener("click", function (e) {
+      var ps = e.target.closest("[data-preset]");
+      if (ps) {
+        var key = ps.getAttribute("data-preset");
+        if (key === "all") {
+          state.status = "all"; state.region = "all"; state.topic = "all"; state.maxCycle = 0; state.q = "";
+          if (el("q")) el("q").value = "";
+        } else if (key === "week") {
+          state.status = state.status === "new" ? "all" : "new"; state.region = "all"; state.maxCycle = 0;
+        } else if (key === "check") {
+          state.status = state.status === "error" ? "all" : "error"; state.region = "all"; state.maxCycle = 0;
+        } else if (key === "asia") {
+          state.status = "all"; state.maxCycle = 0; state.region = state.region === "아시아" ? "all" : "아시아";
+        } else if (key === "europe") {
+          state.status = "all"; state.maxCycle = 0; state.region = state.region === "유럽" ? "all" : "유럽";
+        } else if (key === "americas") {
+          state.status = "all"; state.maxCycle = 0; state.region = state.region === "아메리카" ? "all" : "아메리카";
+        } else if (key === "cycle") {
+          state.maxCycle = state.maxCycle === 5 ? 0 : 5;
+          state.status = "all"; state.region = "all"; state.topic = "all";
+          if (state.maxCycle) { state.q = ""; if (el("q")) el("q").value = ""; }
+        }
+        renderChips(); renderPresets(); renderGrid(); renderCmp();
+        if (state.view === "cards") scrollToEl(el("grid"));
+        return;
+      }
       var s = e.target.closest("[data-state]");
-      if (s) { state.status = s.getAttribute("data-state"); renderChips(); renderGrid(); renderCmp(); return; }
+      if (s) { state.status = s.getAttribute("data-state"); renderChips(); renderPresets(); renderGrid(); renderCmp(); return; }
       var r = e.target.closest("[data-region]");
-      if (r) { state.region = r.getAttribute("data-region"); renderChips(); renderGrid(); renderCmp(); return; }
+      if (r) { state.region = r.getAttribute("data-region"); renderChips(); renderPresets(); renderGrid(); renderCmp(); return; }
       var t = e.target.closest("[data-topic]");
-      if (t) { state.topic = t.getAttribute("data-topic"); renderChips(); renderGrid(); renderCmp(); return; }
+      if (t) { state.topic = t.getAttribute("data-topic"); renderChips(); renderPresets(); renderGrid(); renderCmp(); return; }
       var v = e.target.closest("[data-view]");
-      if (v) { state.view = v.getAttribute("data-view"); renderView(); return; }
+      if (v) {
+        var to = v.getAttribute("data-view"), was = state.view;
+        state.view = to; renderView();
+        if (to === "cards" && was !== "cards") scrollToEl(el("grid"));
+        return;
+      }
       var so = e.target.closest(".cmp-table th [data-sort]");
       if (so) {
         var key = so.getAttribute("data-sort");
@@ -1492,8 +1734,8 @@
       }
       var no = e.target.closest("[data-newonly]");
       if (no) {
-        state.status = "new"; state.view = "cards";
-        renderChips(); renderGrid(); renderView();
+        state.status = "new"; state.view = "cards"; state.maxCycle = 0;
+        renderChips(); renderPresets(); renderGrid(); renderView();
         var grid = el("grid");
         if (grid && grid.scrollIntoView) grid.scrollIntoView({ behavior: "smooth", block: "start" });
         return;
@@ -1535,6 +1777,8 @@
   /* ---------------- boot ---------------- */
   function boot(d, changes) {
     DATA = d;
+    measureHeader();
+    window.addEventListener("resize", measureHeader);
     el("lastRun").textContent = fmtTime(d.generated_at) + " (KST)";
     if (d.cadence) el("cadence").textContent = d.cadence + " 자동 점검";
     if (el("footTime")) el("footTime").textContent = fmtTime(d.generated_at) + " (KST)";
@@ -1550,8 +1794,10 @@
     renderTimeline();
     buildMap(d);
     renderChips();
+    renderPresets();
     renderGrid();
     renderCmp();
+    renderPrint();
     renderView();
     renderChanges(changes);
     renderLimits(d);
