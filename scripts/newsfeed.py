@@ -47,6 +47,8 @@ LEAD_NOISE = re.compile(
     r"(?i)^(read more( about)?|more|learn more|view|blog|news|notice|notices|press release"
     r"|공지사항|공지|보도자료|새글|기사|article)\s*[:\-–|·]?\s*"
 )
+# 목록이 분류명을 해시태그로 붙이는 사이트("#secretariat 제목")의 앞머리
+LEAD_HASHTAG = re.compile(r"^(#[\w가-힣-]{2,20}\s+){1,3}")
 TRAIL_NOISE = re.compile(
     r"(?i)(\s*(read more|continue reading\s*→?|자세히 보기|더보기)\s*$|\s*\[?\s*(pdf|doc|docx|hwp)[^\]]*\]?\s*$|"
     r"\s*\((pdf|doc|docx)[^)]*\)\s*$)"
@@ -120,7 +122,7 @@ def parse_short_date(text: str, today: date | None = None) -> str | None:
 def clean_title(text: str) -> str:
     t = _clean(text)
     for _ in range(3):
-        new = LEAD_NOISE.sub("", t)
+        new = LEAD_HASHTAG.sub("", LEAD_NOISE.sub("", t))
         if new == t:
             break
         t = new

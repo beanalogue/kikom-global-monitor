@@ -21,6 +21,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -198,6 +199,19 @@ def _curl_get(url: str) -> dict:
         finally:
             Path(path).unlink(missing_ok=True)
     return last
+
+
+def fetch_with_retry(url: str) -> dict:
+    """한 번의 403·빈 응답으로 ‘확인 불가’가 되지 않게 짧게 쉬었다 한 번 더 시도한다."""
+    result = fetch(url)
+    if _usable(result):
+        return result
+    time.sleep(2.5)
+    second = fetch(url)
+    if _usable(second):
+        return second
+    # 둘 다 실패하면 상태 코드·설명이 더 많은 쪽을 남긴다.
+    return second if (second.get("status") or second.get("error")) else result
 
 
 def _challenged(result: dict) -> bool:
@@ -649,13 +663,13 @@ def check_one(agency: dict, now_iso: str, prev_row: dict | None,
             "error": "브라우저 렌더링을 사용할 수 없습니다", "tls_verified": True,
         }
     else:
-        result = fetch(target_url)
+        result = fetch_with_retry(target_url)
         # 기본 주소가 서버 오류로 막힌 경우 대체 주소(대개 영문·서브 페이지)를 이어서 시도한다.
         if not _usable(result):
             for alt in agency.get("fetch_urls") or []:
                 if alt == target_url:
                     continue
-                alternative = fetch(alt)
+                alternative = fetch_with_retry(alt)
                 if _usable(alternative):
                     result = alternative
                     target_url = alt
@@ -864,7 +878,7 @@ def check_news(agency: dict, now_iso: str, prev_row: dict | None, prefetched: di
         result = {"status": None, "final_url": url, "body": b"", "method": "browser",
                   "error": "브라우저 렌더링을 사용할 수 없습니다", "tls_verified": True}
     else:
-        result = fetch(url)
+        result = fetch_with_retry(url)
 
     ok = _usable(result)
     out = {
@@ -1040,7 +1054,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="해외 평가인증기관 변경 모니터링")
     parser.add_argument("--only", help="쉼표로 구분한 기관 id 만 점검")
     parser.add_argument("--limit", type=int, help="앞에서부터 N개만 점검")
-    parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--no-summary", action="store_true", help="Gemini 요약 생략")
     parser.add_argument("--no-browser", action="store_true",
                         help="브라우저 렌더링을 쓰지 않는다(자바스크립트 사이트는 수동 확인으로 남김)")
