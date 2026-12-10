@@ -1,5 +1,5 @@
 {
- "catalog_version": "1.3.0",
+ "catalog_version": "1.4.0",
  "updated": "2026-12-10",
  "basis": "「국가별 전통·보완대체의학 교육 평가인증기관 현황조사」(2025년 개정판) 수록 21개 기관 + 국제 품질보증 네트워크 및 참고 기관",
  "agencies": [
@@ -160,6 +160,7 @@
    "group": "survey2025",
    "url": "https://thaimed.or.th/",
    "note_ko": "태국 전통의학 의료인의 면허 등록과 교육과정 인증을 담당하는 법정 위원회. 보건부 전통의학·대체의학국(DTAM) 산하에 사무국을 둠.",
+   "founded": "2013",
    "watch": [
     "공지",
     "인증기준"
@@ -193,6 +194,7 @@
    "group": "survey2025",
    "url": "https://www.tcmpb.gov.sg/",
    "note_ko": "싱가포르 전통중의학(TCM) 의료인의 등록·면허를 담당하는 법정 위원회. 보건부(Health Professionals Portal) 소속.",
+   "founded": "2001",
    "watch": [
     "등록",
     "공지",
@@ -212,7 +214,7 @@
    "topic_tag": "면허·규제",
    "accredits_ko": "전통중의학(TCM) 의료인의 등록·면허",
    "standards_ko": "등록 기준과 임상 권고(예: 2027년 1월 시행 침술 치료방법 권고)",
-   "cycle_ko": "등록 갱신·임상역량평가(CE) 요건 운영"
+   "cycle_ko": "실무증명서(PC) 2년 갱신, 갱신 전 의무 CPE(계속전문교육) 이수"
   },
   {
    "id": "nccaom",
@@ -226,6 +228,7 @@
    "group": "survey2025",
    "url": "https://www.ncbahm.org/",
    "note_ko": "미국 침구·약초의학 실무자의 국가 자격 인증을 수행하는 민간 위원회. 2026년 1월 NCCAOM(National Certification Commission for Acupuncture and Oriental Medicine)에서 현 명칭으로 개편되고 공식 사이트도 ncbahm.org로 이전했습니다.",
+   "founded": "1982",
    "watch": [
     "자격",
     "시험",
@@ -249,7 +252,8 @@
    "topic_tag": "면허·규제",
    "accredits_ko": "침구·약초의학 실무자의 국가 자격 인증",
    "standards_ko": "국가 자격 인증 시험·재인증(recertification) 기준",
-   "scope_ko": "2026년 1월 NCCAOM에서 NCBAHM으로 기관명·체계 개편"
+   "scope_ko": "2026년 1월 NCCAOM에서 NCBAHM으로 기관명·체계 개편",
+   "cycle_ko": "4년 주기 재인증(60 PDA/CEU 포인트 이수)"
   },
   {
    "id": "acatm",
@@ -289,6 +293,7 @@
    "group": "survey2025",
    "url": "https://www.acahm.org/",
    "note_ko": "미국 침술·한약(동아시아의학) 교육 프로그램 인증위원회. 옛 약어 ACAOM.",
+   "founded": "1982",
    "watch": [
     "인증기준",
     "공지"
@@ -307,7 +312,7 @@
    "topic_tag": "인증기준·편람",
    "accredits_ko": "침술·한약(동아시아의학) 교육 프로그램",
    "standards_ko": "Comprehensive Standards and Criteria(포괄 기준·준거)",
-   "cycle_ko": "기준 개정 시 공개 의견 수렴, 연차보고서·프로그램 비용조사 공개"
+   "cycle_ko": "인증 3~7년 부여(초기 인증 최대 7년, 후보지위 3년), 매년 연차보고"
   },
   {
    "id": "cnme",
@@ -321,6 +326,7 @@
    "group": "survey2025",
    "url": "https://cnme.org/",
    "note_ko": "미국 자연의학 박사(ND) 교육 프로그램을 인증하는 민간 위원회.",
+   "founded": "1978",
    "watch": [
     "인증기준",
     "공지"
@@ -339,7 +345,8 @@
    },
    "topic_tag": "인증기준·편람",
    "accredits_ko": "자연의학 박사(ND) 교육 프로그램",
-   "standards_ko": "CNME 인증 기준(Doctor of Naturopathic Medicine 프로그램)"
+   "standards_ko": "CNME 인증 기준(Doctor of Naturopathic Medicine 프로그램)",
+   "cycle_ko": "재인증 최대 7년(최소 7년마다 재심사), 초기 인증·후보지위 각 최대 5년"
   },
   {
    "id": "nama",
@@ -353,6 +360,7 @@
    "group": "survey2025",
    "url": "https://www.ayurvedanama.org/",
    "note_ko": "미국 아유르베다 의학 전문직 협회. 교육·자격 기준을 제시.",
+   "founded": "1998",
    "watch": [
     "교육",
     "자격",
@@ -385,6 +393,7 @@
    "group": "survey2025",
    "url": "https://www.baab.org.uk/",
    "note_ko": "영국 침술 학위과정을 인증하는 독립 위원회.",
+   "founded": "1990",
    "watch": [
     "인증기준",
     "공지"
@@ -402,7 +411,8 @@
    },
    "topic_tag": "인증기준·편람",
    "accredits_ko": "영국 침술 학위과정",
-   "standards_ko": "BAAB 인증 기준 문서"
+   "standards_ko": "BAAB 인증 기준 문서",
+   "cycle_ko": "재인증 4~6년 주기, 매년 연차 모니터링(AMAF)"
   },
   {
    "id": "bacc",
@@ -416,6 +426,7 @@
    "group": "survey2025",
    "url": "https://www.acupuncture.org.uk/",
    "note_ko": "영국 침술사 전문직 협회. 회원 등록·윤리·교육 기준을 운영.",
+   "founded": "1995",
    "watch": [
     "회원",
     "교육",
@@ -448,6 +459,7 @@
    "group": "survey2025",
    "url": "https://www.atcm.co.uk/education/accreditation",
    "note_ko": "영국 중의학(TCM) 교육과정을 인증하는 위원회. 중의학·침술 협회(ATCM) 산하.",
+   "founded": "2004",
    "watch": [
     "인증기준",
     "인증과정"
@@ -465,7 +477,8 @@
    },
    "topic_tag": "인증기준·편람",
    "accredits_ko": "영국 중의학(TCM) 교육과정",
-   "standards_ko": "TCMAB 인증 기준(ATCM 산하)"
+   "standards_ko": "TCMAB 인증 기준(ATCM 산하)",
+   "cycle_ko": "정식 인증 4~5년 유효, 매년 자체평가 보고"
   },
   {
    "id": "ehtpa",
@@ -479,6 +492,7 @@
    "group": "survey2025",
    "url": "https://ehtpa.org/",
    "note_ko": "유럽 약초·전통의학 실무자 단체들의 연합. 교육·규제 기준 조정.",
+   "founded": "1993",
    "watch": [
     "교육기준",
     "규제",
@@ -513,6 +527,7 @@
    "group": "survey2025",
    "url": "https://www.etcma.org/",
    "note_ko": "유럽 각국 중의학 협회의 연합체. 교육·안전 기준 공유.",
+   "founded": "2002",
    "watch": [
     "교육",
     "공지"
@@ -546,6 +561,7 @@
    "group": "survey2025",
    "url": "https://www.fht.org.uk/",
    "note_ko": "영국 전인치료·보완요법 실무자 연합. 인정 요법 목록을 운영.",
+   "founded": "1962",
    "watch": [
     "인정요법",
     "회원"
@@ -609,6 +625,7 @@
    "group": "survey2025",
    "url": "https://www.tmpc.gov.gh/",
    "note_ko": "가나 전통·대체의학 실무자를 등록·규제하는 법정 위원회.",
+   "founded": "2010",
    "watch": [
     "등록",
     "공지"
@@ -630,7 +647,8 @@
    "manual_hint_ko": "보건부 소개 페이지와 위원회 공지를 직접 확인해 주세요.",
    "topic_tag": "면허·규제",
    "accredits_ko": "가나 전통·대체의학 실무자 등록",
-   "standards_ko": "법정 위원회 등록·규제 기준"
+   "standards_ko": "법정 위원회 등록·규제 기준",
+   "cycle_ko": "등록증 매년 12월 31일 만료·갱신(Act 575)"
   },
   {
    "id": "atms",
@@ -644,6 +662,7 @@
    "group": "survey2025",
    "url": "https://www.atms.com.au/",
    "note_ko": "호주 자연의학·전인의학 실무자 협회. 요법별 교육·회원 기준을 운영.",
+   "founded": "1984",
    "watch": [
     "교육",
     "회원",
@@ -677,6 +696,7 @@
    "group": "survey2025",
    "url": "https://nzamh.org.nz/",
    "note_ko": "뉴질랜드 의료약초학자 협회. 교육·임상 기준을 운영.",
+   "founded": "1983",
    "watch": [
     "교육",
     "공지"
@@ -709,6 +729,7 @@
    "group": "network",
    "url": "https://www.inqaahe.org/",
    "note_ko": "고등교육 질보증 기관의 국제 네트워크. 회원기관 간 협력과 인증기준·총회 소식을 제공합니다.",
+   "founded": "1991",
    "watch": [
     "회원",
     "총회",
@@ -730,7 +751,8 @@
    "topic_tag": "인증기준·편람",
    "accredits_ko": "고등교육 질보증 기관(회원 300+ 기관)",
    "standards_ko": "ISG(International Standards and Guidelines) 정합성 검토",
-   "scope_ko": "질보증 기관 국제 네트워크, ISG Alignment·역량강화 사업"
+   "scope_ko": "질보증 기관 국제 네트워크, ISG Alignment·역량강화 사업",
+   "cycle_ko": "ISG/GGP 인정 5년 유효(2.5년 단축 인정 가능), 이후 갱신 심사"
   },
   {
    "id": "chea",
@@ -744,6 +766,7 @@
    "group": "network",
    "url": "https://www.chea.org/",
    "note_ko": "미국 고등교육 인증기관의 전국 조정기구. 국제 품질보증 기준·CIQG 활동.",
+   "founded": "1996",
    "watch": [
     "인증기준",
     "공지"
@@ -761,7 +784,8 @@
    },
    "topic_tag": "인증기준·편람",
    "accredits_ko": "미국 고등교육 인증기관 조정·국제 품질보증(CIQG)",
-   "standards_ko": "연방 인정(recognition) 기준, CIQG 국제 품질보증 원칙"
+   "standards_ko": "연방 인정(recognition) 기준, CIQG 국제 품질보증 원칙",
+   "cycle_ko": "인정 심사 최소 10년 주기, 3·6년차 중간보고"
   },
   {
    "id": "apqn",
@@ -775,6 +799,7 @@
    "group": "network",
    "url": "https://www.apqn.org/",
    "note_ko": "아시아·태평양 지역 고등교육 질보증 기관 네트워크. 역내 인증기관 협력 창구.",
+   "founded": "2003",
    "watch": [
     "회원",
     "공지",
@@ -796,7 +821,8 @@
    "manual_hint_ko": "소식(Updates) 페이지를 직접 열어 확인해 주세요.",
    "topic_tag": "인증기준·편람",
    "accredits_ko": "아시아·태평양 지역 질보증 기관 네트워크",
-   "standards_ko": "역내 질보증 기준·역량강화 사업"
+   "standards_ko": "역내 질보증 기준·역량강화 사업",
+   "cycle_ko": "APQR 등록·APQN 품질인증(APQL) 5년 유효, 이후 갱신 심사"
   },
   {
    "id": "qaa",
@@ -810,6 +836,7 @@
    "group": "network",
    "url": "https://www.qaa.ac.uk/",
    "note_ko": "영국 고등·제3기 교육의 질보증 기관. 국가 자격체계·기준 문서를 발간.",
+   "founded": "1997",
    "watch": [
     "기준",
     "공지",
@@ -829,7 +856,8 @@
    },
    "topic_tag": "인증기준·편람",
    "accredits_ko": "영국 고등·제3기 교육기관의 질보증",
-   "standards_ko": "UK Quality Code for Higher Education"
+   "standards_ko": "UK Quality Code for Higher Education",
+   "cycle_ko": "지역별 순환 심사(스코틀랜드 5년·웨일스 6년·대안제공자 4년), 국제 인증 재인증 5년"
   },
   {
    "id": "enqa",
@@ -843,6 +871,7 @@
    "group": "network",
    "url": "https://www.enqa.eu/",
    "note_ko": "유럽 고등교육 질보증 기관 협회. ESG(유럽 질보증 기준) 운영의 중심.",
+   "founded": "2000",
    "watch": [
     "ESG",
     "회원",
@@ -863,7 +892,8 @@
    "topic_tag": "인증기준·편람",
    "accredits_ko": "유럽 고등교육 질보증 기관(회원)",
    "standards_ko": "ESG(Standards and Guidelines for Quality Assurance in the EHEA)",
-   "scope_ko": "ESG 개정(2027) 작업과 EQAF 등 유럽 질보증 협력"
+   "scope_ko": "ESG 개정(2027) 작업과 EQAF 등 유럽 질보증 협력",
+   "cycle_ko": "회원 자격 5년, 5년마다 ESG 외부평가"
   },
   {
    "id": "wfme",
@@ -877,6 +907,7 @@
    "group": "network",
    "url": "https://wfme.org/",
    "note_ko": "세계 의학교육 인증 기준(Global Standards)을 제·개정하고 인증기관을 승인하는 국제 기구.",
+   "founded": "1972",
    "watch": [
     "인증기준",
     "공지",
@@ -895,7 +926,8 @@
    },
    "topic_tag": "인증기준·편람",
    "accredits_ko": "의학교육 인증기관 승인(recognition)",
-   "standards_ko": "WFME Global Standards for medical education"
+   "standards_ko": "WFME Global Standards for medical education",
+   "cycle_ko": "인정(Recognition) 10년 주기·매년 상태보고, 2025년 1월부터 신규·갱신 6년"
   },
   {
    "id": "who-tcm",
@@ -942,6 +974,7 @@
    "group": "extra",
    "url": "https://ncismindia.org/",
    "note_ko": "인도 아유르베다·시다·우나니 교육기관의 실제 인증을 담당하는 국가위원회. 현황조사에는 부처(AYUSH)만 수록.",
+   "founded": "2021",
    "watch": [
     "인증기준",
     "공지"
