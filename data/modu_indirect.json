@@ -1,0 +1,436 @@
+{
+ "schema": 1,
+ "title": "접속 제한 기관 우회 동향 (간접 확인)",
+ "generated_at": "2026-12-23T08:50:00+09:00",
+ "collected_at": "2026-12-23",
+ "window": {
+  "from": "2026-10-24",
+  "to": "2026-12-23",
+  "days": 60
+ },
+ "badge": "간접 확인 (모두의 AI)",
+ "note": "모두의 AI(KT 이음큐브·SKT 에이닷올) 조사와 공식 홈페이지 직접 확인을 거쳐 제목·날짜·내용이 검증된 항목만 수록했습니다. 추측으로 채운 항목은 없습니다.",
+ "target_agencies": [
+  {
+   "agency": "apqn",
+   "acronym": "APQN",
+   "name_ko": "아시아·태평양 질보증네트워크",
+   "state": "ok",
+   "restriction": "소식 게시판 403 — 접속 제한으로 직접 확인 필요",
+   "outcome": "no_news",
+   "indirect_items": 0
+  },
+  {
+   "agency": "thaimed",
+   "acronym": "TTMC",
+   "name_ko": "태국 전통의학위원회",
+   "state": "error",
+   "restriction": "해외 접속 제한·시간 초과 — 접속 제한으로 직접 확인 필요",
+   "outcome": "no_news",
+   "indirect_items": 0
+  },
+  {
+   "agency": "tmpc",
+   "acronym": "TMPC",
+   "name_ko": "가나 전통의학실무위원회",
+   "state": "error",
+   "restriction": "해외 접속 제한·HTTP 500 — 접속 제한으로 직접 확인 필요",
+   "outcome": "indirect",
+   "indirect_items": 3
+  },
+  {
+   "agency": "cmba",
+   "acronym": "CMBA",
+   "name_ko": "호주 중의학위원회",
+   "state": "ok",
+   "restriction": "뉴스 페이지 자동 접속 확인 요구 — 직접 확인 필요",
+   "outcome": "indirect",
+   "indirect_items": 2
+  },
+  {
+   "agency": "bacc",
+   "acronym": "BAcC",
+   "name_ko": "영국 침술위원회",
+   "state": "error",
+   "restriction": "본문 수집 실패 — 직접 확인 필요",
+   "outcome": "indirect",
+   "indirect_items": 3
+  },
+  {
+   "agency": "ehtpa",
+   "acronym": "EHTPA",
+   "name_ko": "유럽약초·전통의학실무자협회",
+   "state": "error",
+   "restriction": "보안 확인(401/403) — 접속 제한으로 직접 확인 필요",
+   "outcome": "no_news",
+   "indirect_items": 0
+  },
+  {
+   "agency": "epasa",
+   "acronym": "EPASA",
+   "name_ko": "남아공 민간요법실무자협회",
+   "state": "error",
+   "restriction": "본문 수집 실패 — 직접 확인 필요",
+   "outcome": "no_news",
+   "indirect_items": 0
+  },
+  {
+   "agency": "nzamh",
+   "acronym": "NZAMH",
+   "name_ko": "뉴질랜드 의료약초학자협회",
+   "state": "error",
+   "restriction": "접속 제한(403) — 접속 제한으로 직접 확인 필요",
+   "outcome": "no_news",
+   "indirect_items": 0
+  },
+  {
+   "agency": "wfme",
+   "acronym": "WFME",
+   "name_ko": "세계의학교육연맹",
+   "state": "error",
+   "restriction": "접속 제한 응답(202) — 직접 확인 필요",
+   "outcome": "covered_in_status",
+   "indirect_items": 0
+  },
+  {
+   "agency": "etcma",
+   "acronym": "ETCMA",
+   "name_ko": "유럽중의학협회",
+   "state": "ok",
+   "restriction": "브라우저 확인(작업증명) — 자동 확인 실패 시 직접 확인 필요",
+   "outcome": "no_news",
+   "indirect_items": 0
+  }
+ ],
+ "items": [
+  {
+   "id": "bacc-20261127-vat",
+   "agency": "bacc",
+   "acronym": "BAcC",
+   "agency_name_ko": "영국 침술위원회",
+   "date": "2026-11-27",
+   "title": "The same professional standards. Why not fairer VAT treatment?",
+   "title_ko": "같은 전문 기준인데 VAT는 왜 공정하지 않은가 — BAcC 공동 캠페인",
+   "summary": "영국 침술위원회(BAcC)가 전문직표준청(PSA) 인증 레지스터 기관들과 함께 전문 의료서비스의 공정한 부가가치세(VAT) 처리를 요구하는 공동 캠페인을 시작했습니다. PSA가 2026년 7월 법정 규제기관과 인증 레지스터를 아우르는 단일 16개 기준을 도입했지만, 인증 레지스터 소속 치료사들은 법정 규제 직역과 같은 VAT 면세를 적용받지 못한다는 점을 지적했습니다.",
+   "source_url": "https://acupuncture.org.uk/news/bacc-campaigns-for-fairer-vat-treatment-for-acupuncturists/",
+   "source_name": "BAcC News (공식)",
+   "source_type": "official",
+   "collected_at": "2026-12-23T08:50:00+09:00",
+   "badge": "간접 확인",
+   "badge_label": "간접 확인 (모두의 AI)",
+   "verified": true,
+   "verification": {
+    "method": "curl_cffi(chrome)로 원문 직접 확인",
+    "http_status": 200,
+    "published_time": "2026-11-27T09:30:48+00:00"
+   }
+  },
+  {
+   "id": "bacc-20261120-ukccm",
+   "agency": "bacc",
+   "acronym": "BAcC",
+   "agency_name_ko": "영국 침술위원회",
+   "date": "2026-11-20",
+   "title": "Conference in Action - our UKCCM 2027 keynote speakers and theme revealed!",
+   "title_ko": "UK Conference of Chinese Medicine 2027 주제·기조연사 공개",
+   "summary": "BAcC와 영국한약위원회(RCHM)가 2027년 5월 22~23일 밀턴케인스(Kents Hill Park)에서 열리는 UK Conference of Chinese Medicine 2027의 주제와 기조연사를 발표했습니다. 주제는 ‘East Meets West’이며, Mei Xing과 Dan Bensky가 공동 기조연설을 맡습니다.",
+   "source_url": "https://acupuncture.org.uk/news/conference-in-action-our-ukccm-2027-keynote-speakers-and-theme-revealed/",
+   "source_name": "BAcC News (공식)",
+   "source_type": "official",
+   "collected_at": "2026-12-23T08:50:00+09:00",
+   "badge": "간접 확인",
+   "badge_label": "간접 확인 (모두의 AI)",
+   "verified": true,
+   "verification": {
+    "method": "curl_cffi(chrome)로 원문 직접 확인",
+    "http_status": 200,
+    "published_time": "2026-11-20T10:36:20+00:00"
+   }
+  },
+  {
+   "id": "bacc-20261208-agtcm",
+   "agency": "bacc",
+   "acronym": "BAcC",
+   "agency_name_ko": "영국 침술위원회",
+   "date": "2026-12-08",
+   "title": "International research award for Traditional Chinese Medicine",
+   "title_ko": "AGTCM 2027 중의학 연구상 후보 추천 안내",
+   "summary": "BAcC가 독일 중의학회(AGTCM)의 2027 Research Award 후보 추천을 안내했습니다. 상금 1,000유로와 2027년 5월 TCM Congress Rothenburg 발표 기회가 주어지며, 최근 2년 내 동료심사를 통과한 임상연구논문이나 CARE 지침에 따른 증례보고가 대상입니다.",
+   "source_url": "https://acupuncture.org.uk/news/international-research-award-for-traditional-chinese-medicine/",
+   "source_name": "BAcC News (공식)",
+   "source_type": "official",
+   "collected_at": "2026-12-23T08:50:00+09:00",
+   "badge": "간접 확인",
+   "badge_label": "간접 확인 (모두의 AI)",
+   "verified": true,
+   "verification": {
+    "method": "curl_cffi(chrome)로 원문 직접 확인",
+    "http_status": 200,
+    "published_time": "2026-12-08T15:36:49+00:00"
+   }
+  },
+  {
+   "id": "cmba-20261217-newsletter",
+   "agency": "cmba",
+   "acronym": "CMBA",
+   "agency_name_ko": "호주 중의학위원회",
+   "date": "2026-12-17",
+   "title": "Newsletter from the National Board",
+   "title_ko": "호주 중의학위원회, 최신 뉴스레터 발표",
+   "summary": "호주 중의학위원회(CMBA)가 최신 뉴스레터를 발표했습니다. 뉴스레터 전문은 위원회 홈페이지의 Newsletters 페이지에서 볼 수 있습니다.",
+   "source_url": "https://www.chinesemedicineboard.gov.au/News/2026-12-17-newsletter",
+   "source_name": "Chinese Medicine Board of Australia – News (공식)",
+   "source_type": "official",
+   "collected_at": "2026-12-23T08:50:00+09:00",
+   "badge": "간접 확인",
+   "badge_label": "간접 확인 (모두의 AI)",
+   "verified": true,
+   "verification": {
+    "method": "브라우저(Playwright)로 원문 직접 확인 — 목록 페이지의 기존 주소는 404여서 News 허브(https://www.chinesemedicineboard.gov.au/News)에서 확인",
+    "http_status": 200,
+    "published_time": "2026-12-17"
+   }
+  },
+  {
+   "id": "cmba-20261209-registration-data",
+   "agency": "cmba",
+   "acronym": "CMBA",
+   "agency_name_ko": "호주 중의학위원회",
+   "date": "2026-12-09",
+   "title": "Quarterly registration data released",
+   "title_ko": "호주 중의학위원회, 분기별 등록 데이터 공개",
+   "summary": "호주 중의학위원회가 분기별 등록 데이터를 공개했습니다. 공식 뉴스 목록 2026년 12월 9일자 항목으로 게시됐습니다.",
+   "source_url": "https://www.chinesemedicineboard.gov.au/News/2026-12-09-Quarterly-registration-data",
+   "source_name": "Chinese Medicine Board of Australia – News (공식)",
+   "source_type": "official",
+   "collected_at": "2026-12-23T08:50:00+09:00",
+   "badge": "간접 확인",
+   "badge_label": "간접 확인 (모두의 AI)",
+   "verified": true,
+   "verification": {
+    "method": "브라우저(Playwright)로 원문 직접 확인",
+    "http_status": 200,
+    "published_time": "2026-12-09"
+   }
+  },
+  {
+   "id": "tmpc-20261030-gna",
+   "agency": "tmpc",
+   "acronym": "TMPC",
+   "agency_name_ko": "가나 전통의학실무위원회",
+   "date": "2026-10-30",
+   "title": "Council urges practitioners to document, protect knowledge of Ghana’s traditional medicine",
+   "title_ko": "TMPC 등록관, 전통의학 지식 문서화와 규제 기준 준수 촉구",
+   "summary": "가나 전통의학실무위원회(TMPC)의 Yakubu Yusuf Tobor 등록관이 볼타주 호에서 열린 ‘Volta Traditional Medicine Heritage Conference’에서 전통의학 지식의 문서화, 전문적 협력, 규제 기준 준수를 촉구했습니다. 이 회의는 TMPC 창립 25주년 기념 활동의 시작이기도 했습니다.",
+   "source_url": "https://gna.org.gh/2026/10/council-urges-practitioners-to-document-protect-knowledge-of-ghanas-traditional-medicine/",
+   "source_name": "Ghana News Agency",
+   "source_type": "media",
+   "collected_at": "2026-12-23T08:50:00+09:00",
+   "badge": "간접 확인",
+   "badge_label": "간접 확인 (모두의 AI)",
+   "verified": true,
+   "verification": {
+    "method": "curl_cffi(chrome)로 기사 원문 직접 확인",
+    "http_status": 200,
+    "published_time": "2026-10-30T17:02:23+00:00",
+    "note": "기관 공식 홈페이지(tmpc.gov.gh)는 HTTP 500으로 응답해 제3자 언론 보도(공식 기사)로만 확인함 — 간접 확인"
+   }
+  },
+  {
+   "id": "tmpc-20261104-myjoy",
+   "agency": "tmpc",
+   "acronym": "TMPC",
+   "agency_name_ko": "가나 전통의학실무위원회",
+   "date": "2026-11-04",
+   "title": "Dr. (MH) Yakubu Tobor Yusuf advocates for the codification of traditional medicine practices",
+   "title_ko": "TMPC 등록관, 전통의학의 성문화(codification)와 기준 마련 촉구",
+   "summary": "TMPC 등록관이 같은 볼타주 회의에서 전통의학의 성문화(codification)와 WHO가 요구하는 수준의 기준 마련을 촉구했습니다. 현지 언론은 그가 정부의 제약 제조 투자와 전통의학 서비스 확대(공공보건시설 60곳→150곳)도 언급했다고 보도했습니다.",
+   "source_url": "https://www.myjoyonline.com/dr-yakubu-tobor-yusuf-advocates-for-codification-of-traditional-medicine-practice/",
+   "source_name": "MyJoyOnline",
+   "source_type": "media",
+   "collected_at": "2026-12-23T08:50:00+09:00",
+   "badge": "간접 확인",
+   "badge_label": "간접 확인 (모두의 AI)",
+   "verified": true,
+   "verification": {
+    "method": "curl_cffi(chrome)로 기사 원문 직접 확인",
+    "http_status": 200,
+    "published_time": "2026-11-04T18:59:43+00:00",
+    "note": "기관 공식 홈페이지(tmpc.gov.gh)는 HTTP 500 — 제3자 언론 보도로만 확인함 — 간접 확인"
+   }
+  },
+  {
+   "id": "tmpc-20261120-gna",
+   "agency": "tmpc",
+   "acronym": "TMPC",
+   "agency_name_ko": "가나 전통의학실무위원회",
+   "date": "2026-11-20",
+   "title": "Research, regulation critical for traditional medicine - Ayensu-Danquah",
+   "title_ko": "가나 보건부 차관, 전통의학 연구·규제·국산화 투자 촉구",
+   "summary": "가나 보건부 차관 Grace Ayensu-Danquah가 ‘제24회 아프리카 전통의학의 날’ 및 ‘제27회 전통의학 주간’ 기념식에서 전통의학에 대한 연구·규제·국산화 투자 확대를 촉구했습니다. 가나가 전통의료국과 TMPC를 중심으로 규제 체계를 운영하며 55개 공립병원에 한약 서비스를 통합했다고 밝혔습니다.",
+   "source_url": "https://gna.org.gh/2026/11/research-regulation-critical-for-traditional-medicine-ayensu-danquah/",
+   "source_name": "Ghana News Agency",
+   "source_type": "media",
+   "collected_at": "2026-12-23T08:50:00+09:00",
+   "badge": "간접 확인",
+   "badge_label": "간접 확인 (모두의 AI)",
+   "verified": true,
+   "verification": {
+    "method": "curl_cffi(chrome)로 기사 원문 직접 확인",
+    "http_status": 200,
+    "published_time": "2026-11-20T11:00:43+00:00",
+    "note": "TMPC를 직접 다룬 기관 발표는 아니고 관련 보건당국 기념식 보도 — 참고 항목"
+   }
+  }
+ ],
+ "no_news_agencies": [
+  {
+   "agency": "apqn",
+   "acronym": "APQN",
+   "name_ko": "아시아·태평양 질보증네트워크",
+   "note": "공식 소식 페이지(https://www.apqn.org/updates)가 HTTP 403 Forbidden(nginx)으로 열리지 않았습니다. 구 사이트(apqn.net) 공지 목록의 최신 항목은 2026-07-27였고, 조사 기간(2026-10-24~12-23) 게시물은 확인되지 않았습니다. 모두의 AI(에이닷올)도 기간 내 항목을 확인하지 못했습니다."
+  },
+  {
+   "agency": "thaimed",
+   "acronym": "TTMC",
+   "name_ko": "태국 전통의학위원회",
+   "note": "공식 홈페이지(thaimed.or.th)가 연결 시간 초과(curl·브라우저 모두)로 열리지 않았습니다. 모두의 AI(이음큐브·에이닷올) 조회에서도 조사 기간 내 공지가 확인되지 않았습니다."
+  },
+  {
+   "agency": "ehtpa",
+   "acronym": "EHTPA",
+   "name_ko": "유럽약초·전통의학실무자협회",
+   "note": "공식 뉴스 페이지(ehtpa.org/news)를 브라우저 보안 확인 후 열어 확인한 결과, 최신 게시물은 2024-04-17(Tetranational Phytotherapy Congress in Utrecht 2024)로 조사 기간 내 소식은 없었습니다."
+  },
+  {
+   "agency": "epasa",
+   "acronym": "EPASA",
+   "name_ko": "남아공 민간요법실무자협회",
+   "note": "공식 뉴스 페이지(eppasa.co.za/news)의 최신 게시물은 2022-05-20으로 조사 기간 내 소식은 없었습니다."
+  },
+  {
+   "agency": "nzamh",
+   "acronym": "NZAMH",
+   "name_ko": "뉴질랜드 의료약초학자협회",
+   "note": "공식 보도자료 페이지(nzamh.org.nz/about-us/press-releases)의 최신 게시물은 2024-12-02로 조사 기간 내 소식은 없었습니다."
+  },
+  {
+   "agency": "etcma",
+   "acronym": "ETCMA",
+   "name_ko": "유럽중의학협회",
+   "note": "공식 Latest News 페이지(etcma.org/category/latest-news)를 브라우저로 열어 확인한 결과, 최신 게시물은 2026-04-27로 조사 기간 내 소식은 없었습니다."
+  }
+ ],
+ "covered_in_status": [
+  {
+   "agency": "wfme",
+   "acronym": "WFME",
+   "name_ko": "세계의학교육연맹",
+   "note": "접속 제한 응답(HTTP 202) 상태이지만 주간 점검의 피드 수집(wfme.org/feed)에서 조사 기간 내 6건(2026-10-28 NEAA 인정 ~ 2026-11-25)이 이미 docs/data/status.json에 수록되어 있어 중복 수록하지 않았습니다."
+  }
+ ],
+ "modu_queries": [
+  {
+   "id": 1,
+   "service": "ieum",
+   "topic": "APQN 최근 60일 업데이트",
+   "status": "ok",
+   "answered": false,
+   "answer": "확인 가능한 정보로는 질문에 답하기 어렵습니다.",
+   "sources": 0,
+   "file": "kikom_ieum_1.json"
+  },
+  {
+   "id": 2,
+   "service": "adot",
+   "topic": "APQN 최근 60일 업데이트",
+   "status": "ok",
+   "answered": true,
+   "answer": "apqn.net에서 2026년 6~7월 게시물만 확인, 10-24~12-23 항목 없음(출처 링크 형식 깨짐)",
+   "sources": 2,
+   "file": "kikom_adot_1.json",
+   "used": false,
+   "note": "직접 확인으로 대체(apqn.org/updates 403, apqn.net 최신 2026-07-27)"
+  },
+  {
+   "id": 3,
+   "service": "ieum",
+   "topic": "TTMC·TMPC·CMBA 최근 60일 공지",
+   "status": "ok",
+   "answered": false,
+   "answer": "확인 가능한 정보로는 질문에 답하기 어렵습니다.",
+   "sources": 0,
+   "file": "kikom_ieum_2.json"
+  },
+  {
+   "id": 4,
+   "service": "adot",
+   "topic": "TTMC·TMPC·CMBA 최근 60일 공지",
+   "status": "ok",
+   "answered": true,
+   "answer": "TMPC 2026-11-10 registrar 공지(개별 링크 미확보), CMBA 2026-12-18 서비스 공지·10월·11월 게시물 언급, TTMC 해당 기간 없음",
+   "sources": 5,
+   "file": "kikom_adot_2.json",
+   "used": true,
+   "note": "TMPC 단독 항목은 공식 사이트 500으로 원문 미확인 → 제외. CMBA는 브라우저로 원문 확인"
+  },
+  {
+   "id": 5,
+   "service": "adot",
+   "topic": "BAcC·EHTPA·EPASA·NZAMH 최근 60일 공지",
+   "status": "ok",
+   "answered": false,
+   "answer": "검색을 시작한다는 중간 응답만 나오고 종료됨",
+   "sources": 4,
+   "file": "kikom_adot_3.json",
+   "used": false,
+   "note": "직접 확인으로 대체(BacC curl, EHTPA·NZAMH·EPASA curl/브라우저)"
+  },
+  {
+   "id": 6,
+   "service": "adot",
+   "topic": "WFME 최근 60일 뉴스·인정 결정",
+   "status": "ok",
+   "answered": true,
+   "answer": "NEAA 10-28 언급은 피드와 일치. ACCM 인정·IMEAc 수상 등 피드에 없는 내용을 함께 언급해 부정확",
+   "sources": 1,
+   "file": "kikom_adot_4.json",
+   "used": false,
+   "note": "공식 RSS(wfme.org/feed) 직접 확인으로 대체"
+  },
+  {
+   "id": 7,
+   "service": "ieum",
+   "topic": "ETCMA·EHTPA 최근 60일 소식",
+   "status": "ok",
+   "answered": false,
+   "answer": "확인 가능한 정보로는 질문에 답하기 어렵습니다.",
+   "sources": 0,
+   "file": "kikom_ieum_3.json"
+  },
+  {
+   "id": 8,
+   "service": "adot",
+   "topic": "주간 종합 브리핑(한평원) 초벌 정리",
+   "status": "ok",
+   "answered": false,
+   "answer": "사실 목록을 주면 웹 검색으로 넘어가 중간 응답만 내고 종료(1차), NEAA를 EAA로 잘못 읽고 CMBA 12월 글을 확인되지 않는다고 답함(2차)",
+   "sources": 0,
+   "file": "kikom_adot_6_brief.json",
+   "used": false,
+   "note": "초벌으로 사용 불가 → 검증된 사실 원문 그대로 브리핑 작성"
+  },
+  {
+   "id": 9,
+   "service": "ieum",
+   "topic": "주간 종합 브리핑(한평원) 초벌 정리",
+   "status": "ok",
+   "answered": false,
+   "answer": "제공한 사실을 쓰지 않고 검색으로 넘어가 무관한 옛 기사(한의대 인증 현황)를 반환",
+   "sources": 1,
+   "file": "kikom_ieum_4_brief.json",
+   "used": false,
+   "note": "초벌으로 사용 불가 → 검증된 사실 원문 그대로 브리핑 작성"
+  }
+ ]
+}

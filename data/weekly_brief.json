@@ -1,0 +1,220 @@
+{
+ "schema": 1,
+ "id": "weekly-brief-2026-12-23",
+ "title": "이번 주 한평원 종합 브리핑",
+ "date": "2026-12-23",
+ "week_range": {
+  "from": "2026-12-15",
+  "to": "2026-12-23"
+ },
+ "generated_at": "2026-12-23T08:55:00+09:00",
+ "audience": "한평원(IKMEE) 학술홍보위원회·국제협력",
+ "headline": "국제 인정·규제 기준 정비가 몰린 주간 — WFME·TCMPB·CMBA·BAcC, 그리고 CHEA·ENQA",
+ "points": [
+  {
+   "rank": 1,
+   "tag": "국제 인정",
+   "title": "WFME, 불가리아 NEAA에 10년 인정 — 차기 부회장에 태국 출신 Pongsak 교수",
+   "body": "세계의학교육연맹(WFME)이 2026년 10월 28일 불가리아 National Evaluation and Accreditation Agency(NEAA)에 2036년 10월까지 유효한 Recognition Status를 부여했습니다. 11월 13일에는 Pongsak Wannakrairot 교수가 차기 부회장으로 선출돼 2027년 1월 1일부터 4년 임기를 시작합니다.",
+   "date": "2026-10-28",
+   "refs": [
+    {
+     "agency": "wfme",
+     "acronym": "WFME",
+     "name": "WFME — WFME Awards Recognition Status to NEAA",
+     "date": "2026-10-28",
+     "url": "https://wfme.org/wfme-awards-recognition-status-to-national-evaluation-and-accreditation-agency-neaa/"
+    },
+    {
+     "agency": "wfme",
+     "acronym": "WFME",
+     "name": "WFME — Pongsak Wannakrairot elected as next WFME Vice President",
+     "date": "2026-11-13",
+     "url": "https://wfme.org/professor-dr-pongsak-wannakrairot-announced-as-wfme-vice-president/"
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "tag": "중의학·침술 규제·기준",
+   "title": "중의학·침술 규제 기준 강화 — TCMPB·CMBA·BAcC",
+   "body": "싱가포르 전통중의학위원회(TCMPB)는 11월 1일 침술 치료방법 권고를 발표해 2027년 1월 1일부터 시행하고, 12월 11일에는 의무 보수교육(CPE) 개정 지침을 냈습니다. 호주 중의학위원회(CMBA)는 12월 9일 분기 등록 데이터와 12월 17일 뉴스레터를 공개했고, 영국 BAcC는 PSA가 2026년 7월 도입한 단일 16개 기준을 근거로 인증 레지스터 기관들과 공정 VAT 캠페인을 시작했습니다(11월 27일).",
+   "date": "2026-12-17",
+   "refs": [
+    {
+     "agency": "tcmpb",
+     "acronym": "TCMPB",
+     "name": "TCMPB — Advisory on Acupuncture Treatment Methods",
+     "date": "2026-11-01",
+     "url": "https://www.tcmpb.gov.sg/publications-and-newsroom/announcements/advisory-on-acupuncture-treatment-methods/"
+    },
+    {
+     "agency": "tcmpb",
+     "acronym": "TCMPB",
+     "name": "TCMPB — Revised Guide to Compulsory CPE Programme",
+     "date": "2026-12-11",
+     "url": "https://www.tcmpb.gov.sg/publications-and-newsroom/announcements/revised-guide-to-compulsory-continuing-professional-education--cpe--programme/"
+    },
+    {
+     "agency": "cmba",
+     "acronym": "CMBA",
+     "name": "CMBA — Newsletter from the National Board",
+     "date": "2026-12-17",
+     "url": "https://www.chinesemedicineboard.gov.au/News/2026-12-17-newsletter"
+    },
+    {
+     "agency": "cmba",
+     "acronym": "CMBA",
+     "name": "CMBA — Quarterly registration data released",
+     "date": "2026-12-09",
+     "url": "https://www.chinesemedicineboard.gov.au/News/2026-12-09-Quarterly-registration-data"
+    },
+    {
+     "agency": "bacc",
+     "acronym": "BAcC",
+     "name": "BAcC — The same professional standards. Why not fairer VAT treatment?",
+     "date": "2026-11-27",
+     "url": "https://acupuncture.org.uk/news/bacc-campaigns-for-fairer-vat-treatment-for-acupuncturists/"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "tag": "고등교육 질보증",
+   "title": "미국·유럽 고등교육 질보증 제도 재편 — CHEA·ENQA·QAA",
+   "body": "미국 고등교육인증심의회(CHEA)는 12월 15일 미 교육부의 새 Negotiated Rulemaking Committee 구성을 전했고, 10월 29일에는 최종 AIM(Accreditation, Innovation, and Modernization) 규정에 대한 성명을 냈습니다. 유럽 ENQA는 2027-29 임기 기관 검토 위원회(ARC) 후보자를 모집(12월 16일)하고 초국가적 고등교육 질보증(ROQA-TNE) 매핑 분석을 공개했으며, 영국 QAA는 11월 18일 학사과정(First-Cycle) 자격 특성 기준서를 발표했습니다.",
+   "date": "2026-12-16",
+   "refs": [
+    {
+     "agency": "chea",
+     "acronym": "CHEA",
+     "name": "CHEA — Action Alert: Department Announces New Negotiated Rulemaking Committee",
+     "date": "2026-12-15",
+     "url": "https://www.chea.org/action-alert-new-neg-rulemaking-committee"
+    },
+    {
+     "agency": "chea",
+     "acronym": "CHEA",
+     "name": "CHEA — Statement on Final AIM Accreditation Regulations",
+     "date": "2026-10-29",
+     "url": "https://www.chea.org/final-aim-regulation-statement"
+    },
+    {
+     "agency": "enqa",
+     "acronym": "ENQA",
+     "name": "ENQA — Call for candidates: ENQA Agency Review Committee 2027-29",
+     "date": "2026-12-16",
+     "url": "https://www.enqa.eu/news/call-for-candidates-enqa-agency-review-committee-2027-29/"
+    },
+    {
+     "agency": "enqa",
+     "acronym": "ENQA",
+     "name": "ENQA — Quality assurance of transnational education: ROQA-TNE mapping",
+     "date": "2026-12-16",
+     "url": "https://www.enqa.eu/news/quality-assurance-of-transnational-education-what-does-the-roqa-tne-mapping-tell-us/"
+    },
+    {
+     "agency": "qaa",
+     "acronym": "QAA",
+     "name": "QAA — QAA publishes Characteristics Statement for First-Cycle Qualifications",
+     "date": "2026-11-18",
+     "url": "https://www.qaa.ac.uk/news-events/news"
+    }
+   ]
+  }
+ ],
+ "ikmee_note": "한평원 자체 점검(12/21): 홈페이지에 'KAS2022 자체평가는 상시 입력 방식으로 운영된다'는 이용 안내가 게시됐습니다(본문 변경 감지).",
+ "indirect_note": "접속 제한 기관 10곳 중 3곳(CMBA·BAcC·TMPC)에서 간접 확인 소식 8건을 확인했고, 6곳은 확인된 신규 소식 없음, WFME는 기존 주간 점검에 6건이 이미 수록되어 있습니다.",
+ "note": "모두의 AI 보조",
+ "generation": {
+  "draft": "bin/modu adot·ieum에 검증 사실 목록을 주고 초벌 정리를 요청했으나, 두 서비스 모두 웹 검색으로 넘어가 유효한 초안을 내지 못해(오류 포함) 사용하지 않았습니다.",
+  "final": "직접 확인한 공식 홈페이지·RSS·언론 보도만으로 편집·작성했습니다.",
+  "verified_sources_only": true
+ },
+ "references": [
+  {
+   "agency": "wfme",
+   "acronym": "WFME",
+   "name": "WFME — WFME Awards Recognition Status to NEAA",
+   "date": "2026-10-28",
+   "url": "https://wfme.org/wfme-awards-recognition-status-to-national-evaluation-and-accreditation-agency-neaa/"
+  },
+  {
+   "agency": "wfme",
+   "acronym": "WFME",
+   "name": "WFME — Pongsak Wannakrairot elected as next WFME Vice President",
+   "date": "2026-11-13",
+   "url": "https://wfme.org/professor-dr-pongsak-wannakrairot-announced-as-wfme-vice-president/"
+  },
+  {
+   "agency": "tcmpb",
+   "acronym": "TCMPB",
+   "name": "TCMPB — Advisory on Acupuncture Treatment Methods",
+   "date": "2026-11-01",
+   "url": "https://www.tcmpb.gov.sg/publications-and-newsroom/announcements/advisory-on-acupuncture-treatment-methods/"
+  },
+  {
+   "agency": "tcmpb",
+   "acronym": "TCMPB",
+   "name": "TCMPB — Revised Guide to Compulsory CPE Programme",
+   "date": "2026-12-11",
+   "url": "https://www.tcmpb.gov.sg/publications-and-newsroom/announcements/revised-guide-to-compulsory-continuing-professional-education--cpe--programme/"
+  },
+  {
+   "agency": "cmba",
+   "acronym": "CMBA",
+   "name": "CMBA — Newsletter from the National Board",
+   "date": "2026-12-17",
+   "url": "https://www.chinesemedicineboard.gov.au/News/2026-12-17-newsletter"
+  },
+  {
+   "agency": "cmba",
+   "acronym": "CMBA",
+   "name": "CMBA — Quarterly registration data released",
+   "date": "2026-12-09",
+   "url": "https://www.chinesemedicineboard.gov.au/News/2026-12-09-Quarterly-registration-data"
+  },
+  {
+   "agency": "bacc",
+   "acronym": "BAcC",
+   "name": "BAcC — The same professional standards. Why not fairer VAT treatment?",
+   "date": "2026-11-27",
+   "url": "https://acupuncture.org.uk/news/bacc-campaigns-for-fairer-vat-treatment-for-acupuncturists/"
+  },
+  {
+   "agency": "chea",
+   "acronym": "CHEA",
+   "name": "CHEA — Action Alert: Department Announces New Negotiated Rulemaking Committee",
+   "date": "2026-12-15",
+   "url": "https://www.chea.org/action-alert-new-neg-rulemaking-committee"
+  },
+  {
+   "agency": "chea",
+   "acronym": "CHEA",
+   "name": "CHEA — Statement on Final AIM Accreditation Regulations",
+   "date": "2026-10-29",
+   "url": "https://www.chea.org/final-aim-regulation-statement"
+  },
+  {
+   "agency": "enqa",
+   "acronym": "ENQA",
+   "name": "ENQA — Call for candidates: ENQA Agency Review Committee 2027-29",
+   "date": "2026-12-16",
+   "url": "https://www.enqa.eu/news/call-for-candidates-enqa-agency-review-committee-2027-29/"
+  },
+  {
+   "agency": "enqa",
+   "acronym": "ENQA",
+   "name": "ENQA — Quality assurance of transnational education: ROQA-TNE mapping",
+   "date": "2026-12-16",
+   "url": "https://www.enqa.eu/news/quality-assurance-of-transnational-education-what-does-the-roqa-tne-mapping-tell-us/"
+  },
+  {
+   "agency": "qaa",
+   "acronym": "QAA",
+   "name": "QAA — QAA publishes Characteristics Statement for First-Cycle Qualifications",
+   "date": "2026-11-18",
+   "url": "https://www.qaa.ac.uk/news-events/news"
+  }
+ ]
+}

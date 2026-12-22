@@ -65,6 +65,32 @@
   .digest li{margin:3px 0; padding-left:12px; position:relative}
   .digest li::before{content:""; position:absolute; left:0; top:.62em; width:4px; height:4px; border-radius:50%; background:var(--teal-100)}
 
+  /* 이번 주 한평원 종합 브리핑 (모두의 AI 보조) */
+  .brief{margin:22px 0 0}
+  .brief-card{background:#fff; border:1px solid var(--line); border-left:3px solid var(--teal); border-radius:12px; box-shadow:var(--shadow); overflow:hidden}
+  .brief-details{margin:0}
+  .brief-summary{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; padding:14px 18px; cursor:pointer; list-style:none; user-select:none}
+  .brief-summary::-webkit-details-marker{display:none}
+  .brief-summary::after{content:"접기 ▾"; margin-left:auto; font-size:11.5px; font-weight:700; color:var(--teal-dark); white-space:nowrap}
+  .brief-details:not([open]) .brief-summary::after{content:"펼치기 ▸"}
+  .brief-kicker{font-size:10.5px; font-weight:800; letter-spacing:.08em; color:var(--teal); text-transform:uppercase}
+  .brief-summary h2{margin:0; font-size:15px; font-weight:750; letter-spacing:-.02em}
+  .brief-date{font-size:11.5px; color:var(--muted)}
+  .brief-body{padding:0 18px 16px; border-top:1px solid #F1F5F9}
+  .brief-headline{margin:13px 0 10px; font-size:14.5px; font-weight:750; line-height:1.5; color:#134E4A}
+  .brief-list{margin:0; padding:0; list-style:none; display:grid; gap:11px}
+  .brief-list li{background:#FBFDFE; border:1px solid #E6EEF4; border-radius:10px; padding:11px 13px}
+  .bp-top{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-bottom:3px}
+  .bp-rank{width:19px; height:19px; border-radius:50%; background:var(--teal); color:#fff; font-size:11px; font-weight:800; display:grid; place-items:center; flex:none}
+  .bp-tag{font-size:10.5px; font-weight:700; color:var(--teal-dark); background:var(--teal-50); border:1px solid var(--teal-100); border-radius:999px; padding:1px 8px}
+  .brief-list h3{margin:0 0 3px; font-size:13.5px; font-weight:700; line-height:1.45}
+  .brief-list p{margin:0; font-size:12.5px; color:#334155; line-height:1.65}
+  .bp-refs{margin-top:6px; font-size:11.5px; color:var(--muted); display:flex; gap:4px 10px; flex-wrap:wrap; align-items:center}
+  .bp-refs a{font-weight:650; text-decoration:none}
+  .bp-refs a:hover{text-decoration:underline}
+  .brief-foot{margin:11px 0 0; font-size:11.8px; color:#475569; line-height:1.6}
+  .brief-note{margin:9px 0 0; font-size:11px; color:#94A3B8}
+
   /* stats */
   .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:24px 0 6px}
   .stat{background:#fff; border:1px solid var(--line); border-radius:14px; padding:15px 16px 13px; box-shadow:var(--shadow)}
@@ -304,6 +330,15 @@
   .manual .who{font-size:10.5px; font-weight:700; color:var(--teal-dark); letter-spacing:.03em}
   .manual p{margin:2px 0 0; font-size:12px; color:#334155; line-height:1.55}
   .manual .d{font-size:10.5px; color:var(--muted); margin-right:6px}
+  .manual.indirect{border-left-color:#C7D2FE}
+  .manual.indirect .who{color:#3730A3}
+  .manual .ind-item{margin-top:6px}
+  .manual .ind-sum{margin:1px 0 0; font-size:11.5px; color:#5A6B7F; line-height:1.55}
+  .manual .ind-src{margin:1px 0 0; font-size:10.5px; color:#94A3B8}
+  .t-tag.indirect{background:#EEF2FF; border-color:#C7D2FE; color:#3730A3}
+  .state.indirect{color:#3730A3; background:#EEF2FF; border-color:#C7D2FE}
+  .state.indirect + .state{margin-left:0}
+  .t-ind-note{margin:0; padding:9px 18px; font-size:12px; color:#475569; background:#F8FAFC; border-bottom:1px solid #F1F5F9; line-height:1.55}
 
   details.diff{margin-top:10px; font-size:12px}
   details.diff summary{cursor:pointer; color:var(--amber); font-weight:650; list-style:none}
@@ -411,7 +446,7 @@
     html,body{background:#fff !important; color:#0F172A; font-size:10pt}
     .top{position:static; border-bottom:1px solid #CBD5E1}
     .top-right,.viewtabs,.presets,.controls,.filter-row,.export-row,.map-block,
-    .new-banner,#timelineBlock,#grid,#cmpSection,.block,.digest,.t-more,.btn,.detail,.visit,
+    .new-banner,#weeklyBrief,#timelineBlock,#grid,#cmpSection,.block,.digest,.t-more,.btn,.detail,.visit,
     #detailModal,#manualModal,.toast,footer,.limits,.method{display:none !important}
     .wrap{max-width:none; padding:0}
     .hero{padding:0 0 6pt}
@@ -467,6 +502,19 @@
     </div>
   </section>
 
+  <section class="brief" id="weeklyBrief" aria-label="이번 주 한평원 종합 브리핑" hidden>
+    <div class="brief-card">
+      <details class="brief-details" open>
+        <summary class="brief-summary">
+          <span class="brief-kicker">IKMEE · 학술홍보위원회</span>
+          <h2>이번 주 한평원 종합 브리핑</h2>
+          <span class="brief-date" id="briefDate"></span>
+        </summary>
+        <div class="brief-body" id="briefBody"></div>
+      </details>
+    </div>
+  </section>
+
   <section class="stats" id="stats" aria-label="요약 지표"></section>
 
   <div class="new-banner" id="newBanner" hidden aria-live="polite"></div>
@@ -488,6 +536,7 @@
           <span class="pill" id="timelineCount">—</span>
         </div>
       </div>
+      <p class="t-ind-note" id="indirectNote" hidden></p>
       <ul class="t-list" id="timelineList"></ul>
       <div class="t-more"><button class="btn" type="button" id="timelineMore" hidden></button></div>
     </div>
@@ -689,6 +738,8 @@
   var DATA = null;
   var map = null, layer = null, markers = {};
   var BASELINE_ID = "ikmee";   // 한평원(IKMEE) — 국제 비교의 기준선으로 고정
+  var MODU = null;      // docs/data/modu_indirect.json — 접속 제한 기관 간접 확인 (모두의 AI)
+  var BRIEF = null;     // docs/data/weekly_brief.json — 이번 주 한평원 종합 브리핑
 
   var REGION_ORDER = ["아시아", "아메리카", "유럽", "아프리카", "오세아니아", "국제"];
 
@@ -743,6 +794,28 @@
   function itemsOf(a) { var u = a.updates; return (u && u.items) || []; }
   function freshOf(a) { var u = a.updates; return (u && u.fresh) || []; }
   function topicOf(a) { return a.topic_tag || "일반·기타"; }
+  function moduItemsOf(id) {
+    if (!MODU || !MODU.items) return [];
+    return MODU.items.filter(function (i) { return i.agency === id; });
+  }
+  function indirectHTML(a, compact) {
+    var list = moduItemsOf(a.id);
+    if (!list.length) return "";
+    var show = compact ? list.slice(0, 2) : list.slice(0, 8);
+    var out = '<div class="manual indirect"><div class="who">간접 확인 (모두의 AI)</div>';
+    show.forEach(function (i) {
+      var t = i.title_ko || i.title || "";
+      var title = i.source_url
+        ? '<a href="' + esc(i.source_url) + '" target="_blank" rel="noopener noreferrer">' + esc(t) + ' ↗</a>'
+        : esc(t);
+      out += '<div class="ind-item"><p><span class="d">' + esc(fmtDay(i.date)) + '</span>' + title + '</p>' +
+        (i.summary ? '<p class="ind-sum">' + esc(i.summary) + '</p>' : "") +
+        (i.source_name ? '<p class="ind-src">출처 · ' + esc(i.source_name) + '</p>' : "") + '</div>';
+    });
+    if (compact && list.length > show.length) out += '<p class="ind-src">외 ' + (list.length - show.length) + '건</p>';
+    out += '</div>';
+    return out;
+  }
 
   // 이번 점검에서 새 소식·변경이 있었는지. (status.json 의 is_new_this_run, 없으면 fresh/changed 로 판단)
   function isNew(a) {
@@ -866,6 +939,16 @@
         });
       });
     });
+    if (MODU && MODU.items) {
+      MODU.items.forEach(function (i) {
+        var a = DATA.agencies.filter(function (x) { return x.id === i.agency; })[0];
+        if (!a || !i.date) return;
+        out.push({
+          agency: a, date: i.date, title: i.title || "", title_ko: i.title_ko || "",
+          summary: i.summary || "", tag: topicOf(a), url: i.source_url || a.url, kind: "indirect"
+        });
+      });
+    }
     out.sort(function (x, y) {
       if (!x.date && !y.date) return 0;
       if (!x.date) return 1;
@@ -878,7 +961,7 @@
   function renderTimeline() {
     var all = timelineEntries().filter(function (e) { return e.title; });
     var shown = state.timelineAll ? all : all.slice(0, TIMELINE_PAGE);
-    el("timelineCount").textContent = all.length + "건 · " + DATA.agencies.filter(function (a) { return itemsOf(a).length; }).length + "개 기관";
+    el("timelineCount").textContent = all.length + "건 · " + DATA.agencies.filter(function (a) { return itemsOf(a).length || moduItemsOf(a.id).length; }).length + "개 기관";
     if (!all.length) {
       el("timelineList").innerHTML = '<li class="t-item"><div class="t-date">—</div><div class="t-body"><p class="t-sum">게시된 공지·뉴스 항목이 없습니다.</p></div></li>';
       el("timelineMore").hidden = true;
@@ -902,6 +985,7 @@
           '<a class="t-agency" href="#card-' + esc(e.agency.id) + '" data-goto="' + esc(e.agency.id) + '">' + esc(e.agency.name_ko) + '</a>' +
           '<span class="t-tag">' + esc(e.tag) + '</span>' +
           (e.kind === "manual" ? '<span class="t-tag" style="background:#ECFDF5;border-color:#A7F3D0;color:#065F46">담당자 확인</span>' : "") +
+          (e.kind === "indirect" ? '<span class="t-tag indirect">간접 확인 (모두의 AI)</span>' : "") +
           (isNew ? '<span class="t-new">NEW</span>' : "") +
         '</div>' +
         '<p class="t-title">' + titleLine + '</p>' +
@@ -1314,6 +1398,7 @@
 
     if (!u || (!items.length && !u.url)) {
       if (a.summary_ko) out += '<p class="trend-main">' + esc(a.summary_ko) + "</p>";
+      out += indirectHTML(a, compact);
       out += tagsHTML(a);
       return out;
     }
@@ -1321,6 +1406,7 @@
     if (u.error_ko && !items.length) {
       out += '<p class="trend-fail">' + esc(u.error_ko) + ' · <a href="' + esc(u.url) + '" target="_blank" rel="noopener noreferrer">원문에서 확인</a></p>';
       if (a.summary_ko) out += '<p class="trend-main" style="margin-top:8px">' + esc(a.summary_ko) + "</p>";
+      out += indirectHTML(a, compact);
       out += tagsHTML(a);
       return out;
     }
@@ -1338,6 +1424,7 @@
         out += '<div style="margin-top:8px"><button class="detail" type="button" data-detail="' + esc(a.id) + '">최근 소식 ' + items.length + "건 모두 보기 →</button></div>";
       }
     }
+    out += indirectHTML(a, compact);
     out += tagsHTML(a);
     return out;
   }
@@ -1364,6 +1451,7 @@
         '<span class="country">' + esc(a.country) + "</span>" +
         '<span class="region">' + (a.region !== a.country ? esc(a.region) : "") + "</span>" +
         '<span class="topic">' + esc(topicOf(a)) + "</span>" +
+        (moduItemsOf(a.id).length ? '<span class="state indirect">간접 확인 (모두의 AI)</span>' : "") +
         '<span class="state ' + st + '">' + stateLabel(a) + "</span>" +
       "</div>" +
       "<h3>" + esc(a.name_ko) + "</h3>" +
@@ -1441,7 +1529,16 @@
       var t = e.title_ko || e.title;
       return "<li><b>" + esc(e.date || "—") + "</b> · " + esc(e.agency.acronym) + " — " + esc(String(t).slice(0, 110)) + "</li>";
     }).join("") + "</ul>";
-    box.innerHTML = head +
+    var briefPrint = "";
+    if (BRIEF && BRIEF.points && BRIEF.points.length) {
+      briefPrint = "<h2>" + esc(BRIEF.title || "이번 주 한평원 종합 브리핑") + "</h2>" +
+        (BRIEF.headline ? '<p class="print-note"><b>' + esc(BRIEF.headline) + "</b></p>" : "") +
+        '<ul class="print-list">' + BRIEF.points.map(function (p) {
+          return "<li><b>" + esc(p.title || "") + "</b> — " + esc(String(p.body || "").slice(0, 170)) + "</li>";
+        }).join("") + "</ul>" +
+        '<p class="print-note">' + esc(BRIEF.note || "모두의 AI 보조") + "</p>";
+    }
+    box.innerHTML = head + briefPrint +
       '<h2>평가인증 기준 비교 (한평원 IKMEE 기준선)</h2>' + table + list;
   }
 
@@ -1530,6 +1627,17 @@
             return '<li><span class="d">' + (d || "—") + '</span><div><div class="t">' + link + tag + "</div>" + sum + "</div></li>";
           }).join("") + "</ul>"
         : '<p style="margin:0;font-size:12.5px;color:#7C8A9C">이 기관은 별도 공지·뉴스 목록 대신 기준·절차 문서로 동향을 확인할 수 있습니다.</p>';
+    }
+
+    var indItems = moduItemsOf(a.id);
+    if (indItems.length) {
+      body += "<h4>간접 확인 (모두의 AI)</h4>";
+      body += indItems.map(function (i) {
+        return '<div class="manual indirect" style="margin-bottom:10px"><div class="who">간접 확인 (모두의 AI)' +
+          (i.date ? ' <span style="font-weight:600;color:#94A3B8">' + esc(i.date) + "</span>" : "") + "</div><p>" +
+          (i.source_url ? '<a href="' + esc(i.source_url) + '" target="_blank" rel="noopener noreferrer">' + esc(i.title_ko || i.title) + " ↗</a>" : esc(i.title_ko || i.title)) +
+          " — " + esc(i.summary || "") + "</p></div>";
+      }).join("");
     }
 
     if ((a.manual || []).length) {
@@ -1776,9 +1884,50 @@
     el("downloadCsv").addEventListener("click", downloadCsv);
   }
 
+  /* ---------------- 이번 주 한평원 종합 브리핑 · 간접 확인 ---------------- */
+  function renderBrief(b) {
+    if (!b || !b.points || !b.points.length) { el("weeklyBrief").hidden = true; return; }
+    el("weeklyBrief").hidden = false;
+    el("briefDate").textContent = (b.date || "") + (b.note ? " · " + b.note : "");
+    var html = "";
+    if (b.headline) html += '<p class="brief-headline">' + esc(b.headline) + "</p>";
+    html += '<ol class="brief-list">' + b.points.map(function (p) {
+      var refs = (p.refs || []).map(function (r) {
+        var lab = String(r.name || r.acronym || r.url).replace(/^[^—]+—\s*/, "");
+        return '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(r.name || "") + '">' + esc(lab) + " ↗</a>";
+      }).join(" · ");
+      return "<li><div class=\"bp-top\">" + (p.rank ? '<span class="bp-rank">' + esc(p.rank) + "</span>" : "") +
+        (p.tag ? '<span class="bp-tag">' + esc(p.tag) + "</span>" : "") + "</div>" +
+        "<h3>" + esc(p.title || "") + "</h3><p>" + esc(p.body || "") + "</p>" +
+        (refs ? '<div class="bp-refs"><span>참고</span>' + refs + "</div>" : "") + "</li>";
+    }).join("") + "</ol>";
+    if (b.ikmee_note) html += '<p class="brief-foot">' + esc(b.ikmee_note) + "</p>";
+    if (b.indirect_note) html += '<p class="brief-foot">' + esc(b.indirect_note) + "</p>";
+    html += '<p class="brief-note">' + esc(b.note || "모두의 AI 보조") + " · 작성 " + esc(fmtTime(b.generated_at)) + "</p>";
+    el("briefBody").innerHTML = html;
+  }
+
+  function renderIndirectNote() {
+    var box = el("indirectNote");
+    if (!box) return;
+    if (!MODU) { box.hidden = true; return; }
+    box.hidden = false;
+    var n = (MODU.items || []).length;
+    var targets = (MODU.target_agencies || []).length;
+    var none = (MODU.no_news_agencies || []).map(function (x) { return x.acronym; });
+    if (!n) {
+      box.innerHTML = "접속 제한 기관의 간접 확인 소식은 이번 주 0건입니다 · 확인된 신규 소식 없음";
+    } else {
+      box.innerHTML = "접속 제한 기관 " + targets + "곳 중 간접 확인 소식 <b>" + n + "건</b>" +
+        (none.length ? " · 확인된 신규 소식 없음: " + none.map(esc).join(", ") : "");
+    }
+  }
+
   /* ---------------- boot ---------------- */
-  function boot(d, changes) {
+  function boot(d, changes, modu, brief) {
     DATA = d;
+    MODU = modu;
+    BRIEF = brief;
     measureHeader();
     window.addEventListener("resize", measureHeader);
     el("lastRun").textContent = fmtTime(d.generated_at) + " (KST)";
@@ -1793,6 +1942,8 @@
     }
     renderStats(d);
     renderBanner();
+    renderBrief(brief);
+    renderIndirectNote();
     renderTimeline();
     buildMap(d);
     renderChips();
@@ -1815,8 +1966,10 @@
 
   Promise.all([
     fetch("data/status.json?v=" + Date.now()).then(function (r) { if (!r.ok) throw new Error("status.json HTTP " + r.status); return r.json(); }),
-    fetch("data/changes.json?v=" + Date.now()).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
-  ]).then(function (res) { boot(res[0], res[1]); })
+    fetch("data/changes.json?v=" + Date.now()).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
+    fetch("data/modu_indirect.json?v=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+    fetch("data/weekly_brief.json?v=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  ]).then(function (res) { boot(res[0], res[1], res[2], res[3]); })
     .catch(function (e) { fail("점검 데이터를 불러오지 못했습니다. (" + e.message + ")"); });
 })();
 </script>
