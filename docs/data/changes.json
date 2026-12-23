@@ -1,5 +1,31 @@
 [
  {
+  "checked_at": "2026-12-23T11:35:30+09:00",
+  "id": "inqaahe",
+  "name_ko": "고등교육질보증기관국제네트워크",
+  "acronym": "INQAAHE",
+  "country": "국제",
+  "kind": "news",
+  "date": "2026-12-18",
+  "excerpt": "OAQA Achieves Alignment with the INQAAHE International Standards and Guidelines (ISGs)",
+  "title_ko": null,
+  "summary_ko": "OAQA가 INQAAHE 국제 기준 및 지침(ISGs)과의 정합성을 달성했다. 이는 고등교육 질 보증 인증 기준에 부합하는 성과이다.",
+  "url": "https://www.inqaahe.org/news/oaqa-achieves-alignment-with-the-inqaahe-international-standards-and-guidelines-isgs/"
+ },
+ {
+  "checked_at": "2026-12-23T11:35:30+09:00",
+  "id": "inqaahe",
+  "name_ko": "고등교육질보증기관국제네트워크",
+  "acronym": "INQAAHE",
+  "country": "국제",
+  "kind": "news",
+  "date": "2026-12-21",
+  "excerpt": "INQAAHE Announces the Winner of the 2025–2026 Innovation and Research Award",
+  "title_ko": null,
+  "summary_ko": "2026–2027 INQAAHE 혁신·연구상 논문 공모를 시작했습니다.",
+  "url": "https://www.inqaahe.org/news/inqaahe-announces-the-winner-of-the-2025-2026-innovation-and-research-award/"
+ },
+ {
   "checked_at": "2026-12-21T12:29:54+09:00",
   "id": "enqa",
   "name_ko": "유럽 고등교육질보증협회",

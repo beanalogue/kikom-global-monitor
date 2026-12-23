@@ -7,17 +7,61 @@
   "from": "2026-12-16",
   "to": "2026-12-23"
  },
- "generated_at": "2026-12-23T11:17:36+09:00",
+ "generated_at": "2026-12-23T11:41:07+09:00",
  "audience": "한평원(IKMEE) 학술홍보위원회·국제협력",
- "headline": "호주 TGA 경고·과태료, 영국 VAT 공동 캠페인, ENQA 초국가 교육 질보증, 싱가포르·호주 등록·CPE 규제 변화",
+ "headline": "INQAAHE 국제 기준 정합성·혁신상 공모, 호주 TGA 경고·ATMS Medicare 공동전선, 싱가포르 침술·CPE 지침 개정",
  "points": [
   {
    "rank": 1,
+   "tag": "고등교육 질보증",
+   "title": "INQAAHE 국제 기준·지침 정합성 및 혁신·연구상 공모",
+   "body": "OAQA가 INQAAHE 국제 기준 및 지침(ISGs)과의 정합성을 달성했으며, 이는 고등교육 질 보증 인증 기준에 부합하는 성과이다. INQAAHE는 2026–2027 혁신·연구상 논문 공모를 시작했다. 2025–2026 혁신·연구상 수상자도 발표되었다.",
+   "date": "2026-12-21",
+   "refs": [
+    {
+     "agency": "inqaahe",
+     "acronym": "INQAAHE",
+     "name": "INQAAHE — INQAAHE Announces the Winner of the 2025–2026 Innovation and Research Award",
+     "date": "2026-12-21",
+     "url": "https://www.inqaahe.org/news/inqaahe-announces-the-winner-of-the-2025-2026-innovation-and-research-award/"
+    },
+    {
+     "agency": "inqaahe",
+     "acronym": "INQAAHE",
+     "name": "INQAAHE — OAQA Achieves Alignment with the INQAAHE International Standards and Guidelines (ISGs)",
+     "date": "2026-12-18",
+     "url": "https://www.inqaahe.org/news/oaqa-achieves-alignment-with-the-inqaahe-international-standards-and-guidelines-isgs/"
+    },
+    {
+     "agency": "inqaahe",
+     "acronym": "INQAAHE",
+     "name": "INQAAHE — INQAAHE Launches the Innovation and Research Award 2026–2027 Call for Papers",
+     "date": "2026-11-20",
+     "url": "https://www.inqaahe.org/news/inqaahe-launches-the-innovation-and-research-award-2026-2027-call-for-papers/"
+    }
+   ]
+  },
+  {
+   "rank": 2,
    "tag": "중의학·침술 규제·기준",
-   "title": "호주 TGA IV 웰니스 주입 경고와 과태료, ATMS Medicare 공동 전선",
-   "body": "호주 TGA가 건강 증진 목적의 정맥 주사(IV wellness infusions) 사용에 따른 건강 위험성을 경고했습니다. Caruso’s Natural Health가 19,800달러의 위반 과태료를 납부했습니다. 호주 전통의학협회(ATMS)는 메디케어(Medicare) 검토 과정에서 중의학의 입지를 강화하고 제도적 개선을 도모하기 위해 공동 전선에 참여했습니다. 소규모 사업자의 행정적 부담(Red Tape) 완화를 위한 의견 수렴 절차도 진행되었습니다.",
+   "title": "싱가포르 침술 치료방법 권고·CPE 지침 개정과 호주 TGA 경고·ATMS Medicare 공동전선",
+   "body": "TCMPB가 2027년 1월 1일 시행되는 침술 치료방법 권고를 발표했으며, 등록 중의사·침술사가 지켜야 할 일반적 침술 시술 기준과 환자 안전·진료 일관성을 다룬다. 같은 기관이 의무 보수교육(CPE) 프로그램 개정 지침도 발표했다. 호주 TGA는 건강 증진 목적의 정맥 주사(IV wellness infusions) 사용에 따른 건강 위험성을 경고했고, ATMS는 메디케어 검토 과정에서 중의학의 입지를 강화하기 위한 공동 전선에 참여했다.",
    "date": "2026-12-18",
    "refs": [
+    {
+     "agency": "tcmpb",
+     "acronym": "TCMPB",
+     "name": "TCMPB — Revised Guide to Compulsory Continuing Professional Education (CPE) Programme",
+     "date": "2026-12-11",
+     "url": "https://www.tcmpb.gov.sg/publications-and-newsroom/announcements/revised-guide-to-compulsory-continuing-professional-education--cpe--programme/"
+    },
+    {
+     "agency": "tcmpb",
+     "acronym": "TCMPB",
+     "name": "TCMPB — Advisory on Acupuncture Treatment Methods",
+     "date": "2026-11-01",
+     "url": "https://www.tcmpb.gov.sg/publications-and-newsroom/announcements/advisory-on-acupuncture-treatment-methods/"
+    },
     {
      "agency": "atms",
      "acronym": "ATMS",
@@ -28,47 +72,17 @@
     {
      "agency": "atms",
      "acronym": "ATMS",
-     "name": "ATMS — Caruso’s Natural Health Pays $19,800 Infringement Notice",
-     "date": "2026-12-18",
-     "url": "https://www.atms.com.au/carusos-natural-health-pays-19800-infringement-notice/"
-    },
-    {
-     "agency": "atms",
-     "acronym": "ATMS",
      "name": "ATMS — ATMS joins united front for Chinese medicine in Medicare review",
      "date": "2026-12-16",
      "url": "https://www.atms.com.au/atms-joins-united-front-for-chinese-medicine-in-medicare-review/"
-    },
-    {
-     "agency": "atms",
-     "acronym": "ATMS",
-     "name": "ATMS — Help Reduce Red Tape for Small Businesses: Have Your Say",
-     "date": "2026-12-16",
-     "url": "https://www.atms.com.au/help-reduce-red-tape-for-small-businesses-have-your-say/"
-    }
-   ]
-  },
-  {
-   "rank": 2,
-   "tag": "중의학·침술 규제·기준",
-   "title": "영국 침술위원회, PSA 단일 기준 도입 후 VAT 불공정 공동 캠페인",
-   "body": "영국 침술위원회(BAcC)가 전문직표준청(PSA) 인증 레지스터 기관들과 함께 전문 의료서비스의 공정한 부가가치세(VAT) 처리를 요구하는 공동 캠페인을 시작했습니다. PSA가 2026년 7월 법정 규제기관과 인증 레지스터를 아우르는 단일 16개 기준을 도입했지만, 인증 레지스터 소속 치료사들은 법정 규제 직역과 같은 VAT 면세를 적용받지 못한다는 점을 지적했습니다. 이 내용은 간접 확인 소스입니다.",
-   "date": "2026-11-27",
-   "refs": [
-    {
-     "agency": "bacc",
-     "acronym": "BAcC",
-     "name": "BAcC — The same professional standards. Why not fairer VAT treatment?",
-     "date": "2026-11-27",
-     "url": "https://acupuncture.org.uk/news/bacc-campaigns-for-fairer-vat-treatment-for-acupuncturists/"
     }
    ]
   },
   {
    "rank": 3,
    "tag": "고등교육 질보증",
-   "title": "ENQA 초국가적 고등교육 질보증 분석과 기관 검토 위원회 후보 모집",
-   "body": "유럽 고등교육질보증협회(ENQA)는 ROQA-TNE 매핑을 활용해 초국가적 고등교육의 질 보증 현황과 시사점을 분석했습니다. ENQA는 2027-2029년 임기 동안 활동할 기관 검토 위원회(ARC) 위원 후보자를 모집한다는 공고를 냈습니다. 2027년 4월 21~23일에 개최되는 멤버스 포럼의 발표 제안서도 모집하고 있습니다.",
+   "title": "ENQA 초국가적 고등교육 질 보증 분석과 기관 검토 위원회·멤버스 포럼 공모",
+   "body": "ENQA가 ROQA-TNE 매핑을 활용해 초국가적 고등교육의 질 보증 현황과 시사점을 분석했다. ENQA는 2027-2029년 임기 기관 검토 위원회(ARC) 위원 후보자를 모집하고, 2027년 4월 21~23일 멤버스 포럼 발표 제안서도 모집 중이다.",
    "date": "2026-12-16",
    "refs": [
     {
@@ -96,43 +110,36 @@
   },
   {
    "rank": 4,
-   "tag": "중의학·침술 규제·기준",
-   "title": "싱가포르 TCMPB 침술 치료방법 권고와 호주 중의학위원회 등록 데이터 공개",
-   "body": "싱가포르 전통중의학위원회(TCMPB)가 의무 보수교육(CPE) 프로그램의 개정 지침을 발표했습니다. TCMPB는 2027년 1월 1일 시행되는 침술 치료방법 권고(Advisory)를 발표했으며, 등록 중의사·침술사가 지켜야 할 일반적 침술 시술 기준과 환자 안전·진료 일관성을 다룹니다. 호주 중의학위원회(CMBA)가 분기별 등록 데이터를 공개했고 최신 뉴스레터도 발표했습니다. CMBA 소식은 간접 확인입니다.",
-   "date": "2026-12-11",
+   "tag": "국제 인정",
+   "title": "CHEA의 교육부 인증기관 인정 결정 분석과 AIM 규정 입장",
+   "body": "CHEA가 미국 교육부의 최근 인증기관 인정 결정을 정리한 분석을 공개하고, 주 정부 관계자를 위한 인증기관 인정 안내 자료도 발표했다. CHEA는 교육부의 최종 AIM 규정에 대해 일부 명확화는 환영하지만 핵심 우려는 해소되지 않았다고 평가했다.",
+   "date": "2026-12-15",
    "refs": [
     {
-     "agency": "tcmpb",
-     "acronym": "TCMPB",
-     "name": "TCMPB — Revised Guide to Compulsory Continuing Professional Education (CPE) Programme",
-     "date": "2026-12-11",
-     "url": "https://www.tcmpb.gov.sg/publications-and-newsroom/announcements/revised-guide-to-compulsory-continuing-professional-education--cpe--programme/"
+     "agency": "chea",
+     "acronym": "CHEA",
+     "name": "CHEA — Key Takeaways from the Department of Education’s Recent Accreditor Recognition Decisions",
+     "date": "2026-11-09",
+     "url": "https://www.chea.org/key-takeaways-department-educations-recent-accreditor-recognition-decisions"
     },
     {
-     "agency": "tcmpb",
-     "acronym": "TCMPB",
-     "name": "TCMPB — Advisory on Acupuncture Treatment Methods",
-     "date": "2026-11-01",
-     "url": "https://www.tcmpb.gov.sg/publications-and-newsroom/announcements/advisory-on-acupuncture-treatment-methods/"
+     "agency": "chea",
+     "acronym": "CHEA",
+     "name": "CHEA — CHEA Releases Guidance to State Officials on Accrediting Agency Recognition",
+     "date": "2026-11-09",
+     "url": "https://www.chea.org/chea-releases-guidance-state-officials-accrediting-agency-recognition"
     },
     {
-     "agency": "cmba",
-     "acronym": "CMBA",
-     "name": "CMBA — Newsletter from the National Board",
-     "date": "2026-12-17",
-     "url": "https://www.chinesemedicineboard.gov.au/News/2026-12-17-newsletter"
-    },
-    {
-     "agency": "cmba",
-     "acronym": "CMBA",
-     "name": "CMBA — Quarterly registration data released",
-     "date": "2026-12-09",
-     "url": "https://www.chinesemedicineboard.gov.au/News/2026-12-09-Quarterly-registration-data"
+     "agency": "chea",
+     "acronym": "CHEA",
+     "name": "CHEA — CHEA Statement on Final AIM Accreditation Regulations",
+     "date": "2026-10-29",
+     "url": "https://www.chea.org/final-aim-regulation-statement"
     }
    ]
   }
  ],
- "ikmee_note": "한국한의학교육평가원(IKMEE) 홈페이지에 KAS2022 자체평가는 상시 입력 방식으로 운영된다는 이용 안내가 게시되었습니다.",
+ "ikmee_note": "",
  "indirect_note": "접속 제한 기관 10곳 중 3곳(TMPC·CMBA·BAcC)에서 간접 확인 소식 8건을 확인했습니다. 6곳(APQN·TTMC·EHTPA·EPASA·NZAMH·ETCMA)은 확인된 신규 소식이 없습니다. WFME는 기존 주간 점검 피드에 소식이 수록되어 있습니다.",
  "note": "주간 자동 생성",
  "engine": "Solar Pro 4",
@@ -142,13 +149,13 @@
   "provider": "upstage",
   "model": "solar-pro4-260806",
   "fallback": null,
-  "elapsed_ms": 17726,
+  "elapsed_ms": 14942,
   "attempts": [
    {
     "provider": "upstage",
     "model": "solar-pro4-260806",
     "ok": true,
-    "elapsed_ms": 17726
+    "elapsed_ms": 14942
    }
   ]
  },
@@ -163,14 +170,49 @@
     "provider": "upstage",
     "model": "solar-pro4-260806",
     "ok": true,
-    "elapsed_ms": 17726
+    "elapsed_ms": 14942
    }
   ],
   "verified_sources_only": true,
-  "sources_count": 46,
+  "sources_count": 47,
   "description": "status.json의 기관별 최신 동향과 modu_indirect.json의 검증 항목만을 근거로 Upstage Solar Pro 4가 작성했습니다."
  },
  "references": [
+  {
+   "agency": "inqaahe",
+   "acronym": "INQAAHE",
+   "name": "INQAAHE — INQAAHE Announces the Winner of the 2025–2026 Innovation and Research Award",
+   "date": "2026-12-21",
+   "url": "https://www.inqaahe.org/news/inqaahe-announces-the-winner-of-the-2025-2026-innovation-and-research-award/"
+  },
+  {
+   "agency": "inqaahe",
+   "acronym": "INQAAHE",
+   "name": "INQAAHE — OAQA Achieves Alignment with the INQAAHE International Standards and Guidelines (ISGs)",
+   "date": "2026-12-18",
+   "url": "https://www.inqaahe.org/news/oaqa-achieves-alignment-with-the-inqaahe-international-standards-and-guidelines-isgs/"
+  },
+  {
+   "agency": "inqaahe",
+   "acronym": "INQAAHE",
+   "name": "INQAAHE — INQAAHE Launches the Innovation and Research Award 2026–2027 Call for Papers",
+   "date": "2026-11-20",
+   "url": "https://www.inqaahe.org/news/inqaahe-launches-the-innovation-and-research-award-2026-2027-call-for-papers/"
+  },
+  {
+   "agency": "tcmpb",
+   "acronym": "TCMPB",
+   "name": "TCMPB — Revised Guide to Compulsory Continuing Professional Education (CPE) Programme",
+   "date": "2026-12-11",
+   "url": "https://www.tcmpb.gov.sg/publications-and-newsroom/announcements/revised-guide-to-compulsory-continuing-professional-education--cpe--programme/"
+  },
+  {
+   "agency": "tcmpb",
+   "acronym": "TCMPB",
+   "name": "TCMPB — Advisory on Acupuncture Treatment Methods",
+   "date": "2026-11-01",
+   "url": "https://www.tcmpb.gov.sg/publications-and-newsroom/announcements/advisory-on-acupuncture-treatment-methods/"
+  },
   {
    "agency": "atms",
    "acronym": "ATMS",
@@ -181,30 +223,9 @@
   {
    "agency": "atms",
    "acronym": "ATMS",
-   "name": "ATMS — Caruso’s Natural Health Pays $19,800 Infringement Notice",
-   "date": "2026-12-18",
-   "url": "https://www.atms.com.au/carusos-natural-health-pays-19800-infringement-notice/"
-  },
-  {
-   "agency": "atms",
-   "acronym": "ATMS",
    "name": "ATMS — ATMS joins united front for Chinese medicine in Medicare review",
    "date": "2026-12-16",
    "url": "https://www.atms.com.au/atms-joins-united-front-for-chinese-medicine-in-medicare-review/"
-  },
-  {
-   "agency": "atms",
-   "acronym": "ATMS",
-   "name": "ATMS — Help Reduce Red Tape for Small Businesses: Have Your Say",
-   "date": "2026-12-16",
-   "url": "https://www.atms.com.au/help-reduce-red-tape-for-small-businesses-have-your-say/"
-  },
-  {
-   "agency": "bacc",
-   "acronym": "BAcC",
-   "name": "BAcC — The same professional standards. Why not fairer VAT treatment?",
-   "date": "2026-11-27",
-   "url": "https://acupuncture.org.uk/news/bacc-campaigns-for-fairer-vat-treatment-for-acupuncturists/"
   },
   {
    "agency": "enqa",
@@ -228,32 +249,25 @@
    "url": "https://www.enqa.eu/news/enqa-members-forum-2027-call-for-contributions/"
   },
   {
-   "agency": "tcmpb",
-   "acronym": "TCMPB",
-   "name": "TCMPB — Revised Guide to Compulsory Continuing Professional Education (CPE) Programme",
-   "date": "2026-12-11",
-   "url": "https://www.tcmpb.gov.sg/publications-and-newsroom/announcements/revised-guide-to-compulsory-continuing-professional-education--cpe--programme/"
+   "agency": "chea",
+   "acronym": "CHEA",
+   "name": "CHEA — Key Takeaways from the Department of Education’s Recent Accreditor Recognition Decisions",
+   "date": "2026-11-09",
+   "url": "https://www.chea.org/key-takeaways-department-educations-recent-accreditor-recognition-decisions"
   },
   {
-   "agency": "tcmpb",
-   "acronym": "TCMPB",
-   "name": "TCMPB — Advisory on Acupuncture Treatment Methods",
-   "date": "2026-11-01",
-   "url": "https://www.tcmpb.gov.sg/publications-and-newsroom/announcements/advisory-on-acupuncture-treatment-methods/"
+   "agency": "chea",
+   "acronym": "CHEA",
+   "name": "CHEA — CHEA Releases Guidance to State Officials on Accrediting Agency Recognition",
+   "date": "2026-11-09",
+   "url": "https://www.chea.org/chea-releases-guidance-state-officials-accrediting-agency-recognition"
   },
   {
-   "agency": "cmba",
-   "acronym": "CMBA",
-   "name": "CMBA — Newsletter from the National Board",
-   "date": "2026-12-17",
-   "url": "https://www.chinesemedicineboard.gov.au/News/2026-12-17-newsletter"
-  },
-  {
-   "agency": "cmba",
-   "acronym": "CMBA",
-   "name": "CMBA — Quarterly registration data released",
-   "date": "2026-12-09",
-   "url": "https://www.chinesemedicineboard.gov.au/News/2026-12-09-Quarterly-registration-data"
+   "agency": "chea",
+   "acronym": "CHEA",
+   "name": "CHEA — CHEA Statement on Final AIM Accreditation Regulations",
+   "date": "2026-10-29",
+   "url": "https://www.chea.org/final-aim-regulation-statement"
   }
  ]
 }
