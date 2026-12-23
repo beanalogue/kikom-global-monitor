@@ -4,56 +4,116 @@
  "title": "이번 주 한평원 종합 브리핑",
  "date": "2026-12-23",
  "week_range": {
-  "from": "2026-12-15",
+  "from": "2026-12-16",
   "to": "2026-12-23"
  },
- "generated_at": "2026-12-23T08:55:00+09:00",
+ "generated_at": "2026-12-23T11:17:36+09:00",
  "audience": "한평원(IKMEE) 학술홍보위원회·국제협력",
- "headline": "국제 인정·규제 기준 정비가 몰린 주간 — WFME·TCMPB·CMBA·BAcC, 그리고 CHEA·ENQA",
+ "headline": "호주 TGA 경고·과태료, 영국 VAT 공동 캠페인, ENQA 초국가 교육 질보증, 싱가포르·호주 등록·CPE 규제 변화",
  "points": [
   {
    "rank": 1,
-   "tag": "국제 인정",
-   "title": "WFME, 불가리아 NEAA에 10년 인정 — 차기 부회장에 태국 출신 Pongsak 교수",
-   "body": "세계의학교육연맹(WFME)이 2026년 10월 28일 불가리아 National Evaluation and Accreditation Agency(NEAA)에 2036년 10월까지 유효한 Recognition Status를 부여했습니다. 11월 13일에는 Pongsak Wannakrairot 교수가 차기 부회장으로 선출돼 2027년 1월 1일부터 4년 임기를 시작합니다.",
-   "date": "2026-10-28",
+   "tag": "중의학·침술 규제·기준",
+   "title": "호주 TGA IV 웰니스 주입 경고와 과태료, ATMS Medicare 공동 전선",
+   "body": "호주 TGA가 건강 증진 목적의 정맥 주사(IV wellness infusions) 사용에 따른 건강 위험성을 경고했습니다. Caruso’s Natural Health가 19,800달러의 위반 과태료를 납부했습니다. 호주 전통의학협회(ATMS)는 메디케어(Medicare) 검토 과정에서 중의학의 입지를 강화하고 제도적 개선을 도모하기 위해 공동 전선에 참여했습니다. 소규모 사업자의 행정적 부담(Red Tape) 완화를 위한 의견 수렴 절차도 진행되었습니다.",
+   "date": "2026-12-18",
    "refs": [
     {
-     "agency": "wfme",
-     "acronym": "WFME",
-     "name": "WFME — WFME Awards Recognition Status to NEAA",
-     "date": "2026-10-28",
-     "url": "https://wfme.org/wfme-awards-recognition-status-to-national-evaluation-and-accreditation-agency-neaa/"
+     "agency": "atms",
+     "acronym": "ATMS",
+     "name": "ATMS — TGA Warns of Health Risks from IV Wellness Infusions",
+     "date": "2026-12-18",
+     "url": "https://www.atms.com.au/tga-warns-of-health-risks-from-iv-wellness-infusions/"
     },
     {
-     "agency": "wfme",
-     "acronym": "WFME",
-     "name": "WFME — Pongsak Wannakrairot elected as next WFME Vice President",
-     "date": "2026-11-13",
-     "url": "https://wfme.org/professor-dr-pongsak-wannakrairot-announced-as-wfme-vice-president/"
+     "agency": "atms",
+     "acronym": "ATMS",
+     "name": "ATMS — Caruso’s Natural Health Pays $19,800 Infringement Notice",
+     "date": "2026-12-18",
+     "url": "https://www.atms.com.au/carusos-natural-health-pays-19800-infringement-notice/"
+    },
+    {
+     "agency": "atms",
+     "acronym": "ATMS",
+     "name": "ATMS — ATMS joins united front for Chinese medicine in Medicare review",
+     "date": "2026-12-16",
+     "url": "https://www.atms.com.au/atms-joins-united-front-for-chinese-medicine-in-medicare-review/"
+    },
+    {
+     "agency": "atms",
+     "acronym": "ATMS",
+     "name": "ATMS — Help Reduce Red Tape for Small Businesses: Have Your Say",
+     "date": "2026-12-16",
+     "url": "https://www.atms.com.au/help-reduce-red-tape-for-small-businesses-have-your-say/"
     }
    ]
   },
   {
    "rank": 2,
    "tag": "중의학·침술 규제·기준",
-   "title": "중의학·침술 규제 기준 강화 — TCMPB·CMBA·BAcC",
-   "body": "싱가포르 전통중의학위원회(TCMPB)는 11월 1일 침술 치료방법 권고를 발표해 2027년 1월 1일부터 시행하고, 12월 11일에는 의무 보수교육(CPE) 개정 지침을 냈습니다. 호주 중의학위원회(CMBA)는 12월 9일 분기 등록 데이터와 12월 17일 뉴스레터를 공개했고, 영국 BAcC는 PSA가 2026년 7월 도입한 단일 16개 기준을 근거로 인증 레지스터 기관들과 공정 VAT 캠페인을 시작했습니다(11월 27일).",
-   "date": "2026-12-17",
+   "title": "영국 침술위원회, PSA 단일 기준 도입 후 VAT 불공정 공동 캠페인",
+   "body": "영국 침술위원회(BAcC)가 전문직표준청(PSA) 인증 레지스터 기관들과 함께 전문 의료서비스의 공정한 부가가치세(VAT) 처리를 요구하는 공동 캠페인을 시작했습니다. PSA가 2026년 7월 법정 규제기관과 인증 레지스터를 아우르는 단일 16개 기준을 도입했지만, 인증 레지스터 소속 치료사들은 법정 규제 직역과 같은 VAT 면세를 적용받지 못한다는 점을 지적했습니다. 이 내용은 간접 확인 소스입니다.",
+   "date": "2026-11-27",
    "refs": [
+    {
+     "agency": "bacc",
+     "acronym": "BAcC",
+     "name": "BAcC — The same professional standards. Why not fairer VAT treatment?",
+     "date": "2026-11-27",
+     "url": "https://acupuncture.org.uk/news/bacc-campaigns-for-fairer-vat-treatment-for-acupuncturists/"
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "tag": "고등교육 질보증",
+   "title": "ENQA 초국가적 고등교육 질보증 분석과 기관 검토 위원회 후보 모집",
+   "body": "유럽 고등교육질보증협회(ENQA)는 ROQA-TNE 매핑을 활용해 초국가적 고등교육의 질 보증 현황과 시사점을 분석했습니다. ENQA는 2027-2029년 임기 동안 활동할 기관 검토 위원회(ARC) 위원 후보자를 모집한다는 공고를 냈습니다. 2027년 4월 21~23일에 개최되는 멤버스 포럼의 발표 제안서도 모집하고 있습니다.",
+   "date": "2026-12-16",
+   "refs": [
+    {
+     "agency": "enqa",
+     "acronym": "ENQA",
+     "name": "ENQA — Quality assurance of transnational education: what does the ROQA-TNE mapping tell us?",
+     "date": "2026-12-16",
+     "url": "https://www.enqa.eu/news/quality-assurance-of-transnational-education-what-does-the-roqa-tne-mapping-tell-us/"
+    },
+    {
+     "agency": "enqa",
+     "acronym": "ENQA",
+     "name": "ENQA — Call for candidates: ENQA Agency Review Committee 2027-29",
+     "date": "2026-12-16",
+     "url": "https://www.enqa.eu/news/call-for-candidates-enqa-agency-review-committee-2027-29/"
+    },
+    {
+     "agency": "enqa",
+     "acronym": "ENQA",
+     "name": "ENQA — ENQA Members’ Forum 2027: Call for Contributions",
+     "date": "2026-12-14",
+     "url": "https://www.enqa.eu/news/enqa-members-forum-2027-call-for-contributions/"
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "tag": "중의학·침술 규제·기준",
+   "title": "싱가포르 TCMPB 침술 치료방법 권고와 호주 중의학위원회 등록 데이터 공개",
+   "body": "싱가포르 전통중의학위원회(TCMPB)가 의무 보수교육(CPE) 프로그램의 개정 지침을 발표했습니다. TCMPB는 2027년 1월 1일 시행되는 침술 치료방법 권고(Advisory)를 발표했으며, 등록 중의사·침술사가 지켜야 할 일반적 침술 시술 기준과 환자 안전·진료 일관성을 다룹니다. 호주 중의학위원회(CMBA)가 분기별 등록 데이터를 공개했고 최신 뉴스레터도 발표했습니다. CMBA 소식은 간접 확인입니다.",
+   "date": "2026-12-11",
+   "refs": [
+    {
+     "agency": "tcmpb",
+     "acronym": "TCMPB",
+     "name": "TCMPB — Revised Guide to Compulsory Continuing Professional Education (CPE) Programme",
+     "date": "2026-12-11",
+     "url": "https://www.tcmpb.gov.sg/publications-and-newsroom/announcements/revised-guide-to-compulsory-continuing-professional-education--cpe--programme/"
+    },
     {
      "agency": "tcmpb",
      "acronym": "TCMPB",
      "name": "TCMPB — Advisory on Acupuncture Treatment Methods",
      "date": "2026-11-01",
      "url": "https://www.tcmpb.gov.sg/publications-and-newsroom/announcements/advisory-on-acupuncture-treatment-methods/"
-    },
-    {
-     "agency": "tcmpb",
-     "acronym": "TCMPB",
-     "name": "TCMPB — Revised Guide to Compulsory CPE Programme",
-     "date": "2026-12-11",
-     "url": "https://www.tcmpb.gov.sg/publications-and-newsroom/announcements/revised-guide-to-compulsory-continuing-professional-education--cpe--programme/"
     },
     {
      "agency": "cmba",
@@ -68,83 +128,111 @@
      "name": "CMBA — Quarterly registration data released",
      "date": "2026-12-09",
      "url": "https://www.chinesemedicineboard.gov.au/News/2026-12-09-Quarterly-registration-data"
-    },
-    {
-     "agency": "bacc",
-     "acronym": "BAcC",
-     "name": "BAcC — The same professional standards. Why not fairer VAT treatment?",
-     "date": "2026-11-27",
-     "url": "https://acupuncture.org.uk/news/bacc-campaigns-for-fairer-vat-treatment-for-acupuncturists/"
-    }
-   ]
-  },
-  {
-   "rank": 3,
-   "tag": "고등교육 질보증",
-   "title": "미국·유럽 고등교육 질보증 제도 재편 — CHEA·ENQA·QAA",
-   "body": "미국 고등교육인증심의회(CHEA)는 12월 15일 미 교육부의 새 Negotiated Rulemaking Committee 구성을 전했고, 10월 29일에는 최종 AIM(Accreditation, Innovation, and Modernization) 규정에 대한 성명을 냈습니다. 유럽 ENQA는 2027-29 임기 기관 검토 위원회(ARC) 후보자를 모집(12월 16일)하고 초국가적 고등교육 질보증(ROQA-TNE) 매핑 분석을 공개했으며, 영국 QAA는 11월 18일 학사과정(First-Cycle) 자격 특성 기준서를 발표했습니다.",
-   "date": "2026-12-16",
-   "refs": [
-    {
-     "agency": "chea",
-     "acronym": "CHEA",
-     "name": "CHEA — Action Alert: Department Announces New Negotiated Rulemaking Committee",
-     "date": "2026-12-15",
-     "url": "https://www.chea.org/action-alert-new-neg-rulemaking-committee"
-    },
-    {
-     "agency": "chea",
-     "acronym": "CHEA",
-     "name": "CHEA — Statement on Final AIM Accreditation Regulations",
-     "date": "2026-10-29",
-     "url": "https://www.chea.org/final-aim-regulation-statement"
-    },
-    {
-     "agency": "enqa",
-     "acronym": "ENQA",
-     "name": "ENQA — Call for candidates: ENQA Agency Review Committee 2027-29",
-     "date": "2026-12-16",
-     "url": "https://www.enqa.eu/news/call-for-candidates-enqa-agency-review-committee-2027-29/"
-    },
-    {
-     "agency": "enqa",
-     "acronym": "ENQA",
-     "name": "ENQA — Quality assurance of transnational education: ROQA-TNE mapping",
-     "date": "2026-12-16",
-     "url": "https://www.enqa.eu/news/quality-assurance-of-transnational-education-what-does-the-roqa-tne-mapping-tell-us/"
-    },
-    {
-     "agency": "qaa",
-     "acronym": "QAA",
-     "name": "QAA — QAA publishes Characteristics Statement for First-Cycle Qualifications",
-     "date": "2026-11-18",
-     "url": "https://www.qaa.ac.uk/news-events/news"
     }
    ]
   }
  ],
- "ikmee_note": "한평원 자체 점검(12/21): 홈페이지에 'KAS2022 자체평가는 상시 입력 방식으로 운영된다'는 이용 안내가 게시됐습니다(본문 변경 감지).",
- "indirect_note": "접속 제한 기관 10곳 중 3곳(CMBA·BAcC·TMPC)에서 간접 확인 소식 8건을 확인했고, 6곳은 확인된 신규 소식 없음, WFME는 기존 주간 점검에 6건이 이미 수록되어 있습니다.",
- "note": "모두의 AI 보조",
+ "ikmee_note": "한국한의학교육평가원(IKMEE) 홈페이지에 KAS2022 자체평가는 상시 입력 방식으로 운영된다는 이용 안내가 게시되었습니다.",
+ "indirect_note": "접속 제한 기관 10곳 중 3곳(TMPC·CMBA·BAcC)에서 간접 확인 소식 8건을 확인했습니다. 6곳(APQN·TTMC·EHTPA·EPASA·NZAMH·ETCMA)은 확인된 신규 소식이 없습니다. WFME는 기존 주간 점검 피드에 소식이 수록되어 있습니다.",
+ "note": "주간 자동 생성",
+ "engine": "Solar Pro 4",
+ "engine_detail": {
+  "preferred": "Solar Pro 4 (Upstage solar-pro4)",
+  "used": "Solar Pro 4",
+  "provider": "upstage",
+  "model": "solar-pro4-260806",
+  "fallback": null,
+  "elapsed_ms": 17726,
+  "attempts": [
+   {
+    "provider": "upstage",
+    "model": "solar-pro4-260806",
+    "ok": true,
+    "elapsed_ms": 17726
+   }
+  ]
+ },
  "generation": {
-  "draft": "bin/modu adot·ieum에 검증 사실 목록을 주고 초벌 정리를 요청했으나, 두 서비스 모두 웹 검색으로 넘어가 유효한 초안을 내지 못해(오류 포함) 사용하지 않았습니다.",
-  "final": "직접 확인한 공식 홈페이지·RSS·언론 보도만으로 편집·작성했습니다.",
-  "verified_sources_only": true
+  "method": "ai",
+  "engine": "Solar Pro 4",
+  "provider": "upstage",
+  "model": "solar-pro4-260806",
+  "fallback": null,
+  "attempts": [
+   {
+    "provider": "upstage",
+    "model": "solar-pro4-260806",
+    "ok": true,
+    "elapsed_ms": 17726
+   }
+  ],
+  "verified_sources_only": true,
+  "sources_count": 46,
+  "description": "status.json의 기관별 최신 동향과 modu_indirect.json의 검증 항목만을 근거로 Upstage Solar Pro 4가 작성했습니다."
  },
  "references": [
   {
-   "agency": "wfme",
-   "acronym": "WFME",
-   "name": "WFME — WFME Awards Recognition Status to NEAA",
-   "date": "2026-10-28",
-   "url": "https://wfme.org/wfme-awards-recognition-status-to-national-evaluation-and-accreditation-agency-neaa/"
+   "agency": "atms",
+   "acronym": "ATMS",
+   "name": "ATMS — TGA Warns of Health Risks from IV Wellness Infusions",
+   "date": "2026-12-18",
+   "url": "https://www.atms.com.au/tga-warns-of-health-risks-from-iv-wellness-infusions/"
   },
   {
-   "agency": "wfme",
-   "acronym": "WFME",
-   "name": "WFME — Pongsak Wannakrairot elected as next WFME Vice President",
-   "date": "2026-11-13",
-   "url": "https://wfme.org/professor-dr-pongsak-wannakrairot-announced-as-wfme-vice-president/"
+   "agency": "atms",
+   "acronym": "ATMS",
+   "name": "ATMS — Caruso’s Natural Health Pays $19,800 Infringement Notice",
+   "date": "2026-12-18",
+   "url": "https://www.atms.com.au/carusos-natural-health-pays-19800-infringement-notice/"
+  },
+  {
+   "agency": "atms",
+   "acronym": "ATMS",
+   "name": "ATMS — ATMS joins united front for Chinese medicine in Medicare review",
+   "date": "2026-12-16",
+   "url": "https://www.atms.com.au/atms-joins-united-front-for-chinese-medicine-in-medicare-review/"
+  },
+  {
+   "agency": "atms",
+   "acronym": "ATMS",
+   "name": "ATMS — Help Reduce Red Tape for Small Businesses: Have Your Say",
+   "date": "2026-12-16",
+   "url": "https://www.atms.com.au/help-reduce-red-tape-for-small-businesses-have-your-say/"
+  },
+  {
+   "agency": "bacc",
+   "acronym": "BAcC",
+   "name": "BAcC — The same professional standards. Why not fairer VAT treatment?",
+   "date": "2026-11-27",
+   "url": "https://acupuncture.org.uk/news/bacc-campaigns-for-fairer-vat-treatment-for-acupuncturists/"
+  },
+  {
+   "agency": "enqa",
+   "acronym": "ENQA",
+   "name": "ENQA — Quality assurance of transnational education: what does the ROQA-TNE mapping tell us?",
+   "date": "2026-12-16",
+   "url": "https://www.enqa.eu/news/quality-assurance-of-transnational-education-what-does-the-roqa-tne-mapping-tell-us/"
+  },
+  {
+   "agency": "enqa",
+   "acronym": "ENQA",
+   "name": "ENQA — Call for candidates: ENQA Agency Review Committee 2027-29",
+   "date": "2026-12-16",
+   "url": "https://www.enqa.eu/news/call-for-candidates-enqa-agency-review-committee-2027-29/"
+  },
+  {
+   "agency": "enqa",
+   "acronym": "ENQA",
+   "name": "ENQA — ENQA Members’ Forum 2027: Call for Contributions",
+   "date": "2026-12-14",
+   "url": "https://www.enqa.eu/news/enqa-members-forum-2027-call-for-contributions/"
+  },
+  {
+   "agency": "tcmpb",
+   "acronym": "TCMPB",
+   "name": "TCMPB — Revised Guide to Compulsory Continuing Professional Education (CPE) Programme",
+   "date": "2026-12-11",
+   "url": "https://www.tcmpb.gov.sg/publications-and-newsroom/announcements/revised-guide-to-compulsory-continuing-professional-education--cpe--programme/"
   },
   {
    "agency": "tcmpb",
@@ -152,13 +240,6 @@
    "name": "TCMPB — Advisory on Acupuncture Treatment Methods",
    "date": "2026-11-01",
    "url": "https://www.tcmpb.gov.sg/publications-and-newsroom/announcements/advisory-on-acupuncture-treatment-methods/"
-  },
-  {
-   "agency": "tcmpb",
-   "acronym": "TCMPB",
-   "name": "TCMPB — Revised Guide to Compulsory CPE Programme",
-   "date": "2026-12-11",
-   "url": "https://www.tcmpb.gov.sg/publications-and-newsroom/announcements/revised-guide-to-compulsory-continuing-professional-education--cpe--programme/"
   },
   {
    "agency": "cmba",
@@ -173,48 +254,6 @@
    "name": "CMBA — Quarterly registration data released",
    "date": "2026-12-09",
    "url": "https://www.chinesemedicineboard.gov.au/News/2026-12-09-Quarterly-registration-data"
-  },
-  {
-   "agency": "bacc",
-   "acronym": "BAcC",
-   "name": "BAcC — The same professional standards. Why not fairer VAT treatment?",
-   "date": "2026-11-27",
-   "url": "https://acupuncture.org.uk/news/bacc-campaigns-for-fairer-vat-treatment-for-acupuncturists/"
-  },
-  {
-   "agency": "chea",
-   "acronym": "CHEA",
-   "name": "CHEA — Action Alert: Department Announces New Negotiated Rulemaking Committee",
-   "date": "2026-12-15",
-   "url": "https://www.chea.org/action-alert-new-neg-rulemaking-committee"
-  },
-  {
-   "agency": "chea",
-   "acronym": "CHEA",
-   "name": "CHEA — Statement on Final AIM Accreditation Regulations",
-   "date": "2026-10-29",
-   "url": "https://www.chea.org/final-aim-regulation-statement"
-  },
-  {
-   "agency": "enqa",
-   "acronym": "ENQA",
-   "name": "ENQA — Call for candidates: ENQA Agency Review Committee 2027-29",
-   "date": "2026-12-16",
-   "url": "https://www.enqa.eu/news/call-for-candidates-enqa-agency-review-committee-2027-29/"
-  },
-  {
-   "agency": "enqa",
-   "acronym": "ENQA",
-   "name": "ENQA — Quality assurance of transnational education: ROQA-TNE mapping",
-   "date": "2026-12-16",
-   "url": "https://www.enqa.eu/news/quality-assurance-of-transnational-education-what-does-the-roqa-tne-mapping-tell-us/"
-  },
-  {
-   "agency": "qaa",
-   "acronym": "QAA",
-   "name": "QAA — QAA publishes Characteristics Statement for First-Cycle Qualifications",
-   "date": "2026-11-18",
-   "url": "https://www.qaa.ac.uk/news-events/news"
   }
  ]
 }

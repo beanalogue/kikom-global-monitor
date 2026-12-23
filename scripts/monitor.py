@@ -30,6 +30,7 @@ import requests
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ai_provider  # noqa: E402
 import newsfeed  # noqa: E402
 
 try:  # 뉴스(RSS) 피드를 점검할 때 나오는 파서 경고가 로그를 가리지 않게 한다.
@@ -620,15 +621,9 @@ def diff_excerpt(old: str, new: str) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# AI 요약 (Gemma 우선, Gemini 소형 모델 폴백)
+# AI 요약 (Upstage Solar Pro 4 우선 → Gemma 4 폴백; 공용 체인은 ai_provider.py)
 # --------------------------------------------------------------------------- #
-DEFAULT_MODELS = (
-    "gemma-4-31b-it",
-    "gemma-4-26b-a4b-it",
-    "gemini-3.5-flash-lite",
-    "gemini-2.5-flash-lite",
-    "gemini-2.0-flash-lite",
-)
+DEFAULT_MODELS = ai_provider.DEFAULT_GEMINI_MODELS
 
 TOPIC_TAGS = ("인증기준·편람", "면허·규제", "학술·국제회의", "일반·기타")
 
@@ -663,51 +658,7 @@ def topic_from_text(*parts: str) -> str:
     return best
 
 
-# Gemma 4 는 추론(thinking) 토큰을 항상 함께 생성하고 thinkingBudget=0 을 받지 않는다.
-# 출력 한도가 작으면 사고 과정만 잘려 JSON 본문이 사라지므로 넉넉히 준다.
-AI_TIMEOUT = 150
-AI_RETRY_STATUS = (429, 500, 502, 503, 504)
-
-
-def gemini(prompt: str, api_key: str, models: list[str], max_tokens: int = 1600) -> tuple[str | None, str | None]:
-    """모델을 위에서부터 차례로 시도해 첫 응답을 쓴다(과부하·쿼터 응답은 한 번 재시도)."""
-    url_tpl = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.2, "maxOutputTokens": max_tokens},
-    }
-    for model in models:
-        for attempt in (1, 2):
-            try:
-                resp = requests.post(
-                    url_tpl.format(model),
-                    headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
-                    json=payload,
-                    timeout=AI_TIMEOUT,
-                )
-            except Exception as exc:  # noqa: BLE001
-                print(f"  {model}: {type(exc).__name__}: {exc}", file=sys.stderr)
-                break
-            if resp.status_code == 200:
-                data = resp.json()
-                candidates = data.get("candidates") or []
-                if candidates:
-                    parts = candidates[0].get("content", {}).get("parts", [])
-                    text = "".join(p.get("text", "") for p in parts).strip()
-                    if text:
-                        return text, model
-                print(f"  {model}: 빈 응답", file=sys.stderr)
-                break
-            print(f"  {model}: HTTP {resp.status_code}", file=sys.stderr)
-            # "high demand"(503) 같은 일시적 응답은 잠깐 쉬었다 같은 모델로 한 번 더.
-            if resp.status_code in AI_RETRY_STATUS and attempt == 1:
-                time.sleep(5)
-                continue
-            break
-    return None, None
-
-
-def summarize_change(agency: dict, excerpt: str, api_key: str, models: list[str]) -> tuple[str | None, str | None]:
+def summarize_change(agency: dict, excerpt: str, ai: ai_provider.ProviderChain) -> tuple[str | None, str | None]:
     prompt = (
         "너는 한의학교육 평가인증기관의 해외 동향을 정리하는 연구 보조원이다.\n"
         "아래는 해외 평가인증기관 공식 웹페이지에서 감지된 변경 내용이다.\n"
@@ -719,12 +670,14 @@ def summarize_change(agency: dict, excerpt: str, api_key: str, models: list[str]
         "- 무엇이 바뀌었는지, 교육·인증 기준과 관련해 어떤 의미인지 중심으로\n"
         "- 40자 이내로 짧게"
     )
-    text, model = gemini(prompt, api_key, models)
-    return _pick_bullets(text, 3), model
+    gen = ai.generate(prompt)
+    if not gen:
+        return None, None
+    return _pick_bullets(gen.text, 3), gen.model
 
 
-def summarize_run(ok: int, total: int, changed: int, errors: int, api_key: str,
-                  models: list[str], changed_names: list[str]) -> tuple[str | None, str | None]:
+def summarize_run(ok: int, total: int, changed: int, errors: int, ai: ai_provider.ProviderChain,
+                  changed_names: list[str]) -> tuple[str | None, str | None]:
     listing = ", ".join(changed_names[:12]) if changed_names else "없음"
     prompt = (
         "아래는 해외 평가인증기관 주간 자동 점검 결과다. 한국어 3줄로 요약하라.\n"
@@ -732,8 +685,10 @@ def summarize_run(ok: int, total: int, changed: int, errors: int, api_key: str,
         f"- 본문 변경 감지 {changed}건: {listing}\n"
         "각 줄은 '- '로 시작하고 45자 이내. 사실만 쓰고 추측하지 말 것."
     )
-    text, model = gemini(prompt, api_key, models)
-    return _pick_bullets(text, 3), model
+    gen = ai.generate(prompt)
+    if not gen:
+        return None, None
+    return _pick_bullets(gen.text, 3), gen.model
 
 
 # --------------------------------------------------------------------------- #
@@ -957,7 +912,7 @@ def check_one(agency: dict, now_iso: str, prev_row: dict | None,
 # --------------------------------------------------------------------------- #
 # 공지·뉴스 수집
 # --------------------------------------------------------------------------- #
-def summarize_update(agency: dict, item: dict, api_key: str, models: list[str]) -> tuple[str | None, str | None, str | None]:
+def summarize_update(agency: dict, item: dict, ai: ai_provider.ProviderChain) -> tuple[str | None, str | None, str | None]:
     """공지·뉴스 한 건의 한국어 1~2문장 요약과 주제 태그를 만든다."""
     prompt = (
         "너는 전통·보완대체의학 교육 평가인증기관의 해외 동향을 정리하는 연구 보조원이다.\n"
@@ -971,15 +926,16 @@ def summarize_update(agency: dict, item: dict, api_key: str, models: list[str]) 
         "- 교육·인증 기준, 면허·등록 규제와 관련된 내용이면 그 점을 짚을 것\n"
         "- topic_tag 는 반드시 지정된 네 가지 중 하나"
     )
-    text, model = gemini(prompt, api_key, models)
-    if not text:
+    gen = ai.generate(prompt)
+    if not gen:
         return None, None, None
+    text = gen.text
     summary, tag = _parse_summary_json(text)
     if not summary:
         # 추론 모델이 JSON 대신 사고 과정만 남긴 경우, 영문 사고 과정을 요약으로 쓰지 않는다.
         fallback = _clean_one_line(text)
         summary = fallback if _has_hangul(fallback) else None
-    return summary or None, tag, model
+    return summary or None, tag, gen.model
 
 
 def _has_hangul(text: str) -> bool:
@@ -1083,7 +1039,7 @@ def _recent_enough(value: str | None, now: datetime | None = None) -> bool:
 
 
 def check_news(agency: dict, now_iso: str, prev_row: dict | None, prefetched: dict | None,
-               api_key: str, models: list[str], curated: dict | None) -> dict | None:
+               ai: ai_provider.ProviderChain, curated: dict | None) -> dict | None:
     """기관의 공지·뉴스 페이지에서 최근 항목과 요약을 만든다."""
     cfg = agency.get("news")
     if not cfg:
@@ -1141,18 +1097,19 @@ def check_news(agency: dict, now_iso: str, prev_row: dict | None, prefetched: di
         print(f"  오래된 게시일 제외: {agency['id']} {len(dropped)}건 "
               + ", ".join(str(i.get("date")) for i in dropped[:4]))
 
-    if api_key:
+    if ai.enabled:
         budget = 10
         for item in items:
             if budget <= 0:
                 break
             if item.get("summary_ko") or item.get("summary_src") == "gemini-miss":
                 continue
-            text, tag, _model = summarize_update(agency, item, api_key, models)
+            text, tag, _model = summarize_update(agency, item, ai)
             if text:
                 item["summary_ko"] = text
-                item["summary_src"] = "gemma"
+                item["summary_src"] = ai_provider.summary_source(_model) or "gemma"
                 item["summary_model"] = _model
+                item["summary_engine"] = ai_provider.engine_label(_model)
                 print(f"  요약: {agency['id']} ({_model})")
                 if tag:
                     item["topic_tag"] = tag
@@ -1206,7 +1163,7 @@ def pick_summary(row: dict, curated: dict | None) -> tuple[str | None, str | Non
         return manual[0]["summary_ko"], "manual"
     items = ((row.get("updates") or {}).get("items")) or []
     for item in items:
-        if item.get("summary_src") in ("curated", "gemini", "gemma", "cached") and item.get("summary_ko"):
+        if item.get("summary_src") in ("curated", "gemini", "gemma", "solar", "cached") and item.get("summary_ko"):
             return item["summary_ko"], "item"
     if curated and curated.get("page_summary"):
         return curated["page_summary"], "page"
@@ -1241,7 +1198,7 @@ def fallback_digest(rows: list[dict]) -> str:
                      + (" 외" if len(names) > 6 else ""))
         newest = max(fresh_pairs, key=lambda p: (p[1].get("date") or ""))
         item = newest[1]
-        if item.get("summary_src") in ("curated", "gemini", "cached") and item.get("summary_ko"):
+        if item.get("summary_src") in ("curated", "gemini", "gemma", "solar", "cached") and item.get("summary_ko"):
             lines.append(f"가장 최근: {newest[0]['name_ko']} — {item['summary_ko'][:90]}")
     else:
         lines.append("이번 점검에서는 새로 게시된 공지·뉴스가 확인되지 않았습니다.")
@@ -1287,7 +1244,7 @@ def main() -> int:
     parser.add_argument("--only", help="쉼표로 구분한 기관 id 만 점검")
     parser.add_argument("--limit", type=int, help="앞에서부터 N개만 점검")
     parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--no-summary", action="store_true", help="Gemini 요약 생략")
+    parser.add_argument("--no-summary", action="store_true", help="AI 요약 생략(Solar Pro 4·Gemma 4)")
     parser.add_argument("--no-browser", action="store_true",
                         help="브라우저 렌더링을 쓰지 않는다(자바스크립트 사이트는 수동 확인으로 남김)")
     parser.add_argument("--rebuild", action="store_true",
@@ -1333,15 +1290,21 @@ def main() -> int:
     errors = len(rows) - ok
     changed_rows = [r for r in rows if r["changed"]]
 
-    api_key = "" if args.no_summary else os.environ.get("GEMINI_API_KEY", "").strip()
+    # AI 요약 체인: Upstage Solar Pro 4 우선 → 실패/키 없음 시 Gemma 4 무료 경로 폴백.
+    upstage_key = "" if args.no_summary else os.environ.get("UPSTAGE_API_KEY", "").strip()
+    gemini_key = "" if args.no_summary else os.environ.get("GEMINI_API_KEY", "").strip()
     models = [m.strip() for m in os.environ.get("GEMINI_MODEL", "").split(",") if m.strip()] or list(DEFAULT_MODELS)
+    ai = ai_provider.ProviderChain(upstage_key=upstage_key, gemini_key=gemini_key, gemini_models=models)
+    if ai.enabled:
+        print(f"  요약 엔진: {ai.describe()}")
     digest = None
     digest_model = None
 
-    if api_key:
+    if ai.enabled:
         for row in changed_rows:
-            text, model = summarize_change(row, row["excerpt"] or row["title"], api_key, models)
+            text, model = summarize_change(row, row["excerpt"] or row["title"], ai)
             row["summary_ko"], row["summary_model"] = text, model
+            row["summary_engine"] = ai_provider.engine_label(model) if model else None
             print(f"  요약 생성: {row['id']} ({model if text else '실패'})")
 
     # ------------------------------------------------------------------ #
@@ -1363,7 +1326,7 @@ def main() -> int:
         agency = agency_row
         return check_news(
             agency, now_iso, previous.get(agency["id"]),
-            rendered_news.get(f"{agency['id']}::news"), api_key, models,
+            rendered_news.get(f"{agency['id']}::news"), ai,
             curated_all.get(agency["id"]),
         )
 
@@ -1393,16 +1356,16 @@ def main() -> int:
     fresh_pairs = [(r, i) for r in rows for i in ((r.get("updates") or {}).get("fresh") or [])]
     print(f"  공지·뉴스 확인 {news_ok}/{len(rows)}개, 새 항목 {len(fresh_pairs)}건")
 
-    digest = digest if api_key else None
-    if api_key and changed_rows:
+    digest = digest if ai.enabled else None
+    if ai.enabled and changed_rows:
         digest, digest_model = summarize_run(
-            ok, len(rows), len(changed_rows), errors, api_key, models,
+            ok, len(rows), len(changed_rows), errors, ai,
             [r["name_ko"] for r in changed_rows],
         )
     if not digest:
         digest, digest_model = fallback_digest(rows), None
-    if not api_key:
-        print("  GEMINI_API_KEY 없음 — 검토된 한국어 요약과 원문 발췌로 대체")
+    if not ai.enabled:
+        print("  UPSTAGE_API_KEY·GEMINI_API_KEY 없음 — 검토된 한국어 요약과 원문 발췌로 대체")
 
     # 변경 이력 누적(본문 변경 + 새 공지·뉴스)
     CHANGES_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -1494,6 +1457,7 @@ def main() -> int:
         },
         "digest_ko": digest,
         "digest_model": digest_model,
+        "digest_engine": ai_provider.engine_label(digest_model) if digest_model else "규칙 기반",
         "new_count": new_count,
         "latest_run_new_count": new_count,
         "news_new_count": len(fresh_items_payload),

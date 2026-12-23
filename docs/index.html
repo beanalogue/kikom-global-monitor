@@ -76,6 +76,8 @@
   .brief-kicker{font-size:10.5px; font-weight:800; letter-spacing:.08em; color:var(--teal); text-transform:uppercase}
   .brief-summary h2{margin:0; font-size:15px; font-weight:750; letter-spacing:-.02em}
   .brief-date{font-size:11.5px; color:var(--muted)}
+  .brief-engine{font-size:10.5px; font-weight:750; color:#065F46; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:999px; padding:2px 9px; white-space:nowrap}
+  .brief-engine[data-fallback="1"]{color:#92400E; background:#FFFBEB; border-color:#FDE68A}
   .brief-body{padding:0 18px 16px; border-top:1px solid #F1F5F9}
   .brief-headline{margin:13px 0 10px; font-size:14.5px; font-weight:750; line-height:1.5; color:#134E4A}
   .brief-list{margin:0; padding:0; list-style:none; display:grid; gap:11px}
@@ -509,6 +511,7 @@
           <span class="brief-kicker">IKMEE · 학술홍보위원회</span>
           <h2>이번 주 한평원 종합 브리핑</h2>
           <span class="brief-date" id="briefDate"></span>
+          <span class="brief-engine" id="briefEngine" hidden></span>
         </summary>
         <div class="brief-body" id="briefBody"></div>
       </details>
@@ -1536,7 +1539,7 @@
         '<ul class="print-list">' + BRIEF.points.map(function (p) {
           return "<li><b>" + esc(p.title || "") + "</b> — " + esc(String(p.body || "").slice(0, 170)) + "</li>";
         }).join("") + "</ul>" +
-        '<p class="print-note">' + esc(BRIEF.note || "모두의 AI 보조") + "</p>";
+        '<p class="print-note">' + esc(BRIEF.note || "모두의 AI 보조") + (BRIEF.engine ? " · 생성 엔진: " + esc(BRIEF.engine) : "") + "</p>";
     }
     box.innerHTML = head + briefPrint +
       '<h2>평가인증 기준 비교 (한평원 IKMEE 기준선)</h2>' + table + list;
@@ -1889,6 +1892,23 @@
     if (!b || !b.points || !b.points.length) { el("weeklyBrief").hidden = true; return; }
     el("weeklyBrief").hidden = false;
     el("briefDate").textContent = (b.date || "") + (b.note ? " · " + b.note : "");
+    var detail = b.engine_detail || {};
+    var engineName = b.engine || detail.used || "";
+    var badge = el("briefEngine");
+    if (badge) {
+      if (engineName) {
+        badge.hidden = false;
+        badge.textContent = "생성 엔진: " + engineName;
+        badge.setAttribute("data-fallback", engineName.indexOf("Solar") === 0 ? "0" : "1");
+        var tip = [];
+        if (detail.provider) tip.push(detail.provider);
+        if (detail.model) tip.push(detail.model);
+        if (detail.fallback) tip.push("폴백: " + detail.fallback);
+        badge.title = tip.join(" · ");
+      } else {
+        badge.hidden = true;
+      }
+    }
     var html = "";
     if (b.headline) html += '<p class="brief-headline">' + esc(b.headline) + "</p>";
     html += '<ol class="brief-list">' + b.points.map(function (p) {
@@ -1903,7 +1923,7 @@
     }).join("") + "</ol>";
     if (b.ikmee_note) html += '<p class="brief-foot">' + esc(b.ikmee_note) + "</p>";
     if (b.indirect_note) html += '<p class="brief-foot">' + esc(b.indirect_note) + "</p>";
-    html += '<p class="brief-note">' + esc(b.note || "모두의 AI 보조") + " · 작성 " + esc(fmtTime(b.generated_at)) + "</p>";
+    html += '<p class="brief-note">' + esc(b.note || "모두의 AI 보조") + (engineName ? " · 생성 엔진: " + esc(engineName) : "") + " · 작성 " + esc(fmtTime(b.generated_at)) + "</p>";
     el("briefBody").innerHTML = html;
   }
 

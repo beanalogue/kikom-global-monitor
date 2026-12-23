@@ -17,7 +17,7 @@
    - RSS/Atom(`mode: "feed"`) → 목록 페이지(`items`, 필요하면 CSS 선택자) → 제목/최신 글(`page`, `latest`) 순으로 시도합니다.
    - 항목마다 제목·게시일·링크를 남기고, **한국어 1~2문장 요약**을 붙입니다.
      요약은 ① 사람이 검토해 둔 요약(`data/curated_summaries.json`) → ② 직전 점검에서 만든 요약 캐시 →
-     ③ AI 요약(`GEMINI_API_KEY`가 있을 때) → ④ 원문 발췌 순으로 채웁니다.
+     ③ AI 요약(`UPSTAGE_API_KEY`가 있으면 Upstage `Solar Pro 4` 우선, 없거나 실패하면 `GEMINI_API_KEY`의 Gemma 4) → ④ 원문 발췌 순으로 채웁니다.
 3. 본문 텍스트를 정규화하고 SHA-256 해시를 계산해 직전 스냅샷과 비교합니다.
    - `core_hash`: 제목 + 메타 설명 + h1~h3 → **변경 판정 기준**
    - `text_hash`: 본문 전체 → 경미한 변동 표시
@@ -36,13 +36,29 @@
    - 인쇄·PDF: 브라우저 인쇄에서 지도·필터·버튼을 빼고 요약 지표·IKMEE 기준선 비교표·최근 동향을 A4 1장으로 정리합니다.
 6. Actions가 `data/`·`docs/data/`를 커밋하면 GitHub Pages가 자동으로 다시 배포합니다.
 
-`GEMINI_API_KEY`가 없어도 **수집·요약(검토본/발췌)·변경 감지·이력 기록은 그대로 동작**합니다.
-키가 있으면 새 항목과 주간 다이제스트의 요약이 자동 생성됩니다(무료 티어 모델 폴백).
+`UPSTAGE_API_KEY`·`GEMINI_API_KEY`가 없어도 **수집·요약(검토본/발췌)·변경 감지·이력 기록은 그대로 동작**합니다.
+키가 있으면 새 항목과 주간 다이제스트의 요약이 자동 생성됩니다.
 
-요약 모델은 Gemma 4(`gemma-4-31b-it` → `gemma-4-26b-a4b-it`)를 먼저 쓰고, 과부하(503)·빈 응답이면
-`gemini-*-flash-lite`로 넘어갑니다. Gemma 4는 사고(thinking) 토큰을 함께 생성하므로 출력 한도를
-넉넉히 주고, 응답에서는 마지막 JSON의 `summary_ko`·`topic_tag`만 사용합니다.
-항목별로 어느 모델이 요약했는지는 `updates.items[].summary_model`에 남습니다.
+### AI 생성 엔진: Upstage `Solar Pro 4` 우선 → `Gemma 4` 폴백
+
+| 순서 | 엔진 | 모델 | 조건 |
+| --- | --- | --- | --- |
+| 1 | Upstage **Solar Pro 4** (`UPSTAGE_API_KEY`) | `solar-pro4` (응답의 스냅샷 이름 예: `solar-pro4-260806`) | 키가 있을 때 |
+| 2 | Google **Gemma 4** (`GEMINI_API_KEY`) | `gemma-4-31b-it` → `gemma-4-26b-a4b-it` → `gemini-*-flash-lite` | 키가 없거나 Solar 호출이 401/402/429/5xx/타임아웃/빈 응답일 때 |
+| 3 | 규칙 기반 | — | 두 키 모두 없거나 응답이 형식에 맞지 않을 때 |
+
+- `scripts/upstage_client.py` — Upstage 공용 어댑터. 대화는 `POST /v1/chat/completions`(model `solar-pro4`),
+  문서 파싱은 **`POST /v1/document-digitization`**(model `document-parse`, 표를 마크다운으로 유지)을 씁니다.
+  (문서 파싱의 옛 경로 `/v1/document-parse` 는 404 이므로 쓰지 않습니다.) API 키는 로그·예외에 남기지 않습니다.
+- `scripts/ai_provider.py` — 텍스트 생성 공용 체인(`ProviderChain`). `monitor.py`·`weekly_brief.py`·`compare_extract.py` 가 모두 씁니다.
+- Upstage × AWS AI Initiative 무료 지원은 **2027-03-31 까지**입니다. 이후에는 저장소 Actions 시크릿에서 `UPSTAGE_API_KEY` 만 빼면
+  같은 코드가 Gemma 4 무료 경로로 자동 폴백되고, 기관 이관 시에는 키만 교체하면 됩니다.
+- 모델 이름은 환경변수 `UPSTAGE_MODEL`(기본 `solar-pro4`), `UPSTAGE_PARSE_MODEL`(기본 `document-parse`),
+  `GEMINI_MODEL`(쉼표 구분)로 바꿀 수 있습니다.
+- 요약 모델이 Gemma 4 일 때는 사고(thinking) 토큰을 함께 생성하므로 출력 한도를 넉넉히 주고,
+  응답에서는 마지막 JSON 의 `summary_ko`·`topic_tag` 만 사용합니다.
+  항목별로 어느 모델이 요약했는지는 `updates.items[].summary_model`·`summary_src`(`solar`/`gemma`/`curated`/…)에 남습니다.
+- 주간 다이제스트의 `digest_model`·`digest_engine` 도 실제 사용한 모델·엔진을 기록합니다.
 
 ## 자동 감지용 필드 (`docs/data/status.json`)
 
@@ -64,17 +80,25 @@ curl -s https://beanalogue.github.io/kikom-global-monitor/data/status.json | jq 
 ## 구조
 
 ```
-catalog/agencies.json        기관 목록(이름·국가·역할·URL·좌표·공지뉴스 설정·한국어 설명)
-scripts/monitor.py           수집·정규화·해시 비교·이력 기록
+catalog/agencies.json        기관 목록(이름·국가·역할·URL·좌표·공지뉴스 설정·한국어 설명·비교표 필드)
+scripts/monitor.py           수집·정규화·해시 비교·이력 기록 + AI 요약 체인 호출
 scripts/newsfeed.py          공지·뉴스 항목 추출, 요약 적용, 날짜 파싱
+scripts/upstage_client.py    Upstage 공용 어댑터(Solar Pro 4 대화 · Document Parse)
+scripts/ai_provider.py       텍스트 생성 체인(Solar Pro 4 우선 → Gemma 4 폴백)
+scripts/weekly_brief.py      주간 종합 브리핑 자동 생성(엔진·폴백 메타데이터 포함)
+scripts/compare_extract.py   비교표 필드 추출 파이프라인(Document Parse → Solar Pro 4/Gemma 4 + 인용 검증)
+tests/test_upstage_pipeline.py  단위 테스트(네트워크 없음)
 data/curated_summaries.json  검토된 한국어 요약·키워드·기관 동향 메모(items[].title_ko 포함)
 data/seen_items.json         기관별로 한 번이라도 목록에서 본 항목 열쇠(새 소식 재판정 방지)
 data/manual/{id}.json        담당자가 직접 확인한 내용(수동 기록)
 data/snapshots/{id}.json     기관별 마지막 정상 본문 스냅샷(비교 기준)
 data/changes.jsonl           변경 이력 원장(append-only)
+data/weekly_brief.json       주간 브리핑 원본(서버 경로 docs/data/weekly_brief.json 과 동일)
 docs/index.html              대시보드 (정적, status.json을 읽어 렌더링)
 docs/data/status.json        최신 점검 결과 (Actions가 커밋)
 docs/data/changes.json       최근 변경 이력 60건 (대시보드용)
+docs/data/modu_indirect.json 접속 제한 기관 간접 확인(사람이 검증해 갱신)
+docs/data/weekly_brief.json  주간 종합 브리핑(Actions가 매주 자동 생성)
 ```
 
 ## 기관 추가·수정
@@ -157,11 +181,28 @@ docs/data/changes.json       최근 변경 이력 60건 (대시보드용)
 대시보드는 이 파일을 **‘간접 확인 (모두의 AI)’** 배지로 타임라인·기관 카드·상세 보기에 표시하고,
 항목이 없으면 ‘확인된 신규 소식 없음’ 안내 한 줄만 보여 줍니다.
 
-주간 브리핑 `docs/data/weekly_brief.json`은 `status.json`의 최근 변동과 `modu_indirect.json`을 바탕으로
-한평원(IKMEE)이 주목할 변화 3개를 담아 상단의 **‘이번 주 한평원 종합 브리핑’** 카드(접기·펼치기)와 인쇄용 요약에 보여 줍니다.
+주간 브리핑 `docs/data/weekly_brief.json` 은 매주 월요일 Actions 의 `주간 종합 브리핑 생성` 단계
+(`python scripts/weekly_brief.py`)가 `status.json`·`modu_indirect.json` 만을 근거로 자동으로 만듭니다.
+- 엔진: **Upstage Solar Pro 4 → Gemma 4 → 규칙 기반** 순으로 폴백하며, 결과 파일의
+  `engine`·`engine_detail`(provider·model·fallback·attempts)에 쓴 엔진을 남깁니다.
+- 대시보드 상단 브리핑 카드에 **`생성 엔진: Solar Pro 4`**(폴백 시 `Gemma 4`) 배지로 표시해 운영 투명성을 유지합니다.
+- 모델이 고른 소스 ID 는 실제 수집 소스의 URL 로만 바꾸고(없는 ID 는 버림), 인용 수는 point 당 4개로 제한합니다.
+- 접속 제한 기관의 간접 확인 현황(`indirect_note`)은 모델에 맡기지 않고 `modu_indirect.json` 수치로 고정합니다.
+- `modu_indirect.json` 은 기존처럼 사람이 원문 확인을 거쳐 갱신합니다(`verified: true` 항목만 브리핑에 넣음).
+- 원문 확인을 통과한 항목만 수록하며, 추측으로 채우지 않습니다.
 
-- 두 파일은 기존 GitHub Actions 크롤링·Gemma 4 파이프라인이 건드리지 않습니다(수동 갱신).
-- 원문 확인을 통과한 항목만 `verified: true`로 수록하며, 추측으로 채우지 않습니다.
+### 비교표 필드 추출(`scripts/compare_extract.py`)
+
+기관의 기준 문서 PDF 를 Document Parse 로 마크다운(표 유지)으로 읽고, Solar Pro 4(실패 시 Gemma 4)로
+비교표 다섯 필드(`founded`·`accredits_ko`·`cycle_ko`·`standards_ko`·`scope_ko`)를 뽑습니다.
+모델이 낸 근거 인용(`quote`)이 원문에 실제로 있는지 대조해 통과한 필드만 남기고, `--write` 를 줬을 때만
+`catalog/agencies.json` 에 반영합니다(기본은 빈 필드만 채우고 `--overwrite` 로 덮어쓰기).
+
+```bash
+python scripts/compare_extract.py --agency wfme --pdf wfme_standards.pdf --save-markdown wfme.md
+python scripts/compare_extract.py --agency wfme --pdf wfme_standards.pdf --write            # 빈 필드만 채움
+python scripts/compare_extract.py --agency wfme --text standards.md --out result.json     # 텍스트로 바로
+```
 
 ## 로컬 실행
 
@@ -173,7 +214,13 @@ python scripts/monitor.py --only inqaahe  # 한 기관만
 python scripts/monitor.py --no-browser    # 브라우저 렌더링 없이
 python scripts/monitor.py --no-summary    # AI 요약 없이
 python scripts/monitor.py --rebuild       # 점검 없이 수동 기록·검토 요약만 반영
+python scripts/weekly_brief.py            # 주간 종합 브리핑 재생성(Solar Pro 4 → Gemma 4 → 규칙 기반)
+python scripts/weekly_brief.py --no-ai    # AI 없이 규칙 기반으로만 확인
+python -m unittest discover -s tests -v   # 단위 테스트(네트워크·키 없음)
 ```
+
+GitHub Actions 시크릿: `UPSTAGE_API_KEY`(2027-03-31까지 무료) · `GEMINI_API_KEY`(Gemma 4 무료 경로).
+둘 다 없어도 수집·요약(발췌)·브리핑(규칙 기반)은 동작합니다.
 
 첫 실행은 모든 기관이 **기준선(baseline)** 으로 저장되고, 변경 판정과 ‘새 소식’ 표시는 두 번째 실행부터 시작됩니다.
 
