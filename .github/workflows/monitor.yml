@@ -16,7 +16,7 @@ concurrency:
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - name: 저장소 체크아웃
         uses: actions/checkout@v4
@@ -32,8 +32,17 @@ jobs:
 
       - name: 기관 페이지 점검
         env:
+          # Upstage Solar Pro 4 우선 → 실패/키 없음 시 Gemma 4(GEMINI_API_KEY) 무료 경로로 폴백.
+          # UPSTAGE_API_KEY 무료 지원은 2027-03-31 까지이며, 시크릿을 빼면 자동으로 Gemma 4 경로가 된다.
+          UPSTAGE_API_KEY: ${{ secrets.UPSTAGE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/monitor.py
+
+      - name: 주간 종합 브리핑 생성
+        env:
+          UPSTAGE_API_KEY: ${{ secrets.UPSTAGE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/weekly_brief.py
 
       - name: 결과 커밋
         run: |
